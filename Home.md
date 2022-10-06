@@ -10,6 +10,14 @@ Fukuro Udonは[BOOTHで展開](https://mimyquality.booth.pm/item_lists/rdaT1p1m)
 - [[Swivel Chair|Swivel-Chair]]
 - [[VR Follow HUD|VR-Follow-HUD]]
 
-# 導入手順
+## 導入手順
 
-[こちら](https://github.com/mimyquality/FukuroUdon/blob/main/README.md)を参照してください。
+[README](../blob/main/README.md)
+
+## 更新履歴
+
+[CHANGELOG](../blob/main/Packages/com.mimylab.fukuroudon/CHANGELOG.md)
+
+## ライセンス
+
+[LICENSE](../blob/main/Packages/com.mimylab.fukuroudon/LICENSE.md)
