@@ -1,6 +1,6 @@
-# これは何？
+## 概要
 
-Fukuro Udonは[BOOTHで展開](https://mimyquality.booth.pm/item_lists/rdaT1p1m)しているU#アセット達のおまとめVPMパッケージです。以下の機能を含みます。
+Fukuro Udonは[BOOTHで展開](https://mimyquality.booth.pm/item_lists/rdaT1p1m)しているU#ギミック達のおまとめVPMパッケージです。以下の機能を含みます。
 
 - [[GameObject Celler|GameObject-Celler]]
 - [[Grab SlideDoor|Grab-SlideDoor]]
@@ -9,6 +9,13 @@ Fukuro Udonは[BOOTHで展開](https://mimyquality.booth.pm/item_lists/rdaT1p1m)
 - [[Smart Slideshow|Smart-Slideshow]]
 - [[Swivel Chair|Swivel-Chair]]
 - [[VR Follow HUD|VR-Follow-HUD]]
+
+## 使い方
+
+本パッケージは Packages > com.mimylab.fukuroudon に展開されます。  
+*Editor* フォルダはギミックを補助するためのスクリプトが入っています(今のところ使っていません)。  
+*Runtime* フォルダは、それぞれのギミックのベースとなるプレハブが入っています。  
+*Samples* フォルダには、それぞれのギミックに仮メッシュを付けたプレハブが入っています。  
 
 ## 導入手順
 
