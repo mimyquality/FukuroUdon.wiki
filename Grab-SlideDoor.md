@@ -14,7 +14,7 @@ VRChatのSDK3ワールドに設置できるドアギミックです。スライ�
 ## 使い方
 
 サンプルのプレハブをHierarchyに置いたら、それぞれのオブジェクトの子にある仮メッシュオブジェクトを消して、ドアのモデルに差し替えてください。  
-`PickupHandle` の子にはメッシュオブジェクトは入れずに、コライダーだけ取っ手にしたい位置・サイズに調整[^1]してください。
+`PickupHandle` の子にはメッシュオブジェクトは入れずに、コライダーだけ取っ手にしたい位置・サイズに調整してください。位置はTransformで、大きさはColliderのSizeで調整することをお勧めします。
 
 スライドドアは `Limited Position Constraint` の、スイングドアは `Limited Look Constraint` の各パラメーターを調整する事で可動範囲を制限できます。
 
@@ -35,14 +35,11 @@ VRChatのSDK3ワールドに設置できるドアギミックです。スライ�
 - Activate When Reach \*\*\* ： このオブジェクトが\*\*\*の制限角度まで到達した時に、この配列に登録されたオブジェクトをアクティブにします。`OcclusionPortal` コンポーネントがある場合はアクティブにする代わりに `Open` プロパティを有効にします。
 - Inactivate When Reach \*\*\* ： このオブジェクトが\*\*\*の制限角度まで到達した時に、この配列に登録されたオブジェクトを非アクティブにします。`OcclusionPortal` コンポーネントがある場合はアクティブにする代わりに `Open` プロパティを無効にします。
 
-
-[^1]: 位置はTransformで、大きさはColliderのSizeで調整することをお勧めします。
-
 ## 高度な使い方
 
 *Limited Position Constraint* は `Position Constraint` に追従範囲の制限機能が増えたようなスクリプトで、
 *Limited Look Constraint* は `LookAt Constraint` に追従角度の制限機能が増えたようなスクリプトになっています。  
-この追従対象に手を離す(Dropする)と所定の位置に戻ってくるピックアップオブジェクト( `PickupHandle` )を指定する事で、掴めるドアギミックを実現しています。  
+この追従対象に、手を離す(Dropする)と所定の位置に戻ってくるピックアップオブジェクト( `PickupHandle` )を指定する事で、掴めるドアギミックを実現しています。  
 つまり、 *Limited Position Constraint* / *Limited Look Constraint* それぞれを、単体の範囲制限付きコンストレイントのように使う事ができます。
 
 ## サンプル
