@@ -35,9 +35,6 @@ VRChatのSDK3ワールドに設置できるドアギミックです。スライ�
 - Activate When Reach \*\*\* ： このオブジェクトが\*\*\*の制限角度まで到達した時に、この配列に登録されたオブジェクトをアクティブにします。`OcclusionPortal` コンポーネントがある場合はアクティブにする代わりに `Open` プロパティを有効にします。
 - Inactivate When Reach \*\*\* ： このオブジェクトが\*\*\*の制限角度まで到達した時に、この配列に登録されたオブジェクトを非アクティブにします。`OcclusionPortal` コンポーネントがある場合はアクティブにする代わりに `Open` プロパティを無効にします。
 
-
-[^1]: 位置はTransformで、大きさはColliderのSizeで調整することをお勧めします。
-
 ## 高度な使い方
 
 *Limited Position Constraint* は `Position Constraint` に追従範囲の制限機能が増えたようなスクリプトで、
@@ -49,3 +46,6 @@ VRChatのSDK3ワールドに設置できるドアギミックです。スライ�
 
 以下のワールドにサンプルを設置しています。
 https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b
+
+
+[^1]: 位置はTransformで、大きさはColliderのSizeで調整することをお勧めします。
