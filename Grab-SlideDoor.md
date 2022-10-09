@@ -46,6 +46,3 @@ VRChatのSDK3ワールドに設置できるドアギミックです。スライ�
 
 以下のワールドにサンプルを設置しています。
 https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b
-
-
-[^1]: 位置はTransformで、大きさはColliderのSizeで調整することをお勧めします。
