@@ -1,49 +1,44 @@
 ## 概要
 
+`VRC Object Sync` コンポーネントはアタッチするだけでいい感じに同期してくれますが、 *ContinuousSync(連続通信)* のため、大量に設置すると通信量がパンクして同期に支障が出る事があります。また、 *ManualSync(手動通信)* のUdonスクリプトと相性が悪い事が知られています。  
+これは *ManualSync* な `VRC Object Sync` として置き換える事を目指したU#スクリプトで、オブジェクトにアタッチするだけで自動的にTransformの位置、回転、スケールがオーナーに同期するようになります。
+
 ## パッケージ内容
+
+- ManualObjectSyncギミック
 
 ## 使い方
 
+ManualObjectSyncを付けたいオブジェクトをHierarchyから選択し、「Add Comppnent」から `Manual Object Sync` を検索してアタッチしてください。  
+このコンポーネントを付けると、オブジェクトのオーナーが一定間隔でTransformに変動があるかをチェックし、変動があれば同期します。
+
+一緒に `Rigidbody` が付いている場合は *Kinematic* 、 *Gravity* の同期的制御もできるようになっています(ただし、非オーナーは同期の都合上 `Is Kinematic` が強制オンにされます)。  
+一緒に `VRC Pickup` が付いている場合は、ピックアップしているプレイヤーの持っている手の位置を基準にローカル計算で追従するため、 `VRC Object Sync` と比べて最低限の通信量で、かつ滑らかに位置同期します。  
+*ManualSync* 同期のため、一緒に他の *ManualSync* な `UdonBehaviour` 、U#スクリプトをアタッチする事が可能です。  
+
+※ `Rigidbody` の `Is Kinematic` がオフでもいい感じに同期しようとしますが、常時動き続けるようなオブジェクトには `VRC Object Sync` の使用を検討してください。
+
 ## 高度な使い方
 
+### ManualObjectSync
+
+以下の調節用パラメーターがあります。
+
+- Move Check Tick Rate ： オーナーがTransformの変動を確認する周期です。フレーム単位のため、オーナーのfpsに依存します。
+- Move Check Space ：Transformの変動チェックを自身のローカル空間で評価するか、ワールド空間で評価するか選択します。
+- Respawn Hight Y　…オブジェクトのY座標がこの値以下に落下すると、初期位置に強制リスポーンします。 `VRC Scene Descriptor` の同名パラメーターとは別設定です。
+
+以下のpublicなメソッド・プロパティを持ちます。  オブジェクトのオーナーが実行してください。  
+一緒に付いている `Rigidbody` と `VRCPickup` の一部パラメーターは `ManualObjectSync` から変更するようにしてください。変更は同期されます。
+
+| 返り値 | 名前         | 説明                                                                        |
+| ------ | ------------ | --------------------------------------------------------------------------- |
+| bool   | UseGravity   | `Ridigbody` が一緒に付いている場合、その `Use Gravity` パラメーターを変更します。  |
+| bool   | IsKinematic  | `RigidBody` が一緒に付いている場合、その `Is Kinematic` パラメーターを変更します。 |
+| bool   | Pickupable   | `VRC Pickup` が一緒に付いている場合、その `Pickupable` パラメーターを変更します。  |
+| void   | Respawn()    | オブジェクトを初期位置に強制移動させます。                                  |
+| void   | ResetScale() | オブジェクトのスケールを初期サイズに変更します。                            |
 ## サンプル
 
 以下のワールドにサンプルを設置しています。
 https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b
-
-
-VRC Object Syncコンポーネントはアタッチするだけでいい感じに同期してくれますが、ContinuousSyncのため、大量に設置すると通信量がパンクして同期に支障が出る事があります。また、ManualSyncモードのUdonスクリプトと相性が悪い事が知られています。
-これはManualSyncなVRC Object Syncとして置き換える事を目指したU#スクリプトで、オブジェクトにアタッチするだけで自動的にTransformの位置、回転、スケールがOwnerに同期するようになります。
-一緒にRigidbodyが付いている場合はKinematic、Gravityの同期的制御もできるようになっています(ただし、非Ownerは同期の都合上Kinematicが強制オンにされます)。
-一緒にVRC Pickupが付いている場合は、ピックアップしているプレイヤーの持っている手の位置を基準にローカル計算で追従するため、VRC Object Syncと比べて最低限の通信量で、かつ滑らかに位置同期します。
-ManualSync同期のため、一緒に他のManualSyncなUdonBehaviour、U#スクリプトをアタッチする事が可能です。
-
-※RigidbodyのIs Kinematicがオフでもいい感じに同期しようとしますが、常時動き続けるようなオブジェクトにはVRC Object Syncの使用を検討してください。
-
-【内容物】
-・Unitypackage
-　├Scripts　…UdonSharpスクリプト本体が入っています。
-　├ManualObjectSync_sample_kinematic　…サンプルのピックアップ付きプレハブです。
-　└ManualObjectSync_sample_gravity　…サンプルのピックアップ付きプレハブです。重力を有効にしています。
-・導入手順書
-・README
-
-【導入にあたって】
-本ギミックはU#1.xで書かれており、U#0.20.3との互換性がありません。Creator Companionよりプロジェクトのマイグレーションが必要です。不可逆変換のため、注意してください。
-VCC： https://vrchat.com/home/download
-
-本UnityPackageは Assets > MimyLab > ManualObjectSync に展開されます。
-
-[ManualObjectSyncのパラメーターについて]
-・Move Check Tick Rate　…OwnerがTransformの変動をチェックする周期です。単位はフレームなので、Ownerのfpsに依存します。
-・Move Check Space　…Transformの変動チェックを自身のローカル空間で評価するか、ワールド空間で評価するか選択します。
-・Spawn Hight Y　…オブジェクトのY座標がこの値以下に落下すると、初期位置に強制リスポーンします。
-
-[ManualObjectSyncのメソッド・プロパティについて]
-他のUdonノードやU#スクリプトから操作する事で、このオブジェクトを制御できます。変更にはオブジェクトのOwnerである必要があります。
-一緒に付いているRigidbodyとVRCPickupの一部パラメーターは、ManualObjectSyncから変更するようにしてください。変更は同期されます。
-・(bool)UseGravity　…Ridigbodyが一緒に付いている場合、そのUse Gravityパラメーターを変更します。
-・(bool)IsKinematic　…RigidBodyが一緒に付いている場合、そのIs Kinematicパラメーターを変更します。
-・(bool)Pickupable　…VRC Pickupが一緒に付いている場合、そのPickupableパラメーターを変更します。
-・Respawn()　…オブジェクトを初期位置に強制移動させます。
-・ResetScale()　…オブジェクトのスケールを初期サイズに変更します。
