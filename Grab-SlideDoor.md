@@ -1,39 +1,51 @@
 ## 概要
 
+VRChatのSDK3ワールドに設置できるドアギミックです。スライドドアとスイングドアの2種用意しております。  
+取手を掴んで開閉操作させる事ができます。  
+開閉状態は同期する他、開ききった/閉じきった際に追加で、登録したオブジェクトのアクティブか *OcclusionPortal* のOpenを切り替える機能もあります。
+
+**＊＊＊モデルは別途ご用意ください。＊＊＊**
+
 ## パッケージ内容
+
+- スライドドアギミックとそのサンプル
+- スイングドアギミックとそのサンプル
 
 ## 使い方
 
+サンプルのプレハブをHierarchyに置いたら、それぞれのオブジェクトの子にある仮メッシュオブジェクトを消して、ドアのモデルに差し替えてください。  
+`PickupHandle` の子にはメッシュオブジェクトは入れずに、コライダーだけ取っ手にしたい位置・サイズに調整[^1]してください。
+
+スライドドアは `Limited Position Constraint` の、スイングドアは `Limited Look Constraint` の各パラメーターを調整する事で可動範囲を制限できます。
+
+### Limited Position Constraint
+
+- Enable X / Y / Z ： チェックを入れた軸の方向には移動しなくなります。(グローバル空間) 
+- X Min / Max ： X軸方向の可動範囲を制限します(ローカル空間)
+- Y Min / Max ： Y軸方向の可動範囲を制限します(ローカル空間)
+- Z Min / Max ： Z軸方向の可動範囲を制限します(ローカル空間)
+- Activate When Reach \*\*\* ： このオブジェクトが\*\*\*の制限角度まで到達した時に、この配列に登録されたオブジェクトをアクティブにします。`OcclusionPortal` コンポーネントがある場合はアクティブにする代わりに `Open` プロパティを有効にします。
+- Inactivate When Reach \*\*\* ： このオブジェクトが\*\*\*の制限角度まで到達した時に、この配列に登録されたオブジェクトを非アクティブにします。`OcclusionPortal` コンポーネントがある場合はアクティブにする代わりに `Open` プロパティを無効にします。
+
+### Limited Look Constraint
+
+- Enable Pitch ： デフォルトではYaw軸のみ回転するようになっており、このチェックを入れるとPitch軸にも回転するようになります。
+- Yaw Right / Left ： 初期の向きを基準に、Yaw軸の回転角を制限します。単位は度(°)です。
+- Pitch Down / Up ： 初期の向きを基準に、Pitch軸の回転角を制限します。単位は度(°)です。
+- Activate When Reach \*\*\* ： このオブジェクトが\*\*\*の制限角度まで到達した時に、この配列に登録されたオブジェクトをアクティブにします。`OcclusionPortal` コンポーネントがある場合はアクティブにする代わりに `Open` プロパティを有効にします。
+- Inactivate When Reach \*\*\* ： このオブジェクトが\*\*\*の制限角度まで到達した時に、この配列に登録されたオブジェクトを非アクティブにします。`OcclusionPortal` コンポーネントがある場合はアクティブにする代わりに `Open` プロパティを無効にします。
+
+
+[^1]: 位置はTransformで、大きさはColliderのSizeで調整することをお勧めします。
+
 ## 高度な使い方
+
+*Limited Position Constraint* は `Position Constraint` に追従範囲の制限機能が増えたようなスクリプトで、
+*Limited Look Constraint* は `LookAt Constraint` に追従角度の制限機能が増えたようなスクリプトになっています。  
+この追従対象に手を離す(Dropする)と所定の位置に戻ってくるピックアップオブジェクト( `PickupHandle` )を指定する事で、掴めるドアギミックを実現しています。  
+つまり、 *Limited Position Constraint* / *Limited Look Constraint* それぞれを、単体の範囲制限付きコンストレイントのように使う事ができます。
 
 ## サンプル
 
 以下のワールドにサンプルを設置しています。
 https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b
-
-
-VRChatのSDK3ワールドに設置できるドアギミックです。
-スライドドアとスイングドアの2種用意しております。
-取手を掴んで開閉操作させる事ができます。
-開閉状態は同期する他、開ききった/閉じきった際に追加で別オブジェクトのActiveかOcclusionPortalのOpenを切り替える機能もあります。
-
-＊＊＊モデルは別途ご用意ください。＊＊＊
-
-
-【内容物】
-・Unitypackage
-　├Scripts　…UdonSharpスクリプト本体が入っています。
-　├Sample_SlideDoor　…参考用に仮メッシュを追加したプレハブバリアントが入っています。
-　├Sample_SwingDoor　…参考用に仮メッシュを追加したプレハブバリアントが入っています。
-　├GrabSlideDoor　…スライドドアのプレハブです。
-　└GrabSwingDoor　…スイングドアのプレハブです。
-・導入手順書
-・README
-
-【導入にあたって】
-SDK3ワールド用はU#スクリプトで書かれています。最新のVRCSDK3-WORLDに加えて、最新のU#(UdonSharp)をインポートしてからご利用ください。
-VRCSDK： https://vrchat.com/home/download
-U#： https://github.com/Merlin-san/UdonSharp
-
-本UnityPackageは Assets > MimyLab > GrabSlideDoor に展開されます。
-実装手順は同梱の導入手順書をご覧ください。

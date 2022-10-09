@@ -3,10 +3,11 @@
 VRChatのSDK3ワールドに置いて、多量のオブジェクトのアクティブを管理するギミックです。  
 主に店舗系ワールドのグラスや料理等、ピックアップオブジェクトの出し入れに使う想定です。
 
-有り体に言うと、VRC Object Poolを操作するU#スクリプトセットです。
+有り体に言うと、 `VRC Object Pool` を操作するU#スクリプトセットです。
 
 ## パッケージ内容
 
+- `VRCObjectPool` をUdonから操作しやすくするマネージャーコンポーネント
 - ObjectPoolに登録したオブジェクトを1つずつ取り出すスイッチ
 - ObjectPoolに登録したオブジェクトを一括で消すスイッチ
 - ObjectPoolに登録したオブジェクトが触れると消せるコライダー (ゴミ箱的に使えます)
@@ -17,7 +18,7 @@ VRChatのSDK3ワールドに置いて、多量のオブジェクトのアクテ�
 それぞれのスイッチの子にある仮メッシュオブジェクトを消して好きな見た目のスイッチに差し替え、コライダーサイズを調整してお使いください。  
 `Pool` 配列に登録したオブジェクトはワールド読み込み時に自動で非アクティブになるため、Hierarchy上で非表示にしておく必要はありません。また、アクティブ状態は同期しますが、位置同期はスポーンした時にしかしないため、必要に応じて登録オブジェクトに `VRC Object Sync` コンポーネント[^1]を追加してください。
 
-[^1]:拙作[[Manual ObjectSync|Manual-ObjectSync]]を `VRC Object Sync` の代わりに使う事も可能です。
+[^1]: 拙作[[Manual ObjectSync|Manual-ObjectSync]]を `VRC Object Sync` の代わりに使う事も可能です。
 
 ## 高度な使い方
 
@@ -43,6 +44,17 @@ VRChatのSDK3ワールドに置いて、多量のオブジェクトのアクテ�
 | void         | Return(int)        | Returnするオブジェクトをプールの要素番号で指定してReturnします                                                         |
 | void         | ReturnAll()        | 全てのプールオブジェクトをReturnします                                                                                 |
 
+### ObjectPoolController
+
+`ObjectPoolManager` のスポーン・リターン操作をするためのスイッチ用スクリプトです。
+
+- Target ： 操作対象の `ObjectPoolManager` です
+- Switch Type ： このオブジェクトをインタラクトした時の挙動です
+  - Spawn ： `Tatget` のオーナーにTryToSpawn()を実行させます
+  - RandomSpawn ： `Tatget` のオーナーにShuffle()とTryToSpawn()を実行させます
+  - SpawnAll ： `Tatget` のオーナーにSpawnAll()を実行させます
+  - ReturnFirst ： `Tatget` のオーナーにReturn()を実行させます　※引数無し
+  - ReturnAll ： `Tatget` のオーナーにReturnAll()を実行させます
 ## サンプル
 
 以下のワールドにサンプルを設置しています。  
