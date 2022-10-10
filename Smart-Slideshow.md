@@ -26,6 +26,8 @@ UIデザインはUnity標準そのままなので、各々のワールドの雰�
 このスライドショーギミックに使うテクスチャーはTexture Typeを *Sprite (2D and UI)* 形式にしてください。  
 ※ `Image` コンポーネントの *Source Image* にセットしたものはVRC上では無視されます。  
 
+![SSs_literature](https://user-images.githubusercontent.com/86596687/194871367-210c77b6-d9e1-44d2-958c-ff688ce50fbc.png)
+
 あとはプレハブの設置場所や大きさを調整してお使いください。  
 `Smart Slideshow` オブジェクトのSettingsのパラメーターで以下機能の有効/無効を切り替えできます。
 
@@ -67,7 +69,11 @@ UIデザインはUnity標準そのままなので、各々のワールドの雰�
 対応するuGUIコンポーネントをセットすることで、操作UI毎に必要な機能を取捨選択できます。  
 1. 登録したい機能に合わせたuGUIコンポーネントを `SSs_Controller` にセットする。
 2. uGUIコンポーネントの *OnValueChanged()* または *OnClick()* イベントに `SSs_Controller` コンポーネントをセットし、実行するイベントに *UdonBehaviour.SendCustomEvent(string)* を選択、引数に対応するイベント名を入力します。  
-   (SSs_Controllerの下段にイベント名の一覧があります。コピペ用にお使いください)
+   (SSs_Controllerの下段にイベント名の一覧があります。コピペ用にお使いください)  
+
+以下はPageNextボタンを登録する場合の例です。
+
+![SSs_controller](https://user-images.githubusercontent.com/86596687/194871484-5b54d353-5ea2-431c-bd71-5e481f995be8.png)
 
 ## サンプル
 
