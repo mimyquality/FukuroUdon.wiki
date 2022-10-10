@@ -26,7 +26,7 @@ ManualObjectSyncを付けたいオブジェクトをHierarchyから選択し、�
 
 - Move Check Tick Rate ： オーナーがTransformの変動を確認する周期です。フレーム単位のため、オーナーのfpsに依存します。
 - Move Check Space ：Transformの変動チェックを自身のローカル空間で評価するか、ワールド空間で評価するか選択します。
-- Respawn Hight Y　…オブジェクトのY座標がこの値以下に落下すると、初期位置に強制リスポーンします。 `VRC Scene Descriptor` の同名パラメーターとは別設定です。
+- Respawn Hight Y ： オブジェクトのY座標がこの値以下に落下すると、初期位置に強制リスポーンします。 `VRC Scene Descriptor` の同名パラメーターとは別設定です。
 
 以下のpublicなメソッド・プロパティを持ちます。  オブジェクトのオーナーが実行してください。  
 一緒に付いている `Rigidbody` と `VRCPickup` の一部パラメーターは `ManualObjectSync` から変更するようにしてください。変更は同期されます。
