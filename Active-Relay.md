@@ -16,6 +16,8 @@ ActiveRelayを付けたいオブジェクトをHierarchyから選択し、「Add
 サンプルフォルダから使いたいPrefabをHierarchyに置く方法でもOKです。  
 選んだコンポーネントに応じて、オブジェクトのアクティブ切り替えに合わせて実行される効果が違います。
 
+![activerelayaddcomponent](https://user-images.githubusercontent.com/86596687/196491486-3720587a-243e-4e73-8d65-d80ba13d4ce8.png)
+
 ### Active Relay To Component
 
 - Invert ： 動作を反転します(オブジェクトがアクティブになった時に配列のコンポーネントを無効に、非アクティブになった時に有効にします)
