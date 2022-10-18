@@ -10,10 +10,10 @@ Transformの変更はオブジェクトのオーナーの元でチェックさ�
 
 ## 使い方
 
-![manualobjectsyncaddcomponent](https://user-images.githubusercontent.com/86596687/196473833-1508a851-256b-4e2a-9c7a-59ed174f622c.png)
-
 ManualObjectSyncを付けたいオブジェクトをHierarchyから選択し、「Add Comppnent」から `Manual Object Sync` を検索してアタッチしてください。  
 このコンポーネントを付けると、オブジェクトのオーナーが一定間隔でTransformに変動があるかをチェックし、変動があれば同期します。
+
+![manualobjectsyncaddcomponent](https://user-images.githubusercontent.com/86596687/196473833-1508a851-256b-4e2a-9c7a-59ed174f622c.png)
 
 一緒に `Rigidbody` が付いている場合は *Kinematic* 、 *Gravity* の同期的制御もできるようになっています(ただし、非オーナーは同期の都合上 `Is Kinematic` が強制オンにされます)。  
 一緒に `VRC Pickup` が付いている場合は、ピックアップしたプレイヤーがオブジェクトのオーナーになり、ピックアップしている間は手ボーンからの相対位置を同期し、手への追従処理をローカルで計算するようになっています。そのため `VRC Object Sync` と比べて最低限の通信量で、かつ滑らかに位置同期します。  
