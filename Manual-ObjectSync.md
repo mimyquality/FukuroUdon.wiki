@@ -10,6 +10,8 @@ Transformの変更はオブジェクトのオーナーの元でチェックさ�
 
 ## 使い方
 
+![manualobjectsyncaddcomponent](https://user-images.githubusercontent.com/86596687/196473833-1508a851-256b-4e2a-9c7a-59ed174f622c.png)
+
 ManualObjectSyncを付けたいオブジェクトをHierarchyから選択し、「Add Comppnent」から `Manual Object Sync` を検索してアタッチしてください。  
 このコンポーネントを付けると、オブジェクトのオーナーが一定間隔でTransformに変動があるかをチェックし、変動があれば同期します。
 
