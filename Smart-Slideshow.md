@@ -10,6 +10,7 @@ VRChatのSDK3ワールドに設置できる、uGUIを使ったスライドショ
 - スライド切替のプレイヤー間同期の有効/無効
 - 自動ページ送り(秒数指定)
 - 操作UIの分離、複数追加
+- ウェブ画像を読み込んで表示
 
 UIデザインはUnity標準そのままなので、各々のワールドの雰囲気に合ったカスタマイズをしてお使いください。
 
@@ -25,8 +26,6 @@ UIデザインはUnity標準そのままなので、各々のワールドの雰�
 サンプルのプレハブをHierarchyに置いたら、 `Literature` オブジェクトの `Slide` 配列にテクスチャーをセットしてください。
 このスライドショーギミックに使うテクスチャーはTexture Typeを *Sprite (2D and UI)* 形式にしてください。  
 ※ `Image` コンポーネントの *Source Image* にセットしたものはVRC上では無視されます。  
-
-![SSs_literature](https://user-images.githubusercontent.com/86596687/194871367-210c77b6-d9e1-44d2-958c-ff688ce50fbc.png)
 
 あとはプレハブの設置場所や大きさを調整してお使いください。  
 `Smart Slideshow` オブジェクトのSettingsのパラメーターで以下機能の有効/無効を切り替えできます。
@@ -45,7 +44,7 @@ UIデザインはUnity標準そのままなので、各々のワールドの雰�
 
 ## 高度な使い方
 
-このアセットは以下の3つのU#スクリプトから成り立っています。  
+このアセットは以下の3種類のU#スクリプトから成り立っています。  
 `Smart Slideshow` を基点に、複数のスライドセットを登録して切り替えられるようにしたり、複数の操作UIを登録して遠隔操作できるようにする事が可能です。
 
 ![SSs_info](https://user-images.githubusercontent.com/86596687/194870843-e02f4e86-c748-4b5c-be61-e740b3564a84.png)
@@ -60,6 +59,17 @@ UIデザインはUnity標準そのままなので、各々のワールドの雰�
 
 スライドセットの1単位にあたり、ここにテクスチャーをセットします。  
 `Image` コンポーネントの *Source Image* にセットしたものはVRC上では無視されます。
+
+![SSs_literature](https://user-images.githubusercontent.com/86596687/194871367-210c77b6-d9e1-44d2-958c-ff688ce50fbc.png)
+
+### WebLiterature
+
+スライドセットの1単位にあたり、ここにウェブ画像への直リンクURLをセットします。
+**読み込む事が出来るURL・画像形式に制限があります。** 詳細は公式ドキュメントを参照ください。
+https://docs.vrchat.com/docs/image-loading
+`RawImage` コンポーネントの *Texture* にセットしたものはVRC上では無視されます。
+
+![SSs_WebLiterature](https://user-images.githubusercontent.com/86596687/220960928-275b9d0b-46df-4f22-819d-4f7cefce0c00.png)
 
 ### SSs_Controller
 
