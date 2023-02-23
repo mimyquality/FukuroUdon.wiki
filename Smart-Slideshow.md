@@ -69,7 +69,7 @@ UIデザインはUnity標準そのままなので、各々のワールドの雰�
 https://docs.vrchat.com/docs/image-loading
 `RawImage` コンポーネントの *Texture* にセットしたものはVRC上では無視されます。
 
-![SSs_WebLiterature](https://user-images.githubusercontent.com/86596687/220960928-275b9d0b-46df-4f22-819d-4f7cefce0c00.png)
+![SSs_WebLiterature](https://user-images.githubusercontent.com/86596687/220962913-eb273887-c045-4cab-bcac-8f10786099fc.png)
 
 ### SSs_Controller
 
