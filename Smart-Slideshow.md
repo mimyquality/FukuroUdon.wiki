@@ -41,6 +41,7 @@ UIデザインはUnity標準そのままなので、各々のワールドの雰�
 - SSs_Template_ScreenOnly ： 操作UIを含まないセットです。自動ページ送りのみや、操作UIを分離して置きたい場合など。
 - SSs_Template_ControllerOnly ： 操作UIのみのセットです。他のセットと組み合わせて使う用。
 - SSs_Template_PickupController ： 上記の操作UIをピックアップできるようにしたセットです。
+- SSs_Template_WebImage ： スライドをウェブ画像への直リンクURLから読み込めるようにした最小構成セットです。
 
 ## 高度な使い方
 
