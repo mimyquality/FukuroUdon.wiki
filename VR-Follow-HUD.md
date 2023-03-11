@@ -8,7 +8,9 @@ VRにおいて、視界にピッタリ張り付くHUD(Head Up Display、いわ�
 昨今のHMDは焦点距離がビューポイントから前方に2m程度で設定してあるそうです。  
 本ギミックに添付のサンプルは、ビューポイントから2m前方に *Render Mode* が *World Space* のuGUIキャンバスが表示されるよう調整してあります。
 なお、そのままだと2m以内にあるオブジェクトにUIが隠れてしまうので、必要な人は別途対策してください。  
-参考リンク ： https://raspberly.hateblo.jp/entry/VrFollowHUD#UI%E3%81%8C%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%81%AB%E9%9A%A0%E3%82%8C%E3%81%A6%E3%81%97%E3%81%BE%E3%81%86%E6%99%82%E3%81%AE%E5%AF%BE%E5%87%A6%E6%B3%95
+参考リンク ：
+https://xrdnk.hateblo.jp/entry/textmeshpro_overlay
+https://raspberly.hateblo.jp/entry/VrFollowHUD#UI%E3%81%8C%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%81%AB%E9%9A%A0%E3%82%8C%E3%81%A6%E3%81%97%E3%81%BE%E3%81%86%E6%99%82%E3%81%AE%E5%AF%BE%E5%87%A6%E6%B3%95
 
 ## パッケージ内容
 
