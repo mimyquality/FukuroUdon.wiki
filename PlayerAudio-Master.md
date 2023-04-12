@@ -11,6 +11,9 @@
 
 ## 使い方
 
+
+## 高度な使い方
+
 ### PlayerAudio Supervisor
 
 
@@ -21,9 +24,6 @@
 
 
 ### PlayerAudio Regulator List
-
-
-## 高度な使い方
 
 
 ## サンプル
