@@ -59,7 +59,7 @@ VRChatのワールドに設置して、インスタンス内の各プレイヤ�
 ### PlayerAudio Regulator Area
 
 このコンポーネントと一緒に付いたコライダーの範囲に居るプレイヤーとマッチするようになります。  
-使えるコライダーの種類は `Box Collider`, `Sphere Collider`, `Capsule Collider`, `**Convexにチェックを入れた** Mesh Collider` の4つです。  
+使えるコライダーの種類は `Box Collider`, `Sphere Collider`, `Capsule Collider`, `Convexにチェックを入れたMesh Collider` の4つです。  
 
 ### PlayerAudio Regulator Switch
 
