@@ -1,6 +1,6 @@
 ## 概要
 
-Fukuro Udonは[BOOTHで展開](https://mimyquality.booth.pm/item_lists/rdaT1p1m)しているU#ギミック達のおまとめVPMパッケージです。以下の機能を含みます。
+Fukuro Udonは[BOOTHで展開](https://mimyquality.booth.pm/item_lists/rdaT1p1m)していたU#ギミック達のおまとめVPMパッケージです。以下の機能を含みます。
 
 - [[Active Relay|Active-Relay]]
 - [[GameObject Celler|GameObject-Celler]]
@@ -14,9 +14,9 @@ Fukuro Udonは[BOOTHで展開](https://mimyquality.booth.pm/item_lists/rdaT1p1m)
 
 ## 使い方
 
-本パッケージは Packages > com.mimylab.fukuroudon に展開されます。  
+本パッケージは Packages > Fukuro Udon に展開されます。  
 *Editor* フォルダはギミックを補助するためのスクリプトが入っています(今のところ使っていません)。  
-*Runtime* フォルダは、それぞれのギミックのベースとなるプレハブが入っています。  
+*Runtime* フォルダは、それぞれのギミックに関連するファイルが入っています。  
 *Samples* フォルダには、それぞれのギミックに仮メッシュを付けたプレハブが入っています。  
 
 ## 導入手順
