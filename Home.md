@@ -7,6 +7,7 @@ Fukuro Udonは[BOOTHで展開](https://mimyquality.booth.pm/item_lists/rdaT1p1m)
 - [[Grab SlideDoor|Grab-SlideDoor]]
 - [[Input Flying System|Input-Flying-System]]
 - [[Manual ObjectSync|Manual-ObjectSync]]
+- [[PlayerAudio Master|PlayerAudio-Master]]
 - [[Smart Slideshow|Smart-Slideshow]]
 - [[Swivel Chair|Swivel-Chair]]
 - [[VR Follow HUD|VR-Follow-HUD]]
