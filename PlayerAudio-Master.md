@@ -18,17 +18,15 @@ VRChatのワールドに設置して、インスタンス内の各プレイヤ�
 
 ### PlayerAudio Supervisor
 
-このコンポーネントでインスタンス内の全てのプレイヤーを走査し、 `Player Audio Regulators` 配列の中から条件のマッチしたPlayerAudioRegulator設定値でプレイヤーの声量とアバター音量を上書きします。また、配列の全ての条件にマッチしなかった際に書き戻されるデフォルト値を設定します。  
-負荷対策のため、プレイヤーの走査は1フレームにつき一人ずつ実行されます。そのためインスタンス人数が多かったりfpsが低下していると、プレイヤーの設定上書き処理に1～2秒程度の応答遅延があります。
+このコンポーネントでインスタンス内の全てのプレイヤーを走査し、 `Player Audio Regulators` 配列の中から条件のマッチした `PlayerAudio Regulator` コンポーネントの設定値でプレイヤーの声量とアバター音量を上書きします。また、配列の全ての条件にマッチしなかった際に書き戻されるデフォルト値を設定します。  
+負荷対策のため、プレイヤーの走査は1フレームにつき一人ずつ実行されます。そのためインスタンス人数が多かったりfpsが低下していると、条件マッチング処理の反応に1秒前後の遅延が出てきます。
 
-- Player Audio Regulators :ここにセットした `PlayerAudio Regulator系コンポーネント` がマッチング対象になります。同時に複数の条件にマッチした場合は、配列の上にあるものが優先されます。
-
+- Player Audio Regulators :ここにセットした `PlayerAudio Regulator` 系コンポーネントがマッチング対象になります。同時に複数の条件にマッチした場合は、配列の上にあるものが優先されます。
 - Default Voice Gain : デフォルトにするプレイヤー声量のゲイン(増幅値)
 - Default Voice Distance Near : デフォルトにするプレイヤー声量の距離減衰開始距離 (単位meter)
 - Default Voice Distance Far : デフォルトにするプレイヤー声量の発音限界距離 (単位meter)
 - Default Voice Volumetric Radius : デフォルトにするプレイヤー声量の音源サイズ半径 (単位meter)　※基本的に0のままにしてください
 - Default Voice Lowpass : デフォルトにするプレイヤー音声のローパスフィルター設定
-
 - Default AvatarAudio Gain : デフォルトにするアバター音量のゲイン(増幅値)
 - Default AvatarAudio Distance Near : デフォルトにするアバター音量の距離減衰開始距離 (単位meter)、アバターの設定値と小さい方が採用されます
 - Default AvatarAudio Distance Far : デフォルトにするアバター音量の発音限界距離 (単位meter)、アバターの設定値と小さい方が採用されます
@@ -40,15 +38,12 @@ VRChatのワールドに設置して、インスタンス内の各プレイヤ�
 
 - Enable Channel Mode : チャンネル機能を有効にします
 - Channel : チャンネル番号を指定します
-
 - White List Player Name : この配列に登録された名前のプレイヤーのみが条件にマッチするようになります。配列Sizeが0ならこの機能は使われません
-
 - Voice Gain : プレイヤー声量のゲイン(増幅値)
 - Voice Distance Near : プレイヤー声量の距離減衰開始距離 (単位meter)
 - Voice Distance Far : プレイヤー声量の発音限界距離 (単位meter)
 - Voice Volumetric Radius : プレイヤー声量の音源サイズ半径 (単位meter)　※基本的に0のままにしてください
 - Voice Lowpass : プレイヤー音声のローパスフィルター設定
-
 - Avatar Audio Gain : アバター音量のゲイン(増幅値)
 - Avatar Audio Distance Near : アバター音量の距離減衰開始距離 (単位meter)、アバターの設定値と小さい方が採用されます
 - Avatar Audio Distance Far : アバター音量の発音限界距離 (単位meter)、アバターの設定値と小さい方が採用されます
@@ -59,7 +54,8 @@ VRChatのワールドに設置して、インスタンス内の各プレイヤ�
 ### PlayerAudio Regulator Area
 
 このコンポーネントと一緒に付いたコライダーの範囲に居るプレイヤーとマッチするようになります。  
-使えるコライダーの種類は `Box Collider`, `Sphere Collider`, `Capsule Collider`, `Convexにチェックを入れたMesh Collider` の4つです。  
+使えるコライダーの種類は `Box Collider`, `Sphere Collider`, `Capsule Collider`, **Convexにチェックを入れた** `Mesh Collider` の4つです。  
+
 
 ### PlayerAudio Regulator Switch
 
@@ -87,26 +83,26 @@ VRChatのワールドに設置して、インスタンス内の各プレイヤ�
 ピックアップオブジェクトから `PlayerAudio Regulator Switch` を操作できるようにする補助コンポーネントです。  
 `PlayerAudio Regulator Switch` がManual Syncのため、VRC ObjectSyncと共存するための措置です。
 
-- Linked Switch : ここにセットした `PlayerAudio Regulator Switch` に向けてローカルプレイヤーを登録/解除します
+- Linked Switch : ここに指定した `PlayerAudio Regulator Switch` に向けてプレイヤーを登録/解除します
 - Assign Event : このイベントが発火した時にローカルプレイヤーを登録します
   - On Pickup : このピックアップオブジェクトをピックアップした時に実行します
   - On Pickup Use Down : このピックアップオブジェクトをピックアップ中にトリガーした時に実行します
   - On Pickup Use Up : このピックアップオブジェクトをピックアップ中、トリガーを解放した時に実行します
-  - On Drop : このピックアップオブジェクトをドロップした時に実行します
+  - On Drop : このピックアップオブジェクトを手放した時に実行します
 - Release Event : このイベントが発火した時にローカルプレイヤーを解除します
   - On Pickup : このピックアップオブジェクトをピックアップした時に実行します
   - On Pickup Use Down : このピックアップオブジェクトをピックアップ中にトリガーした時に実行します
   - On Pickup Use Up : このピックアップオブジェクトをピックアップ中、トリガーを解放した時に実行します
-  - On Drop : このピックアップオブジェクトをドロップした時に実行します
+  - On Drop : このピックアップオブジェクトを手放した時に実行します
 
 ### PARListController
 
 このコンポーネントと一緒にコライダーを付けて、インタラクトスイッチとして `PlayerAudio Regulator List` を操作できるようにする補助コンポーネントです。
 
-- Target List :  ここにセットした `PlayerAudio Regulator List` に向けてローカルプレイヤーを登録/解除します
+- Target List :  ここに指定した `PlayerAudio Regulator List` に向けてプレイヤーを登録/解除します
 - Switch Mode : このオブジェクトをインタラクトした時の挙動です
-  - Assign : インタラクトしたプレイヤーをこのコンポーネントに登録します
-  - Release : インタラクトしたプレイヤーをこのコンポーネントから解除します
+  - Assign : インタラクトしたプレイヤーを指定した `PlayerAudio Regulator List` に登録します
+  - Release : インタラクトしたプレイヤーを指定した `PlayerAudio Regulator List` から解除します
   - Release All : 指定した `PlayerAudio Regulator List` に登録されている全プレイヤーを解除します
 
 ## サンプル
