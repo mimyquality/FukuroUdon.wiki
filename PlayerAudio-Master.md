@@ -2,8 +2,6 @@
 
 VRChatのワールドに設置して、インスタンス内の各プレイヤーの声量とアバター音量を統括管理し制御するためのギミックです。  
 組み合わせにより、ミュート/シャウトエリア、メガホン、遠隔通話などの機能を同時に組み込むことができるようになります。  
-![image](https://user-images.githubusercontent.com/86596687/232226735-db6c070c-8c42-4cfc-9a2d-464c8aa9d9ba.png)
-
 
 ## 使い方
 
@@ -57,7 +55,7 @@ VRChatのワールドに設置して、インスタンス内の各プレイヤ�
 
 このコンポーネントと一緒に付いたコライダーの範囲に居るプレイヤーとマッチするようになります。  
 使えるコライダーの種類は `Box Collider`, `Sphere Collider`, `Capsule Collider`, **Convexにチェックを入れた** `Mesh Collider` の4つです。  
-
+![image](https://user-images.githubusercontent.com/86596687/232227012-264e4839-77c4-4e2c-9425-077c885a3e48.png)
 
 ### PlayerAudio Regulator Switch
 
