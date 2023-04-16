@@ -4,7 +4,7 @@ VRChatのワールドに置くことで、コントローラー(キーボード)
 
 ## パッケージ内容
 
-- InputFlyingSystemギミック
+- Input Flying Systemギミック
 
 ## 使い方
 

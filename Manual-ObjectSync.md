@@ -6,7 +6,7 @@ Transformの変更はオブジェクトのオーナーの元でチェックさ�
 
 ## パッケージ内容
 
-- ManualObjectSyncギミック
+- Manual ObjectSyncギミック
 
 ## 使い方
 

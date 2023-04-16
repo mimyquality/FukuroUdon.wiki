@@ -3,16 +3,41 @@
 VRChatのワールドに設置して、インスタンス内の各プレイヤーの声量とアバター音量を統括管理し制御するためのギミックです。  
 組み合わせにより、ミュート/シャウトエリア、メガホン、遠隔通話などの機能を同時に組み込むことができるようになります。  
 
+## パッケージ内容
+
+- プレイヤー声量、アバター音量の統括管理ギミック
+- 本ギミックを扱うための補助スクリプト
+- ギミック組み合わせ例のサンプルプレハブ
+
 ## 使い方
 
-*Samples/PlayerAudioMaster* フォルダーの中にある *PlayerAudioMaster_Sample* をHierarchyに置いてUnpackし、中の設定を書き換えたり、必要に応じて複製・削除して調整してください。  
+*Samples/PlayerAudioMaster* フォルダーの中に、全サンプル構築済みのプレハブである *PlayerAudioMaster_Sample* が入っています。Hierarchyに置いてUnpackし、中の設定を書き換えたり、必要に応じて複製・削除して調整してください。  
+プレハブにないものは、新たにゲームオブジェクトを作り、Add Componentから Fukuro Udon > PlayerAudio Master と辿って欲しいコンポーネントをアタッチして設定してください。  
 ![image](https://user-images.githubusercontent.com/86596687/231753249-50531452-493d-4353-a5fa-50211a191f69.png)
 
-プレハブにないものは、新たにゲームオブジェクトを作り、Add Componentから Fukuro Udon > PlayerAudio Master と辿って欲しいコンポーネントをアタッチして設定してください。  
-設定が終わったら、 `Player Audio Regulator系コンポーネント` が付いたオブジェクトを全て、 `Player Audio Supervisor` の `Player Audio Regulators` 配列にセットしてください。この配列での並び順が、複数にマッチする時の優先順になります。(上にある方が優先)  
-配列の全ての条件にマッチしなかった場合は、 `Player Audio Supervisor` に設定したデフォルト値に書き戻されます。
+このギミックは、インスタンス内の全てのプレイヤーの状態を統括管理する [[PlayerAudio Supervisor|PlayerAudio-Master#playeraudio-supervisor]] コンポーネントと、各プレイヤーの状態と適用するプレイヤー声量・アバター音量を設定する [[PlayerAudio Regulator|PlayerAudio-Master#playeraudio-regulator-%E5%85%B1%E9%80%9A%E9%A0%85]] 系コンポーネントの2種類で構成されます。  
+`PlayerAudio Supervisor` コンポーネントは、ワールドの**シーン中に一つだけ**置くようにしてください。複数置くと競合します。  
+`PlayerAudio Regulator` 系コンポーネントが付いたオブジェクトの設置が終わったら、全て `PlayerAudio Supervisor` の `Player Audio Regulators` 配列にセットしてください。この配列での並び順が、複数の条件にマッチする時の優先順になります。(上にある方が優先)  
+配列の全ての条件にマッチしなかった場合は `PlayerAudio Supervisor` に設定したデフォルト値に書き戻されます。
 
 プレイヤー声量とアバター音量の各設定値の詳細は[公式ドキュメント](https://docs.vrchat.com/docs/player-audio)を参照ください。
+
+### Mute Area
+
+このプレハブは `PlayerAudio Regulator Area` を用いて、範囲内のプレイヤーをミュート状態にする設定にしてあります。
+
+### Channeling Area
+
+このプレハブは `PlayerAudio Regulator Area` を用いて、自身(ローカルプレイヤー)と同じ範囲内、もしくは同じチャンネル番号の `PlayerAudio Regulator` にマッチするプレイヤーと通話状態にする設定にしてあります。
+
+### Shout Switch
+
+このプレハブは補助コンポーネントを使い、メガホン(Megaphone)オブジェクトをピックアップしてトリガーを引いている間、トリガーしているプレイヤーの声がインスタンス全域に届くギミックとして設定してあるプレハブです。(デスクトップモードの場合はピックアップして左クリック中)
+
+### Grouping List
+
+このプレハブは補助コンポーネントを使い、Assignスイッチを押したプレイヤーが `PlayerAudio Regulator List` コンポーネントに登録されていき、同じチャンネル同士として通話状態にする設定がしてあります。  
+また、スイッチを押したプレイヤーがリストから解除されるReleaseスイッチ、スイッチを押すと登録済みの全プレイヤーを解除するRelease Allスイッチも同梱されています。
 
 ## 高度な使い方
 
@@ -37,7 +62,7 @@ VRChatのワールドに設置して、インスタンス内の各プレイヤ�
 ### PlayerAudio Regulator (共通項)
 
 - Enable Channel Mode : チャンネル機能を有効にします
-- Channel : チャンネル番号を指定します
+- Channel : チャンネル番号
 - White List Player Name : この配列に登録された名前のプレイヤーのみが条件にマッチするようになります。配列Sizeが0ならこの機能は使われません
 - Voice Gain : プレイヤー声量のゲイン(増幅値)
 - Voice Distance Near : プレイヤー声量の距離減衰開始距離 (単位meter)
@@ -93,16 +118,16 @@ VRChatのワールドに設置して、インスタンス内の各プレイヤ�
 `PlayerAudio Regulator Switch` がManual Syncのため、VRC ObjectSyncと共存するための措置です。
 
 - Linked Switch : ここに指定した `PlayerAudio Regulator Switch` に向けてプレイヤーを登録/解除します
-- Assign Event : このイベントが発火した時にローカルプレイヤーを登録します
-  - On Pickup : このピックアップオブジェクトをピックアップした時に実行します
-  - On Pickup Use Down : このピックアップオブジェクトをピックアップ中にトリガーした時に実行します
-  - On Pickup Use Up : このピックアップオブジェクトをピックアップ中、トリガーを解放した時に実行します
-  - On Drop : このピックアップオブジェクトを手放した時に実行します
-- Release Event : このイベントが発火した時にローカルプレイヤーを解除します
-  - On Pickup : このピックアップオブジェクトをピックアップした時に実行します
-  - On Pickup Use Down : このピックアップオブジェクトをピックアップ中にトリガーした時に実行します
-  - On Pickup Use Up : このピックアップオブジェクトをピックアップ中、トリガーを解放した時に実行します
-  - On Drop : このピックアップオブジェクトを手放した時に実行します
+- Assign Event : ローカルプレイヤーを登録するイベントを指定します
+  - On Pickup : このピックアップオブジェクトをピックアップした時
+  - On Pickup Use Down : このピックアップオブジェクトをピックアップ中にトリガーした時
+  - On Pickup Use Up : このピックアップオブジェクトをピックアップ中、トリガーを解放した時
+  - On Drop : このピックアップオブジェクトを手放した時
+- Release Event : 登録されたプレイヤーを解除するイベントを指定します
+  - On Pickup : このピックアップオブジェクトをピックアップした時
+  - On Pickup Use Down : このピックアップオブジェクトをピックアップ中にトリガーした時
+  - On Pickup Use Up : このピックアップオブジェクトをピックアップ中、トリガーを解放した時
+  - On Drop : このピックアップオブジェクトを手放した時
 
 ### PARListController
 
