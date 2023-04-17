@@ -11,13 +11,13 @@ VRChatのワールドに設置して、インスタンス内の各プレイヤ�
 
 ## 使い方
 
-*Samples/PlayerAudioMaster* フォルダーの中に、全サンプル構築済みのプレハブである *PlayerAudioMaster_Sample* が入っています。Hierarchyに置いてUnpackし、中の設定を書き換えたり、必要に応じて複製・削除して調整してください。  
+*Samples/PlayerAudioMaster* フォルダーの中に、全サンプル構築済みのプレハブである *PlayerAudioMaster_Sample* が入っています。Hierarchyに置いてUnpackし、中の設定を書き換えたり、必要に応じて複製・削除して調整してください。サンプルの各プレハブの内容については後述します。  
 プレハブにないものは、新たにゲームオブジェクトを作り、Add Componentから Fukuro Udon > PlayerAudio Master と辿って欲しいコンポーネントをアタッチして設定してください。  
 ![image](https://user-images.githubusercontent.com/86596687/231753249-50531452-493d-4353-a5fa-50211a191f69.png)
 
-このギミックは、インスタンス内の全てのプレイヤーの状態を統括管理する [[PlayerAudio Supervisor|PlayerAudio-Master#playeraudio-supervisor]] コンポーネントと、各プレイヤーの状態と適用するプレイヤー声量・アバター音量を設定する [[PlayerAudio Regulator|PlayerAudio-Master#playeraudio-regulator-%E5%85%B1%E9%80%9A%E9%A0%85]] 系コンポーネントの2種類で構成されます。  
+このギミックは、インスタンス内の全てのプレイヤーの状態を統括管理する `PlayerAudio Supervisor` コンポーネントと、各プレイヤーとの条件マッチ状況と適用するプレイヤー声量・アバター音量を設定する `PlayerAudio Regulator` 系コンポーネントの2種類で構成されます。  
 `PlayerAudio Supervisor` コンポーネントは、ワールドの**シーン中に一つだけ**置くようにしてください。複数置くと競合します。  
-`PlayerAudio Regulator` 系コンポーネントが付いたオブジェクトの設置が終わったら、全て `PlayerAudio Supervisor` の `Player Audio Regulators` 配列にセットしてください。この配列での並び順が、複数の条件にマッチする時の優先順になります。(上にある方が優先)  
+`PlayerAudio Regulator` 系コンポーネントが付いたオブジェクトの設置が終わったら、全て `PlayerAudio Supervisor` コンポーネントの `Player Audio Regulators` 配列にセットしてください。この配列での並び順が、複数の条件にマッチする時の優先順になります。(上にある方が優先)  
 配列の全ての条件にマッチしなかった場合は `PlayerAudio Supervisor` に設定したデフォルト値に書き戻されます。
 
 ### Mute Area
@@ -39,13 +39,19 @@ VRChatのワールドに設置して、インスタンス内の各プレイヤ�
 
 ## 音声設定TIPS
 
-Udonからプレイヤーの声とアバターの音を2D音源化する事はできないため、Distance NearとDistance Farを両方最大値の999,999(m)に設定する事で疑似的に再現します。Nearの範囲内つまり距離減衰なしの音量で聞こえるようになるため、Gain(ゲイン、増幅値)は0～5くらいの小さめの値にする事をオススメします。  
+距離減衰を無効にするには、Udonからプレイヤーの声とアバターの音を2D音源化する事ができないため、Distance NearとDistance Farを両方最大値の999,999(m)に設定して疑似的に再現します。距離減衰せずに元の音量で聞こえるようになるため、Gain(ゲイン、増幅値)は0～5くらいの小さめの値にする事をオススメします。  
 逆にミュートにしたい場合はNearとFarを両方0にしてください。  
-この設定のためにVolumetric Radiusは触らないで、**0のまま**にしておいてください。
+Volumetric Radiusはこの設定のために触らないで、**0のまま**にしておく事を推奨します。
 
 アバター音量の各種設定は、アバターの音源に元々設定されている値とUdonから設定された値のうち小さい方が採用されます。扱う際は考慮すると良いでしょう。
 
 プレイヤー声量とアバター音量の各設定値の詳細は[公式ドキュメント](https://docs.vrchat.com/docs/player-audio)を参照ください。
+
+`PlayerAudio Regulator` にはチャンネル機能があり、個別に有効無効を選べます。  
+有効にすると、条件にマッチしたプレイヤーにはまずチャンネル番号が割り振られるようになり、自身(ローカルプレイヤー)とチャンネル番号が一致した時のみ、その `PlayerAudio Regulator` の設定を適用するようになります。
+
+`PlayerAudio Regulator` にはホワイトリスト機能があり、 `White List Player Name` 配列にプレイヤーの名前(Display Name)をセットすることで、その名前と一致するプレイヤーのみが条件にマッチするようになります。  
+主にイベントスタッフ専用の音量設定をしたい場合などに使う事を想定しています。
 
 ## 高度な使い方
 
