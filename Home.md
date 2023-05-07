@@ -1,6 +1,8 @@
 ## 概要
 
-Fukuro Udonは[BOOTHで展開](https://mimyquality.booth.pm/item_lists/rdaT1p1m)していたU#ギミック達のおまとめVPMパッケージです。以下の機能を含みます。
+Fukuro Udonはみみー作のU#ギミック群おまとめVPMパッケージです。  
+[BOOTHで展開](https://mimyquality.booth.pm/item_lists/rdaT1p1m)していたU#ギミック達もこちらに移行しています。  
+以下の機能を含みます。
 
 - [[Active Relay|Active-Relay]]
 - [[GameObject Celler|GameObject-Celler]]
