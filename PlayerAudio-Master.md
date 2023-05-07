@@ -18,7 +18,7 @@ VRChatのワールドに設置して、インスタンス内の各プレイヤ�
 このギミックは、インスタンス内の全てのプレイヤーの状態を統括管理する `PlayerAudio Supervisor` コンポーネントと、各プレイヤーとの条件マッチ状況と適用するプレイヤー声量・アバター音量を設定する `PlayerAudio Regulator` 系コンポーネントの2種類で構成されます。  
 `PlayerAudio Supervisor` コンポーネントは、ワールドの**シーン中に一つだけ**置くようにしてください。複数置くと競合します。  
 `PlayerAudio Regulator` 系コンポーネントが付いたオブジェクトの設置が終わったら、全て `PlayerAudio Supervisor` コンポーネントの `Player Audio Regulators` 配列にセットしてください。この配列での並び順が、複数の条件にマッチする時の優先順になります。(上にある方が優先)  
-配列の全ての条件にマッチしなかった場合は `PlayerAudio Supervisor` に設定したデフォルト値に書き戻されます。
+プレイヤーがAudio Regulators配列の全ての条件にマッチしなかった場合は、 `PlayerAudio Supervisor` に設定したデフォルト値に書き戻されます。
 
 ### Mute Area
 
