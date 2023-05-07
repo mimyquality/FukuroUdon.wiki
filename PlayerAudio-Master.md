@@ -53,6 +53,8 @@ Volumetric Radiusはこの設定のために触らないで、**0のまま**に�
 `PlayerAudio Regulator` にはホワイトリスト機能があり、 `White List Player Name` 配列にプレイヤーの名前(Display Name)をセットすることで、その名前と一致するプレイヤーのみが条件にマッチするようになります。  
 主にイベントスタッフ専用の音量設定をしたい場合などに使う事を想定しています。
 
+プライベートルーム的な設定にしたい場合、デフォルト( `PlayerAudio Spervisor` )の音量をミュートに設定しておき、プレイヤーが移動可能な範囲全域に通常会話ゾーンとして `PlayerAudio Regulator Area` を割り当てたうえで、プライベートルームにも別チャンネルにした `PlayerAudio Regulator Area` を(優先度高めで)割り当てる運用がオススメです。
+
 ## 高度な使い方
 
 ### PlayerAudio Supervisor
