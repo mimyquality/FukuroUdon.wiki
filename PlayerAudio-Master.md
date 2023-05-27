@@ -20,6 +20,8 @@ VRChatのワールドに設置して、インスタンス内の各プレイヤ�
 `PlayerAudio Regulator` 系コンポーネントが付いたオブジェクトの設置が終わったら、全て `PlayerAudio Supervisor` コンポーネントの `Player Audio Regulators` 配列にセットしてください。この配列での並び順が、複数の条件にマッチする時の優先順になります。(上にある方が優先)  
 プレイヤーがAudio Regulators配列の全ての条件にマッチしなかった場合は、 `PlayerAudio Supervisor` に設定したデフォルト値に書き戻されます。
 
+![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/ab7c61f3-f531-401f-81db-70240b9c5fac)
+
 ###  PlayerAudioMaster_Sample
 
 このプレハブは全コンポーネントをとりあえず突っ込んだデモサンプルです。
