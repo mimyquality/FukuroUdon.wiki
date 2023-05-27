@@ -13,14 +13,12 @@ VRChatのワールドに設置して、インスタンス内の各プレイヤ�
 
 *Samples/PlayerAudioMaster* フォルダーの中に、構築済みのサンプルプレハブ各種が入っています。Hierarchyに置いてUnpackし、中の設定を書き換えたり、必要に応じて複製・削除して調整してください。サンプルの各プレハブの内容については後述します。  
 プレハブにないものは、新たにゲームオブジェクトを作り、Add Componentから Fukuro Udon > PlayerAudio Master と辿って欲しいコンポーネントをアタッチして設定してください。  
-![image](https://user-images.githubusercontent.com/86596687/231753249-50531452-493d-4353-a5fa-50211a191f69.png)
+![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/ab7c61f3-f531-401f-81db-70240b9c5fac)
 
 このギミックは、インスタンス内の全てのプレイヤーの状態を統括管理する `PlayerAudio Supervisor` コンポーネントと、各プレイヤーとの条件マッチ状況と適用するプレイヤー声量・アバター音量を設定する `PlayerAudio Regulator` 系コンポーネントの2種類で構成されます。  
 `PlayerAudio Supervisor` コンポーネントは、ワールドの**シーン中に一つだけ**置くようにしてください。複数置くと競合します。  
 `PlayerAudio Regulator` 系コンポーネントが付いたオブジェクトの設置が終わったら、全て `PlayerAudio Supervisor` コンポーネントの `Player Audio Regulators` 配列にセットしてください。この配列での並び順が、複数の条件にマッチする時の優先順になります。(上にある方が優先)  
 プレイヤーがAudio Regulators配列の全ての条件にマッチしなかった場合は、 `PlayerAudio Supervisor` に設定したデフォルト値に書き戻されます。
-
-![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/ab7c61f3-f531-401f-81db-70240b9c5fac)
 
 ###  PlayerAudioMaster_Sample
 
