@@ -7,6 +7,7 @@ Transformの変更はオブジェクトのオーナーの元でチェックさ�
 ## パッケージ内容
 
 - Manual ObjectSyncギミック
+- 同期オブジェクト専用 一括位置リセットスイッチ
 
 ## 使い方
 
@@ -22,6 +23,11 @@ ManualObjectSyncを付けたいオブジェクトをHierarchyから選択し、�
 
 ※ `Rigidbody` の `Is Kinematic` がオフでも同期しようとはしますが、スムージング機能はありません。常時動き続けるようなオブジェクトには `VRC Object Sync` の使用を検討してください。  
 ※ アバターをHideやFallbackしていたり、PC⇔Quest間などで異なるアバターが見えている場合、ピックアップ中の位置や向きがズレて見える事がありますが、ドロップすると正確な位置に同期します。  
+
+### 位置一括リセットスイッチ
+サンプルに位置一括リセットスイッチのプレハブが入っています。  
+インタラクトすると `Reset Objects` 配列にセットされた同期オブジェクトを初期位置に戻すギミックです。  
+具体的には、 `VRC ObjectSync` や `Manual ObjectSync` 、 `SmartObjectSync` 、または `Respawn()` メソッドを持つUdonスクリプトが付いたオブジェクトのOwnerにRespawn()を実行させます。
 
 ## 高度な使い方
 
@@ -43,6 +49,7 @@ ManualObjectSyncを付けたいオブジェクトをHierarchyから選択し、�
 | bool   | Pickupable   | `VRC Pickup` が一緒に付いている場合、その `Pickupable` パラメーターを変更します。  |
 | void   | Respawn()    | オブジェクトを初期位置に強制移動させます。                                  |
 | void   | ResetScale() | オブジェクトのスケールを初期サイズに変更します。                            |
+
 ## サンプル
 
 以下のワールドにサンプルを設置しています。
