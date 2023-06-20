@@ -26,9 +26,12 @@ ManualObjectSyncを付けたいオブジェクトをHierarchyから選択し、�
 ※ アバターをHideやFallbackしていたり、PC⇔Quest間などで異なるアバターが見えている場合、ピックアップ中の位置や向きがズレて見える事がありますが、ドロップすると正確な位置に同期します。
 
 ### 位置一括リセットスイッチ
+
 サンプルに位置一括リセットスイッチのプレハブが入っています。  
 インタラクトすると `Reset Objects` 配列にセットされた同期オブジェクトを初期位置に戻すギミックです。  
 具体的には、 `VRC ObjectSync` や `Manual ObjectSync` 、 `SmartObjectSync` 、または `Respawn()` メソッドを持つUdonスクリプトが付いたオブジェクトのOwnerにRespawn()を実行させます。
+
+### ピックアップイベント転送スクリプト
 
 オマケで、ピックアップ系イベント(OnPickup, OnPickupUseDown, OnPickupUseUp, OnDrop)を別のオブジェクトに付いた `UdonBehaviour` (またはU#スクリプト)に横流しできる、 `Pickup Event Transfer` コンポーネントを追加しました。  
 `VRC Object Sync` を使ったピックアップオブジェクトから *ManualSync* な `UdonBehaviour` 、U#スクリプトを使いたい場合に便利です。
