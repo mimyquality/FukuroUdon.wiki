@@ -31,6 +31,12 @@ ManualObjectSyncを付けたいオブジェクトをHierarchyから選択し、�
 インタラクトすると `Reset Objects` 配列にセットされた同期オブジェクトを初期位置に戻すギミックです。  
 具体的には、 `VRC ObjectSync` や `Manual ObjectSync` 、 `SmartObjectSync` 、または `Respawn()` メソッドを持つUdonスクリプトが付いたオブジェクトのOwnerにRespawn()を実行させます。
 
+### オブジェクト追従化コライダー
+
+サンプルにMOS Attacherという名前でオブジェクト追従化コライダーのプレハブが入っています。  
+このコライダーに接触(コリジョン or トリガー)した `Manual Object Sync` をアタッチモードにします。  
+主にピックアップオブジェクトを引き出しの中に閉まっておいたり、トレーの上に乗せて運んだり、といった利用を想定しています。
+
 ### ピックアップイベント転送スクリプト
 
 オマケで、ピックアップ系イベント(OnPickup, OnPickupUseDown, OnPickupUseUp, OnDrop)を別のオブジェクトに付いた `UdonBehaviour` (またはU#スクリプト)に横流しできる、 `Pickup Event Transfer` コンポーネントを追加しました。  
