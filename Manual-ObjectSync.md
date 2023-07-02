@@ -39,7 +39,7 @@ ManualObjectSyncを付けたいオブジェクトをHierarchyから選択し、�
 
 ### ピックアップイベント転送スクリプト
 
-オマケで、ピックアップ系イベント(OnPickup, OnPickupUseDown, OnPickupUseUp, OnDrop)を別のオブジェクトに付いた `UdonBehaviour` (またはU#スクリプト)に横流しできる、 `Pickup Event Transfer` コンポーネントを追加しました。  
+オマケで、ピックアップ系イベント(OnPickup, OnPickupUseDown, OnPickupUseUp, OnDrop)とInteractイベントをを別のオブジェクトに付いた `UdonBehaviour` (またはU#スクリプト)に横流しできる、 `Pickup Event Transfer` コンポーネントを追加しました。  
 `VRC Object Sync` を使ったピックアップオブジェクトから *ManualSync* な `UdonBehaviour` 、U#スクリプトを使いたい場合に便利です。
 
 ## 高度な使い方
@@ -62,6 +62,7 @@ ManualObjectSyncを付けたいオブジェクトをHierarchyから選択し、�
 | bool   | IsKinematic  | `RigidBody` が一緒に付いている場合、その `Is Kinematic` パラメーターを変更します。 |
 | bool   | Pickupable   | `VRC Pickup` が一緒に付いている場合、その `Pickupable` パラメーターを変更します。  |
 | bool   | IsHeld       | オブジェクトをピックアップ中か。他人がピックアップ中もtrueになります。(読み取り線用) |
+| PickupHand | PickupHand | どちらの手でピックアップしているか。他人がピックアップ中も変化します。(読み取り線用) |
 | bool   | IsEquiped    | オブジェクトがボーン装着モードか。(読み取り線用)                                  |
 | bool   | IsAttached   | オブジェクトがアタッチモードか。(読み取り線用)                                    |
 | void   | Respawn()    | オブジェクトを初期位置に強制移動させます。                                        |
