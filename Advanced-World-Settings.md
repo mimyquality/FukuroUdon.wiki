@@ -52,7 +52,7 @@ VRCSDKのサンプルフォルダーに入っているVRCWorldプレハブに付
 - Avatar Audio Custom Curve : アバター音源の設定済みカスタムカーブを使うかどうかの設定、オフの場合アバターの設定値が採用されます
 
 ### アバタースケーリング関連(プレイヤー操作)
-- Initialize Avatar Scaling : プレイヤーのアバタースケーリング関連を初期化するか
+- Initialize Avatar Scaling : プレイヤーのアバタースケーリング関連を以下の設定値で初期化するか
 - Allow Manual Avatar Scaling : プレイヤーにアバターのスケール操作を許可する
 - Avatar Eye Height Minimum : スケール操作の下限値 (単位meter)
 - Avatar Eye Height Maximum : スケール操作の上限値 (単位meter)
