@@ -10,6 +10,8 @@ VRCSDKのサンプルフォルダーに入っているVRCWorldプレハブに付
 
 ## 使い方
 
+![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/5030dfa7-4c5b-4534-9e69-9c0c4a113d7b)
+
 これから新しくワールドを作る場合は、Sampleフォルダーの**VRCWorld**プレハブをHierarchyに一つだけ置いて、各種パラメーターを設定してください。
 
 既にシーン中に**VRCWorld**がある場合は、 `VRC Scene Descriptor` と一緒に付いている `WorldSettings` のUdonコンポーネントをRemoveして、代わりに**AdvancedWorldSettings**プレハブをHierarchyに一つだけ置いてください。  
