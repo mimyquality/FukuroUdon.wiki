@@ -57,6 +57,7 @@ VRCSDKのサンプルフォルダーに入っているVRCWorldプレハブに付
 - Avatar Eye Height Minimum : スケール操作の下限値 (単位meter)
 - Avatar Eye Height Maximum : スケール操作の上限値 (単位meter)
 
-### アバタースケーリング関連
+### アバタースケーリング関連(初期化)
 - Initialize Avatar Eye Hight : アバタースケールを初期化するか。チェックを入れたタイミングで初期化されるようになります
-- Avatar Eye Height : アバターのスケールが強制的にこの値に初期化されます (単位meter)
+- Avatar Eye Height Lower Limit : アバタースケールがこの値以下の場合、この値で初期化されます (単位meter)
+- Avatar Eye Height Upper Limit : アバタースケールがこの値以上の場合、この値で初期化されます (単位meter)
