@@ -5,6 +5,7 @@ Fukuro Udonはみみー作のU#ギミック群おまとめVPMパッケージで�
 以下の機能を含みます。
 
 - [[Active Relay|Active-Relay]]
+- [[Advanced World Settings|Advanced-World-Settings]]
 - [[GameObject Celler|GameObject-Celler]]
 - [[Grab SlideDoor|Grab-SlideDoor]]
 - [[Input Flying System|Input-Flying-System]]
