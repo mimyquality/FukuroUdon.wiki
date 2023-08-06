@@ -3,6 +3,10 @@
 自分自身を含めた、ワールドにJoinしたプレイヤーの初期設定をするギミックです。  
 VRCSDKのサンプルフォルダーに入っているVRCWorldプレハブに付いている `WorldSettings` を、より多機能にしたようなものになります。
 
+## 導入手順
+
+[README](../blob/main/README.md)
+
 ## パッケージ内容
 
 - VRCWorldプレハブ
