@@ -12,6 +12,10 @@ VRにおいて、視界にピッタリ張り付くHUD(Head Up Display、いわ�
 [TextMeshPro を常に最前面に表示させる](https://xrdnk.hateblo.jp/entry/textmeshpro_overlay)  
 [UIがオブジェクトに隠れてしまう時の対処法](https://raspberly.hateblo.jp/entry/VrFollowHUD#UI%E3%81%8C%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%81%AB%E9%9A%A0%E3%82%8C%E3%81%A6%E3%81%97%E3%81%BE%E3%81%86%E6%99%82%E3%81%AE%E5%AF%BE%E5%87%A6%E6%B3%95)
 
+## 導入手順
+
+[README](../blob/main/README.md)
+
 ## パッケージ内容
 
 - VR Fllow HUDギミック
