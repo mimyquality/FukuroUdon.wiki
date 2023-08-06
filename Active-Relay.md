@@ -5,7 +5,7 @@
 
 ## 導入手順
 
-[README](../blob/main/README.md)
+https://github.com/mimyquality/FukuroUdon/wiki#%E5%B0%8E%E5%85%A5%E6%89%8B%E9%A0%86
 
 ## パッケージ内容
 
