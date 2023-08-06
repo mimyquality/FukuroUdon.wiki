@@ -6,6 +6,10 @@ VRChatのワールドに置くことで、コントローラー(キーボード)
 
 - Input Flying Systemギミック
 
+## 導入手順
+
+[README](../blob/main/README.md)
+
 ## 使い方
 
 プレハブをHierarchyに置くだけで有効になります。　　
