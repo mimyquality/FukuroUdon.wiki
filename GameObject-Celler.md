@@ -5,6 +5,10 @@ VRChatのワールドに置いて、多量のオブジェクトのアクティ�
 
 有り体に言うと、 `VRC Object Pool` を操作するU#スクリプトセットです。
 
+## 導入手順
+
+[README](../blob/main/README.md)
+
 ## パッケージ内容
 
 - `VRCObjectPool` をUdonから操作しやすくするマネージャーコンポーネント
