@@ -4,6 +4,10 @@
 これは *ManualSync* な `VRC Object Sync` として置き換える事を目指したU#スクリプトで、オブジェクトにアタッチするだけでTransformの位置、回転、スケールの変更が自動的に同期されるようになります。  
 Transformの変更はオブジェクトのオーナーの元でチェックされ、Transformに変更があった時だけ非オーナーに同期が走るようになっています。もちろんLater-joinerにも同期します。
 
+## 導入手順
+
+[README](../blob/main/README.md)
+
 ## パッケージ内容
 
 - Manual ObjectSyncギミック
