@@ -31,8 +31,8 @@ VRChatのワールドに置くことで、コントローラー(キーボード)
 - Flight Gravity　： 飛行状態のプレイヤーに掛かる重力値
 - Damp Time　： 飛行中に入力を止めた際の制動力
 - Dead Zone　： 飛行中に入力を受け付ける閾値
-- Rise Key Code　： DTモードで飛行移動の上昇操作に使うキー。デフォルトはQ
-- Fall Key Code　： DTモードで飛行移動の下降操作に使うキー。デフォルトはE
+- Rise Key Code　： DTモードで飛行移動の上昇操作に使うキー。デフォルトはE
+- Fall Key Code　： DTモードで飛行移動の下降操作に使うキー。デフォルトはQ
 
 ## サンプル
 
