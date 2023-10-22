@@ -29,7 +29,9 @@ VRにおいて、視界にピッタリ張り付くHUD(Head Up Display、いわ�
 
 ### パラメーターについて
 
-- Tracking Point ： 追従箇所を指定します。Head/Right Hand/Left Hand/Origin(プレイヤーの原点)から選択できます
+- Tracking Point ： 追従箇所を指定します。Head/Right Hand/Left Hand/Origin(ルームスケールの原点)/AvatarRootから選択できます
+- Enable Position : 有効にすると、位置がTracking Pointに向かって追従するようになります。
+- Enable Rotation : 有効にすると、向きがTracking Pointに向かって追従するようになります。
 - VR Only ： 有効にすると、デスクトップモードの時のみ位置と回転が遅延せずに追従します
 - Sync Potision ： 有効にすると、位置が遅延せずに追従します
 - Follow Move Speed ： 追いつく移動速度
@@ -47,6 +49,8 @@ VRにおいて、視界にピッタリ張り付くHUD(Head Up Display、いわ�
 
 このギミック自体はパラメーターの *Tracking Point* で指定した部位に追従するだけのギミックです。そのため、色々応用が利くと思います。  
 また、一部のパラメーターは他のUdon Graph、U#から操作可能です。
+
+遅延追従が不要の場合は、余分なパラメーターや処理を省いた、 `LocalPlayer Tracking Tracker` コンポーネントを使えます。
 
 ## サンプル
 
