@@ -7,7 +7,9 @@
 
 ## 導入手順
 
-[README](../blob/main/README.md)
+[README](../blob/main/README.md)  
+プレイヤーオンリーミラーには [VRCPlayersOnlyMirror (背景なし No background)](https://booth.pm/ja/items/2685621) のシェーダーを使用しています。
+このギミックをそのまま使う場合は、こちらも追加でインポートしてください。
 
 ## パッケージ内容
 - `VRC Mirror Reflection` をUdonから操作しやすくするマネージャーコンポーネント
