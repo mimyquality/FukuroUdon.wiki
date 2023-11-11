@@ -27,7 +27,8 @@ UIデザインはUnity標準そのままなので、各々のワールドの雰�
 
 ## 使い方
 
-サンプルのプレハブをHierarchyに置いたら、 `Literature` オブジェクトの `Slide` 配列にテクスチャーをセットしてください。
+*Packages > Fukuro Udon > Samples > SmartSlideshow* にサンプルプレハブが入っています。  
+サンプルプレハブをHierarchyに置いたら、 `Literature` オブジェクトの `Slide` 配列にテクスチャーをセットしてください。  
 このスライドショーギミックに使うテクスチャーはTexture Typeを *Sprite (2D and UI)* 形式にしてください。  
 ※ `Image` コンポーネントの *Source Image* にセットしたものはVRC上では無視されます。  
 
