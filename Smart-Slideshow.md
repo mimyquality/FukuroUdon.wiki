@@ -93,5 +93,5 @@ https://docs.vrchat.com/docs/image-loading
 
 ## サンプル
 
-以下のワールドにサンプルを設置しています。
+以下のワールドにサンプルを設置しています。  
 https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b
