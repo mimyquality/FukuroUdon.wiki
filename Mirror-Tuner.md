@@ -20,7 +20,7 @@
 
 ## 使い方
 
-*Samples/MirrorTuner* フォルダー内にあるプレハブをHierarchyに置いて、良い感じに位置調整してください。また、ワールドの雰囲気に合わせてスイッチのテキストやメッシュはお好みで改変してください。  
+*Packages > Fukuro Udon > Samples > MirrorTuner* フォルダー内にあるプレハブをHierarchyに置いて、良い感じに位置調整してください。また、ワールドの雰囲気に合わせてスイッチのテキストやメッシュはお好みで改変してください。  
 *Profile* オブジェクト内の各ミラープロファイルの設定を調節する事で、そのプロファイルに切り替えた時に、その内容がミラーに反映されます。  
 プロファイルオブジェクトを増減させた場合は、 *Mirror* オブジェクトの `Mirror Tuner` コンポーネントの配列も増減させてください。なお、 `Mirror Profile Change Switch`  のターゲット番号が指定するものは、この配列番号です。  
 ![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/a645c9db-bd2e-49b5-8577-f13da9be9a65)
