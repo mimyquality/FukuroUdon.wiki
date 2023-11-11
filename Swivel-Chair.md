@@ -1,7 +1,7 @@
 ## 概要
 
 **このギミックは旧式です。後継のSwivelChair2をよろしくお願いします。**  
-[SwivelChair2](../Swivel-Chair-2)
+[[SwivelChair2|Swivel-Chair-2]]
 
 VRChatのワールドに設置できるギミック椅子です。  
 この椅子に座った際、以下の機能が使えます。
