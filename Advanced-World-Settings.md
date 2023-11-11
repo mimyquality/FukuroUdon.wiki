@@ -1,7 +1,8 @@
 ## 概要
 
 自分自身を含めた、ワールドにJoinしたプレイヤーの初期設定をするギミックです。  
-VRCSDKのサンプルフォルダーに入っているVRCWorldプレハブに付いている `WorldSettings` を、より多機能にしたようなものになります。
+Udonからプレイヤーに対して設定可能な、およそ全部の項目が設定できます。  
+VRCSDKのサンプルフォルダーに入っているVRCWorldプレハブでは物足りない人向けに…
 
 ## 導入手順
 
@@ -16,12 +17,13 @@ VRCSDKのサンプルフォルダーに入っているVRCWorldプレハブに付
 
 ![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/5030dfa7-4c5b-4534-9e69-9c0c4a113d7b)
 
-これから新しくワールドを作る場合は、Sampleフォルダーの**VRCWorld**プレハブをHierarchyに一つだけ置いて、各種パラメーターを設定してください。
+*Packages > Fukuro Udon > Samples > AdvancedWorldSettings* にサンプルプレハブが入っています。  
+これから新しくワールドを作る場合は、**VRCWorld**プレハブをHierarchyに一つだけ置いて、各種パラメーターを設定してください。  
 
 既にシーン中に**VRCWorld**がある場合は、 `VRC Scene Descriptor` と一緒に付いている `WorldSettings` のUdonコンポーネントをRemoveして、代わりに**AdvancedWorldSettings**プレハブをHierarchyに一つだけ置いてください。  
 どこに置いても構いませんが、アクティブにはしておいてください。
 
-分かる人向けに言うと、 `AdvancedWorldSettings` コンポーネントがHierarchy中に一つあれば良いので、これをVRC Scene DescriptorにAdd ComponentなどしてもOKです。
+分かる人向けに言うと、 `AdvancedWorldSettings` コンポーネントがHierarchy中に一つあれば良いので、これをVRC Scene Descriptorと同じオブジェクトにAdd ComponentなどしてもOKです。
 
 設定できるパラメーターには以下のものがあります。
 
@@ -62,6 +64,6 @@ VRCSDKのサンプルフォルダーに入っているVRCWorldプレハブに付
 - Avatar Eye Height Maximum : スケール操作の上限値 (単位meter)
 
 ### アバタースケーリング関連(初期化)
-- Initialize Avatar Eye Hight : アバタースケールを初期化するか。チェックを入れたタイミングで初期化されるようになります
+- Initialize Avatar Eye Hight : アバタースケールを初期化するか。チェックされていると、そのタイミングで初期化されるようになります
 - Avatar Eye Height Lower Limit : アバターのスケールがこの値以下だった場合、この値に初期化されます (単位meter)
 - Avatar Eye Height Upper Limit : アバターのスケールがこの値以上だった場合、この値に初期化されます (単位meter)
