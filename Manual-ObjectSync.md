@@ -31,7 +31,7 @@ ManualObjectSyncを付けたいオブジェクトをHierarchyから選択し、�
 
 ### 更新管理オブジェクト
 シーン上に `Manual Object Sync` があると、 `MOS Update Manager` と言う名前のオブジェクトがシーン上に一つ追加されます。 `Manual Object Sync` をシーン中に一つ以上使っている場合は、これを消さないでください。  
-誤って消してしまった場合は、どれでも良いので `Manual Object Sync` のパラメーターを変更してください。オブジェクトがシーン上に追加されます。(オブジェクト復旧後はパラメーターを戻し大丈夫です)。  
+誤って消してしまった場合は、どれでも良いので `Manual Object Sync` のパラメーターを変更してください。オブジェクトがシーン上に追加されます。(オブジェクト復旧後はパラメーターを戻して大丈夫です)。  
 `Manual Object Sync` の同期が動かないものが出た場合は、 `MOS Update Manager` コンポーネントのリセットを試してください。シーン中の全 `Manual Object Sync` を再設定します。
 
 ![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/82c06d74-3658-42d8-9f6f-8145e7964832)
