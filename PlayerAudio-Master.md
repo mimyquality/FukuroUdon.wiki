@@ -15,7 +15,7 @@ VRChatのワールドに設置して、インスタンス内の各プレイヤ�
 
 ## 使い方
 
-*Samples/PlayerAudioMaster* フォルダーの中に、構築済みのサンプルプレハブ各種が入っています。Hierarchyに置いてUnpackし、中の設定を書き換えたり、必要に応じて複製・削除して調整してください。サンプルの各プレハブの内容については後述します。  
+*Packages > Fukuro Udon > Samples > PlayerAudioMaster* フォルダーの中に、構築済みのサンプルプレハブ各種が入っています。Hierarchyに置いてUnpackし、中の設定を書き換えたり、必要に応じて複製・削除して調整してください。サンプルの各プレハブの内容については後述します。  
 プレハブにないものは、新たにゲームオブジェクトを作り、Add Componentから Fukuro Udon > PlayerAudio Master と辿って欲しいコンポーネントをアタッチして設定してください。  
 ![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/ab7c61f3-f531-401f-81db-70240b9c5fac)
 
