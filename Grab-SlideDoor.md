@@ -17,9 +17,10 @@ VRChatのワールドに設置できるドアギミックです。スライド�
 
 ## 使い方
 
-サンプルのプレハブをHierarchyに置いたら、それぞれのオブジェクトの子にある仮メッシュオブジェクトを消して、ドアのモデルに差し替えてください。  
+*Packages > Fukuro Udon > Samples > GrabSlideDoor* にサンプルプレハブが入っています。  
+サンプルプレハブをHierarchyに置いたら、それぞれのオブジェクトの子にある仮メッシュオブジェクトを消して、ドアのモデルに差し替えてください。  
 **PickupHandle** の子にはメッシュオブジェクトは入れずに、コライダーだけ取っ手にしたい位置・サイズに調整してください。位置はTransformで、大きさはColliderのSizeで調整することをお勧めします。  
-ドアの開閉状態を同期させたくない場合は、このオブジェクトに付いている `VRC Object Sync` をRemove(削除)して、 `Pickup Handle` のSyncronization Methodを *None* にしてください。
+ドアの開閉状態を同期させたくない場合は、このオブジェクトに付いている `VRC Object Sync` をRemove(削除)してください。
 
 スライドドアは `Limited Position Constraint` の、スイングドアは `Limited Look Constraint` の各パラメーターを調整する事で可動範囲を制限できます。
 
