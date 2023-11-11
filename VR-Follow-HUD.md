@@ -22,6 +22,7 @@ VRにおいて、視界にピッタリ張り付くHUD(Head Up Display、いわ�
 
 ## 使い方
 
+*Packages > Fukuro Udon > Samples > VRFollowHUD* にサンプルプレハブが入っています。  
 プレハブをHierarchyに置くだけで、 `VR Follow HUD` がアタッチさているオブジェクトがローカルプレイヤーに追従するようになっています。  
 追従させたいオブジェクトにこのコンポーネントを「Add Component」から直接アタッチしてもOKです。
 
