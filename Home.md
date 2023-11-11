@@ -13,8 +13,8 @@ Fukuro Udonはみみー作のU#ギミック群おまとめVPMパッケージで�
 - [[Mirror Tuner|Mirror-Tuner]]
 - [[PlayerAudio Master|PlayerAudio-Master]]
 - [[Smart Slideshow|Smart-Slideshow]]
-- [[Swivel Chair|Swivel-Chair]]
-- - [[Swivel Chair|Swivel-Chair-2]]
+- [[Swivel Chair (Deprecated)|Swivel-Chair]]
+- [[Swivel Chair 2|Swivel-Chair-2]]
 - [[VR Follow HUD|VR-Follow-HUD]]
 
 ## 使い方
