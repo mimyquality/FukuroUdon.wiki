@@ -18,7 +18,7 @@ VRChatのワールドに置いて、多量のオブジェクトのアクティ�
 
 ## 使い方
 
-*Samples/GameObjectCeller* フォルダー内にあるプレハブをHierarchyに置いたら、 `ObjectPool` オブジェクトの `VRC Object Pool` コンポーネントにある `Pool` 配列に管理したいオブジェクトを登録することで、ギミックの対象になります。  
+*Packages > Fukuro Udon > Samples > GameObjectCeller* フォルダー内にあるプレハブをHierarchyに置いたら、 `ObjectPool` オブジェクトの `VRC Object Pool` コンポーネントにある `Pool` 配列に管理したいオブジェクトを登録することで、ギミックの対象になります。  
 それぞれのスイッチの子にある仮メッシュオブジェクトを消して好きな見た目のスイッチに差し替え、コライダーサイズを調整してお使いください。  
 `Pool` 配列に登録したオブジェクトはワールド読み込み時に自動で非アクティブになるため、Hierarchy上で非表示にしておく必要はありません。また、アクティブ状態は同期しますが、位置同期はスポーンした時にしかしないため、必要に応じて登録オブジェクトに `VRC Object Sync` コンポーネントを追加してください。拙作[[Manual ObjectSync|Manual-ObjectSync]]を `VRC Object Sync` の代わりに使う事も可能です。
 
