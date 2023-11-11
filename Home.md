@@ -14,6 +14,7 @@ Fukuro Udonはみみー作のU#ギミック群おまとめVPMパッケージで�
 - [[PlayerAudio Master|PlayerAudio-Master]]
 - [[Smart Slideshow|Smart-Slideshow]]
 - [[Swivel Chair|Swivel-Chair]]
+- - [[Swivel Chair|Swivel-Chair-2]]
 - [[VR Follow HUD|VR-Follow-HUD]]
 
 ## 使い方
