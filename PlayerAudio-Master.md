@@ -46,6 +46,11 @@ VRChatのワールドに設置して、インスタンス内の各プレイヤ�
 このプレハブは、電信(Telephone)をピックアップしてUseしている間、同色(チャンネル)設定のエリアにいる人に対しては必ず声が届く設定のサンプルです。それ以外のプレイヤー同士は通常声量のままです。  
 チャンネル番号を同じにすれば、一つの電信で複数のエリアに対して声を届ける設定にしたり、一つのエリアに対して複数の電信をリンクさせる事も可能です。
 
+### PlayerAudioMaster_List_Sample
+
+このプレハブは、予め1～5でチャンネル設定された `PlayerAudio Regulator List` とそれを操作するメニューで構成されたサンプルです。  
+同じチャンネルに登録した人同士は距離を無視して会話できるようになります。  
+
 ## 音声設定TIPS
 
 距離減衰を無効にするには、Udonからプレイヤーの声とアバターの音を2D音源化する事ができないため、Distance NearとDistance Farを両方最大値の999,999(m)に設定して疑似的に再現します。距離減衰せずに元の音量で聞こえるようになるため、Gain(ゲイン、増幅値)は0～5くらいの小さめの値にする事をオススメします。  
@@ -165,6 +170,24 @@ Volumetric Radiusはこの設定のために触らないで、**0のまま**に�
   - Assign : インタラクトしたプレイヤーを指定した `PlayerAudio Regulator List` に登録します
   - Release : インタラクトしたプレイヤーを指定した `PlayerAudio Regulator List` から解除します
   - Release All : 指定した `PlayerAudio Regulator List` に登録されている全プレイヤーを解除します
+
+### VoiceChannelSelecter
+
+このコンポーネントはuGUIのButtonと連携し、 `PlayerAudio Regulator List` に自身を登録できるようにする補助コンポーネントです。  
+具体的な構造は、サンプルのPlayerChannelSettingMenuプレハブを見てもらうのが早いかと思います。  
+
+- Target Regulator : ここに指定した `PlayerAudio Regulator List` に向けて自身を登録/解除します
+- Button Channel OFF : 同じ要素番号にセットされた `PlayerAudio Regulator List` に自身が居ない時用のButtonコンポーネントをセットします
+- Button Channel ON : 同じ要素番号にセットされた `PlayerAudio Regulator List` に自身が登録済みの時用のButtonコンポーネントをセットします
+
+### VoiceChannelPlayerList
+
+このコンポーネントはuGUIに表示用の補助コンポーネントで、指定のチャンネルに存在するプレイヤーを一覧表示します。  
+具体的な構造は、サンプルのPlayerChannelSettingMenuプレハブを見てもらうのが早いかと思います。  
+
+- Player Prefab : プレイヤー名表示uGUIパーツのインスタンス化用
+- Channel Slot : プレイヤー名表示uGUIパーツのインスタンス化用
+- Channel List : この配列に登録した数字と一致するチャンネルに居るプレイヤーを、同じ要素番号のChannel Slotパーツ内に表示させます
 
 ## サンプル
 
