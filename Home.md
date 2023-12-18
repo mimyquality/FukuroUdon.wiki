@@ -28,12 +28,12 @@ Fukuro Udonはみみー作のU#ギミック群おまとめVPMパッケージで�
 
 ## 導入手順
 
-[README](../blob/main/README.md)
+[[Installation|Installation]]
 
 ## ライセンス
 
-[LICENSE](../blob/main/LICENSE)
+[LICENSE](../blob/main/Packages/com.mimylab.fukuroudon/LICENSE)
 
 ## 更新履歴
 
-[CHANGELOG](../blob/main/CHANGELOG.md)
+[CHANGELOG](../blob/main/Packages/com.mimylab.fukuroudon/CHANGELOG.md)
