@@ -6,7 +6,7 @@ Transformの変更はオブジェクトのオーナーの元でチェックさ�
 
 ## 導入手順
 
-[README](../blob/main/README)
+[README](../blob/main/README.md)
 
 ## パッケージ内容
 

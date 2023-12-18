@@ -28,7 +28,7 @@ Fukuro Udonはみみー作のU#ギミック群おまとめVPMパッケージで�
 
 ## 導入手順
 
-[README](../blob/main/README)
+[README](../blob/main/README.md)
 
 ## ライセンス
 
@@ -36,4 +36,4 @@ Fukuro Udonはみみー作のU#ギミック群おまとめVPMパッケージで�
 
 ## 更新履歴
 
-[CHANGELOG](../blob/main/CHANGELOG)
+[CHANGELOG](../blob/main/CHANGELOG.md)
