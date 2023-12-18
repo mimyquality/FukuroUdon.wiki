@@ -7,7 +7,7 @@
 
 ## 導入手順
 
-[README](../blob/main/README.md)  
+[README](../blob/main/README)  
 
 プレイヤーオンリーミラーには [VRCPlayersOnlyMirror (背景なし No background)](https://booth.pm/ja/items/2685621) のシェーダーを使用しています。
 このギミックをそのまま使う場合は、こちらも追加でインポートしてください。
@@ -45,6 +45,7 @@
 | void | SetProfile0～4 | メソッド名の数字と一致する `ProfileList` 番号のプロファイルを読み込み、ミラーに反映します。仕様上0から4までの5つまでが操作可能です。uGUIからの操作用。 |
 
 なお、 `VRCMirrorReflection` のパラメーターのうち、
+
 - Mirror Resolution
 - Maximum Antialiasing
 - Custom Shader
@@ -80,4 +81,4 @@ Custom Shaderは代わりとして、ミラーメッシュのマテリアルを�
 ## サンプル
 
 以下のワールドにサンプルを設置しています。  
-https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b
+<https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b>

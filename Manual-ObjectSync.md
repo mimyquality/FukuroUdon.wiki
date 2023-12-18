@@ -6,7 +6,7 @@ Transformの変更はオブジェクトのオーナーの元でチェックさ�
 
 ## 導入手順
 
-[README](../blob/main/README.md)
+[README](../blob/main/README)
 
 ## パッケージ内容
 
@@ -30,6 +30,7 @@ ManualObjectSyncを付けたいオブジェクトをHierarchyから選択し、�
 ※ アバターをHideやFallbackしていたり、PC⇔Quest間などで異なるアバターが見えている場合、ピックアップ中の位置や向きがズレて見える事がありますが、ドロップすると正確な位置に同期します。
 
 ### 更新管理オブジェクト
+
 シーン上に `Manual Object Sync` があると、 `MOS Update Manager` と言う名前のオブジェクトがシーン上に一つ追加されます。 `Manual Object Sync` をシーン中に一つ以上使っている場合は、これを消さないでください。  
 誤って消してしまった場合は、どれでも良いので `Manual Object Sync` のパラメーターを変更してください。オブジェクトがシーン上に追加されます。(オブジェクト復旧後はパラメーターを戻して大丈夫です)。  
 `Manual Object Sync` の同期が動かないものが出た場合は、 `MOS Update Manager` コンポーネントのリセットを試してください。シーン中の全 `Manual Object Sync` を再設定します。
@@ -115,4 +116,4 @@ Useすると `Target` に指定した `Manual Object Sync` に対してボーン
 ## サンプル
 
 以下のワールドにサンプルを設置しています。  
-https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b
+<https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b>

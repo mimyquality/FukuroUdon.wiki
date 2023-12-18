@@ -16,7 +16,7 @@ UIデザインはUnity標準そのままなので、各々のワールドの雰�
 
 ## 導入手順
 
-[README](../blob/main/README.md)
+[README](../blob/main/README)
 
 ## パッケージ内容
 
@@ -72,7 +72,7 @@ UIデザインはUnity標準そのままなので、各々のワールドの雰�
 
 スライドセットの1単位にあたり、ここにウェブ画像への直リンクURLをセットします。
 **読み込む事が出来るURL・画像形式に制限があります。** 詳細は公式ドキュメントを参照ください。
-https://docs.vrchat.com/docs/image-loading
+<https://docs.vrchat.com/docs/image-loading>
 `RawImage` コンポーネントの *Texture* にセットしたものはVRC上では無視されます。
 
 ![SSs_WebLiterature](https://user-images.githubusercontent.com/86596687/220962913-eb273887-c045-4cab-bcac-8f10786099fc.png)
@@ -83,6 +83,7 @@ https://docs.vrchat.com/docs/image-loading
 *Sub Target* に別の `Smart Slideshow` を追加すると、一括で同じ操作ができるようになります。こちらに追加した `Smart Slideshow` の *Controllers* 配列はSizeを0にしてください。
 
 対応するuGUIコンポーネントをセットすることで、操作UI毎に必要な機能を取捨選択できます。  
+
 1. 登録したい機能に合わせたuGUIコンポーネントを `SSs_Controller` にセットする。
 2. uGUIコンポーネントの *OnValueChanged()* または *OnClick()* イベントに `SSs_Controller` コンポーネントをセットし、実行するイベントに *UdonBehaviour.SendCustomEvent(string)* を選択、引数に対応するイベント名を入力します。  
    (SSs_Controllerの下段にイベント名の一覧があります。コピペ用にお使いください)  
@@ -94,4 +95,4 @@ https://docs.vrchat.com/docs/image-loading
 ## サンプル
 
 以下のワールドにサンプルを設置しています。  
-https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b
+<https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b>

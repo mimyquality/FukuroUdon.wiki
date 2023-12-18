@@ -8,7 +8,7 @@ VRChatのワールドに設置できるドアギミックです。スライド�
 
 ## 導入手順
 
-[README](../blob/main/README.md)
+[README](../blob/main/README)
 
 ## パッケージ内容
 
@@ -26,7 +26,7 @@ VRChatのワールドに設置できるドアギミックです。スライド�
 
 ### Limited Position Constraint
 
-- Enable X / Y / Z ： チェックを入れた軸の方向にのみ移動します。(グローバル空間) 
+- Enable X / Y / Z ： チェックを入れた軸の方向にのみ移動します。(グローバル空間)
 - X Min / Max ： X軸方向の可動範囲を制限します(ローカル空間)
 - Y Min / Max ： Y軸方向の可動範囲を制限します(ローカル空間)
 - Z Min / Max ： Z軸方向の可動範囲を制限します(ローカル空間)
@@ -51,4 +51,4 @@ VRChatのワールドに設置できるドアギミックです。スライド�
 ## サンプル
 
 以下のワールドにサンプルを設置しています。  
-https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b
+<https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b>

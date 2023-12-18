@@ -1,3 +1,5 @@
+# Fukuro Udon
+
 ## 概要
 
 Fukuro Udonはみみー作のU#ギミック群おまとめVPMパッケージです。  
@@ -26,12 +28,12 @@ Fukuro Udonはみみー作のU#ギミック群おまとめVPMパッケージで�
 
 ## 導入手順
 
-[README](../blob/main/README.md)
-
-## 更新履歴
-
-[CHANGELOG](../blob/main/Packages/com.mimylab.fukuroudon/CHANGELOG.md)
+[README](../blob/main/README)
 
 ## ライセンス
 
-[LICENSE](../blob/main/Packages/com.mimylab.fukuroudon/LICENSE.md)
+[LICENSE](../blob/main/LICENSE)
+
+## 更新履歴
+
+[CHANGELOG](../blob/main/CHANGELOG)

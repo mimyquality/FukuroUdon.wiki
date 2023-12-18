@@ -16,12 +16,11 @@ VRChatのワールドに設置できるギミック椅子です。
 キーボードの↑↓キーで座高が無段階に調整出来ます。Shiftキーを押しながらだと座深が無段階に調節出来ます。  
 キーボードの←→キーで椅子が横回転します。
 
-
 **＊＊＊別途、椅子モデルをご用意ください。＊＊＊**
 
 ## 導入手順
 
-[README](../blob/main/README.md)
+[README](../blob/main/README)
 
 ## パッケージ内容
 
@@ -75,4 +74,4 @@ VRChatのワールドに設置できるギミック椅子です。
 ## サンプル
 
 以下のワールドにサンプルを設置しています。  
-https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b
+<https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b>

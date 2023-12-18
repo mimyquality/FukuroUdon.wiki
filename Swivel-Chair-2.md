@@ -2,12 +2,14 @@
 
 VRChatのワールドに設置できるギミック椅子です。  
 以下の機能を備えています。  
+
 - 座った後の座位置調整(手動)
 - 椅子のスイベル回転
 - [Option]椅子のキャスター移動
 - [Option]ピックアップによる椅子の運搬
 
 旧SwivelChairからの追加変更点として、  
+
 - スマホモードに対応しました。
 - 椅子に座っている間、Sit判定や関係するピックアップ判定を無効にします。
 - キャスター移動とピックアップ運搬機能が共存可能になりました。
@@ -15,7 +17,7 @@ VRChatのワールドに設置できるギミック椅子です。
 
 ## 導入手順
 
-[README](../blob/main/README.md)
+[README](../blob/main/README)
 
 ## パッケージ内容
 
@@ -58,10 +60,12 @@ Input Mode : CasterMove の時、バーチャルスティック上下でキャ�
 ### Swivel Chair 2の各コンポーネントのパラメーターについて
 
 `Swivel Chair 2` (Additional Settings)  
+
 - Pickup ： 持ち運べる椅子にする時、ここに `VRCPickup` コンポーネントをセットしておくことで、椅子に座った人が座っている間ピックアップ不可になります。誤操作防止用。
 - Caster ： キャスター移動機能を使う際は、ここに `SC2 Caster` コンポーネントをセットしてください。
 
 `SC2 Seat Adjuster`  
+
 - Adjust Min Limit ： 座位置調整範囲の下限側。(単位：ローカル座標)
 - Adjust Max Limit ： 座位置調整範囲の上限側。(単位：ローカル座標)
 - Adjust Speed : 位置調整時の移動速度です。(単位：m/s)
@@ -69,11 +73,13 @@ Input Mode : CasterMove の時、バーチャルスティック上下でキャ�
 - Rotate Speed : スイベル回転時の回転速度です。(単位:度/s)
 
 `SC2 Input Manager`  
+
 - Tooltip Animator : 入力イベントをTriggerパラメーターとして渡すAnimatorをセットします。一応無くても動きます。
 - LongPushDuration : 椅子から降りるためのジャンプボタンの長押し判定時間。(単位:秒)
 - DoubleTapDuration : 椅子から降りるためのダブルタップ受付時間。(単位:秒)
 
 `SC2 Caster`  
+
 - Immobile : これが有効になっている間、キャスター移動をしなくなります。
 - Move Speed : キャスター移動時の移動速度です。(単位:m/s) 物理演算制御時は力になります。(単位:N)
 - Turn Speed : キャスター移動時の回転速度です。(単位:度/s) 物理演算制御時はトルクになります。(単位:Nm)
@@ -87,4 +93,4 @@ Input Mode : CasterMove の時、バーチャルスティック上下でキャ�
 ## サンプル
 
 以下のワールドにサンプルを設置しています。  
-https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b
+<https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b>

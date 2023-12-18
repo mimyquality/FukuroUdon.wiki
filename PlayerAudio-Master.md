@@ -5,7 +5,7 @@ VRChatのワールドに設置して、インスタンス内の各プレイヤ�
 
 ## 導入手順
 
-[README](../blob/main/README.md)
+[README](../blob/main/README)
 
 ## パッケージ内容
 
@@ -24,7 +24,7 @@ VRChatのワールドに設置して、インスタンス内の各プレイヤ�
 `PlayerAudio Regulator` 系コンポーネントが付いたオブジェクトの設置が終わったら、全て `PlayerAudio Supervisor` コンポーネントの `Player Audio Regulators` 配列にセットしてください。この配列での並び順が、複数の条件にマッチする時の優先順になります。(上にある方が優先)  
 プレイヤーがAudio Regulators配列の全ての条件にマッチしなかった場合は、 `PlayerAudio Supervisor` に設定したデフォルト値に書き戻されます。
 
-###  PlayerAudioMaster_Sample
+### PlayerAudioMaster_Sample
 
 このプレハブは全コンポーネントをとりあえず突っ込んだデモサンプルです。
 
@@ -38,6 +38,7 @@ VRChatのワールドに設置して、インスタンス内の各プレイヤ�
 
 このプレハブはプライベートルーム内外との会話を遮断する設定がされたサンプルです。  
 `PlayerAudio Supervisor` のプレイヤー声量をミュートになるよう設定しておき、各 `PlayerAudio Regulator Area` のチャンネル機能を使って、プライベートルームはルーム内の人同士と、ルーム外の人はルーム外の人同士と会話できるようプレイヤー声量を戻す設定になっています。
+
 - **Room Area** : チャンネル機能を有効にして、同じルーム内に居る人同士で会話できる設定にしています。
 - **Default Area** : チャンネル機能を有効にして、ルーム外の人同士が会話できるように設定しています。このプレハブのコライダーはプレイヤーが移動可能な範囲全域を覆うように設置してください。 `PlayerAudio Supervisor` 上の優先順位を最下位にする事で、プライベートルームと範囲が被っていてもプライベートルームのチャンネルが優先される仕掛けです。
 
@@ -192,4 +193,4 @@ Volumetric Radiusはこの設定のために触らないで、**0のまま**に�
 ## サンプル
 
 以下のワールドにサンプルを設置しています。  
-https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b
+<https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b>

@@ -7,7 +7,7 @@ VRChatのワールドに置いて、多量のオブジェクトのアクティ�
 
 ## 導入手順
 
-[README](../blob/main/README.md)
+[README](../blob/main/README)
 
 ## パッケージ内容
 
@@ -57,7 +57,8 @@ VRChatのワールドに置いて、多量のオブジェクトのアクティ�
   - SpawnAll ： `Tatget` のオーナーにSpawnAll()を実行させます
   - ReturnFirst ： `Tatget` のオーナーにReturn()を実行させます　※引数無し
   - ReturnAll ： `Tatget` のオーナーにReturnAll()を実行させます
+
 ## サンプル
 
 以下のワールドにサンプルを設置しています。  
-https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b
+<https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b>

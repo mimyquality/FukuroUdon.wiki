@@ -6,7 +6,7 @@ VRCSDKのサンプルフォルダーに入っているVRCWorldプレハブでは
 
 ## 導入手順
 
-[README](../blob/main/README.md)
+[README](../blob/main/README)
 
 ## パッケージ内容
 
@@ -28,6 +28,7 @@ VRCSDKのサンプルフォルダーに入っているVRCWorldプレハブでは
 設定できるパラメーターには以下のものがあります。
 
 ### プレイヤーの移動関連
+
 - Initialize Movement : プレイヤーの移動関連を以下の設定値で初期化するか
 - Walk Speed : プレイヤーの前後移動の早さ(VRモードではRun Speedが優先)
 - Strafe Speed : プレイヤーの左右移動の早さ
@@ -37,10 +38,12 @@ VRCSDKのサンプルフォルダーに入っているVRCWorldプレハブでは
 - Immobile : プレイヤーを移動禁止にする　※通常オフにしておくか、解除手段を用意してください
 
 ### プレイヤーのピックアップ関連
+
 - Initialize Pickups : プレイヤーのピックアップ関連を以下の設定値で初期化するか
 - Enable Pickups : プレイヤーがピックアップできるようにする
 
 ### プレイヤーの音声関連
+
 - Initialize Player Voice : プレイヤーの音声関連を以下の設定値で初期化するか
 - Voice Gain : プレイヤー声量のゲイン(増幅値)
 - Voice Distance Near : プレイヤー声量の距離減衰開始距離 (単位meter)
@@ -49,6 +52,7 @@ VRCSDKのサンプルフォルダーに入っているVRCWorldプレハブでは
 - Voice Lowpass : プレイヤー音声にローパスフィルターを掛ける
 
 ### アバターの音源関連
+
 - Initialize Avatar Audio : アバターの音源関連を以下の設定値で初期化するか
 - Avatar Audio Gain : アバター音量のゲイン(増幅値)、アバターの設定値と小さい方が採用されます
 - Avatar Audio Distance Near : アバター音量の距離減衰開始距離 (単位meter)、アバターの設定値と小さい方が採用されます
@@ -58,12 +62,14 @@ VRCSDKのサンプルフォルダーに入っているVRCWorldプレハブでは
 - Avatar Audio Custom Curve : アバター音源の設定済みカスタムカーブを使うかどうかの設定、オフの場合アバターの設定値が採用されます
 
 ### アバタースケーリング関連(プレイヤー操作)
+
 - Initialize Avatar Scaling : プレイヤーのアバタースケーリング関連を以下の設定値で初期化するか
 - Allow Manual Avatar Scaling : プレイヤーにアバターのスケール操作を許可する
 - Avatar Eye Height Minimum : スケール操作の下限値 (単位meter)
 - Avatar Eye Height Maximum : スケール操作の上限値 (単位meter)
 
 ### アバタースケーリング関連(初期化)
+
 - Initialize Avatar Eye Hight : アバタースケールを初期化するか。チェックされていると、そのタイミングで初期化されるようになります
 - Avatar Eye Height Lower Limit : アバターのスケールがこの値以下だった場合、この値に初期化されます (単位meter)
 - Avatar Eye Height Upper Limit : アバターのスケールがこの値以上だった場合、この値に初期化されます (単位meter)
