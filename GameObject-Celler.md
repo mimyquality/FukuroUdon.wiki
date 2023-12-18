@@ -7,7 +7,7 @@ VRChatのワールドに置いて、多量のオブジェクトのアクティ�
 
 ## 導入手順
 
-[README](../blob/main/README.md)
+[[Installation|Installation]]
 
 ## パッケージ内容
 

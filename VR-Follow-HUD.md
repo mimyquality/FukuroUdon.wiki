@@ -14,7 +14,7 @@ VRにおいて、視界にピッタリ張り付くHUD(Head Up Display、いわ�
 
 ## 導入手順
 
-[README](../blob/main/README.md)
+[[Installation|Installation]]
 
 ## パッケージ内容
 
