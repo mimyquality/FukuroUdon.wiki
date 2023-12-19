@@ -1,6 +1,9 @@
 # 導入手順
 
-VCC(VRChat Creator Companion)をインストール済みの場合、以下の**どちらか一つ**の手順を行うことでMimyLabのリポジトリーをインポートできます。
+## VPMリポジトリーのインポート
+
+VCC(VRChat Creator Companion)をインストール済みの場合、以下の**どちらか一つ**の手順を行うことでMimyLabのリポジトリーをインポートできます。  
+既にインポートしている場合はこの手順をスキップできます。  
 
 - <https://vpm.mimylab.com/> へアクセスし、「Add to VCC」から`https://vpm.mimylab.com/index.json`を追加
 - VCCのウィンドウで`Setting - Packages - Add Repository`の順に開き、`https://vpm.mimylab.com/index.json`を追加
@@ -11,11 +14,13 @@ VCC(VRChat Creator Companion)をインストール済みの場合、以下の**�
 vpm add repo https://vpm.mimylab.com/index.json
 ```
 
+## VPMパッケージのインポート
+
 VCCから任意のプロジェクトを選択し、「Manage Project」からManage Packages画面に移動します。  
 読み込んだパッケージが一覧に出てくるので、 **Fukuro Udon** の右にある「＋」ボタンを押すか「Installed Version」から直接バージョンを選ぶことで、プロジェクトにインポートします。  
 ![vcc_userpackages_add](https://github.com/mimyquality/FukuroUdon/assets/86596687/6411972a-9805-4e4a-8042-5ab9e7e58a63)
 
-リポジトリーを使わずに導入したい場合は、[Release](https://github.com/mimyquality/FukuroUdon/releases)からunitypackageファイル( *com.mimylab.fukuroudon-\*.\*.\*.unitypackage* )をダウンロードして、プロジェクトにインポートしてください。  
+リポジトリーを使わずに導入したい場合は、[Release](https://github.com/mimyquality/FukuroUdon/releases)からunitypackageファイルをダウンロードして、プロジェクトにインポートしてください。  
 
 **注意：** VPM版Fukuro Udonパッケージをインポートする前に、[BOOTH版アセット](https://mimyquality.booth.pm/item_lists/rdaT1p1m)からインポートしたものは予め削除しておいてください。
 
