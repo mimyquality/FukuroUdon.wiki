@@ -1,4 +1,4 @@
-## 導入手順
+# 導入手順
 
 VCC(VRChat Creator Companion)をインストール済みの場合、以下の**どちらか一つ**の手順を行うことでMimyLabのリポジトリーをインポートできます。
 
@@ -11,7 +11,7 @@ VCC(VRChat Creator Companion)をインストール済みの場合、以下の**�
 vpm add repo https://vpm.mimylab.com/index.json
 ```
 
-VCCから任意のプロジェクトを選択し、「Manage Project」から「Manage Packages」に移動します。  
+VCCから任意のプロジェクトを選択し、「Manage Project」からManage Packages画面に移動します。  
 読み込んだパッケージが一覧に出てくるので、 **Fukuro Udon** の右にある「＋」ボタンを押すか「Installed Version」から直接バージョンを選ぶことで、プロジェクトにインポートします。  
 ![vcc_userpackages_add](https://github.com/mimyquality/FukuroUdon/assets/86596687/6411972a-9805-4e4a-8042-5ab9e7e58a63)
 
@@ -24,4 +24,3 @@ VCCから任意のプロジェクトを選択し、「Manage Project」から「
 パッケージは *Assets* フォルダーではなく *Packages* フォルダーに展開されるようになります。サンプルPrefabもここに含まれています。  
 また、特定のU#スクリプトを決め打ちで使いたい場合は、付けたいオブジェクトの「Add Component」ボタンからスクリプト名で検索してアタッチするのでもOKです。  
 ![fukuroudon_location](https://github.com/mimyquality/FukuroUdon/assets/86596687/01bc447e-8757-4040-b1b0-687bebe86427)
-

@@ -32,7 +32,7 @@ Fukuro Udonはみみー作のU#ギミック群おまとめVPMパッケージで�
 
 ## ライセンス
 
-[LICENSE](../blob/main/Packages/com.mimylab.fukuroudon/LICENSE)
+[LICENSE](../blob/main/Packages/com.mimylab.fukuroudon/LICENSE.md)
 
 ## 更新履歴
 
