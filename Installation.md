@@ -10,6 +10,8 @@ VCC(VRChat Creator Companion)をインストール済みの場合、以下の**�
 - <https://vpm.mimylab.com/> へアクセスし、「Add to VCC」から`https://vpm.mimylab.com/index.json`を追加
 - VCCのウィンドウで`Setting - Packages - Add Repository`の順に開き、`https://vpm.mimylab.com/index.json`を追加
 
+![Add Repository](https://github.com/mimyquality/FukuroUdon/assets/86596687/1b47a20d-0c9e-4503-a8ad-71951f482830)
+
 [VPM CLI](https://vcc.docs.vrchat.com/vpm/cli/)を使用してインポートする場合、コマンドラインを開き以下のコマンドを入力してください。
 
 ```text
