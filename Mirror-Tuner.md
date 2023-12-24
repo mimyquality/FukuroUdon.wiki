@@ -28,10 +28,10 @@
 
 ## 高度な使い方
 
-### MirrorTuner
+### Mirror Tuner
 
-`VRCMirrorReflection` を前提としたスクリプトです。  
-`VRCMirrorReflection` のエイリアスとなるプロパティと、以下の追加メソッドとプロパティが扱えます。
+`VRC Mirror Reflection` を前提としたスクリプトです。  
+`VRC Mirror Reflection` のエイリアスとなるプロパティと、以下の追加メソッドとプロパティが扱えます。
 | 型・返り値 | 名前         | 説明                                                                        |
 | ------ | ------------ | --------------------------------------------------------------------------- |
 | bool   | DisablePixelLights | `VRCMirrorReflection.m_DisablePixelLights` のエイリアスです。  |
@@ -40,11 +40,11 @@
 | MirrorClearFlags | CameraClearFlags | `VRCMirrorReflection.cameraClearFlags` のエイリアスです。 |
 | Material | CustomSkybox | `VRCMirrorReflection.customSkybox` のエイリアスです。 |
 | Color | CustomClearColor | `VRCMirrorReflection.customClearColor` のエイリアスです。 |
-| Material | CustomMaterial | ミラーメッシュ( `VRCMirrorReflection` に一緒に付いている `MeshRenderer` )のマテリアルへのエイリアスです。 |
-| void | SetProfile(int) | `ProfileList` の指定番号のプロファイルを読み込み、ミラーに反映します。 |
-| void | SetProfile0～4 | メソッド名の数字と一致する `ProfileList` 番号のプロファイルを読み込み、ミラーに反映します。仕様上0から4までの5つまでが操作可能です。uGUIからの操作用。 |
+| Material | CustomMaterial | ミラーメッシュ( `VRC Mirror Reflection` に一緒に付いている `Mesh Renderer` )のマテリアルへのエイリアスです。 |
+| void | SetProfile(int) | *Profile List*の指定番号のプロファイルを読み込み、ミラーに反映します。 |
+| void | SetProfile0～9 | メソッド名の数字と一致する*Profile List*番号のプロファイルを読み込み、ミラーに反映します。仕様上0から9までの10個までが操作可能です。uGUIからの操作用。 |
 
-なお、 `VRCMirrorReflection` のパラメーターのうち、
+なお、 `VRC Mirror Reflection` のパラメーターのうち、
 
 - Mirror Resolution
 - Maximum Antialiasing
@@ -54,7 +54,7 @@
 うち上2つは、VRChatクライアント上からプレイヤーが設定する項目となります。
 Custom Shaderは代わりとして、ミラーメッシュのマテリアルを差し替える形でシェーダーの切替を実現します。
 
-### MirrorProfile
+### Mirror Profile
 
 `Mirror Tuner` コンポーネントがプロファイル切り替え時に参照する変数を格納するスクリプトです。  
 

@@ -11,23 +11,23 @@ VRChatのワールドに置いて、多量のオブジェクトのアクティ�
 
 ## パッケージ内容
 
-- `VRCObjectPool` をUdonから操作しやすくするマネージャーコンポーネント
+- `VRC Object Pool` をUdonから操作しやすくするマネージャーコンポーネント
 - ObjectPoolに登録したオブジェクトを1つずつ取り出すスイッチ
 - ObjectPoolに登録したオブジェクトを一括で消すスイッチ
 - ObjectPoolに登録したオブジェクトが触れると消せるコライダー (ゴミ箱的に使えます)
 
 ## 使い方
 
-*Packages > Fukuro Udon > Samples > GameObjectCeller* フォルダー内にあるプレハブをHierarchyに置いたら、 `ObjectPool` オブジェクトの `VRC Object Pool` コンポーネントにある `Pool` 配列に管理したいオブジェクトを登録することで、ギミックの対象になります。  
+*Packages > Fukuro Udon > Samples > GameObjectCeller* フォルダー内にあるプレハブをHierarchyに置いたら、**ObjectPool**オブジェクトの `VRC Object Pool` コンポーネントにある*Pool*配列に管理したいオブジェクトを登録することで、ギミックの対象になります。  
 それぞれのスイッチの子にある仮メッシュオブジェクトを消して好きな見た目のスイッチに差し替え、コライダーサイズを調整してお使いください。  
-`Pool` 配列に登録したオブジェクトはワールド読み込み時に自動で非アクティブになるため、Hierarchy上で非表示にしておく必要はありません。また、アクティブ状態は同期しますが、位置同期はスポーンした時にしかしないため、必要に応じて登録オブジェクトに `VRC Object Sync` コンポーネントを追加してください。拙作[[Manual ObjectSync|Manual-ObjectSync]]を `VRC Object Sync` の代わりに使う事も可能です。
+*Pool*配列に登録したオブジェクトはワールド読み込み時に自動で非アクティブになるため、Hierarchy上で非表示にしておく必要はありません。また、アクティブ状態は同期しますが、位置同期はスポーンした時にしかしないため、必要に応じて登録オブジェクトに `VRC Object Sync` コンポーネントを追加してください。拙作[[Manual ObjectSync|Manual-ObjectSync]]を `VRC Object Sync` の代わりに使う事も可能です。
 
 ## 高度な使い方
 
-### ObjectPoolManager
+### ObjectPool Manager
 
-`VRCObjectPool` を前提としたスクリプトです。
-`VRCObjectPool` のエイリアスとなるメソッド・プロパティを含む、以下の追加メソッドとプロパティが扱えます。
+`VRC Object Pool` を前提としたスクリプトです。  
+`VRC Object Pool` のエイリアスとなるメソッド・プロパティを含む、以下の追加メソッドとプロパティが扱えます。
 
 | 返り値       | 名前               | 説明                                                                                                                   |
 | ------------ | ------------------ | ---------------------------------------------------------------------------------------------------------------------- |
@@ -46,17 +46,17 @@ VRChatのワールドに置いて、多量のオブジェクトのアクティ�
 | void         | Return(int)        | Returnするオブジェクトをプールの要素番号で指定してReturnします                                                         |
 | void         | ReturnAll()        | 全てのプールオブジェクトをReturnします                                                                                 |
 
-### ObjectPoolController
+### ObjectPool Controller
 
-`ObjectPoolManager` のスポーン・リターン操作をするためのスイッチ用スクリプトです。
+`ObjectPool Manager` のスポーン・リターン操作をするためのスイッチ用スクリプトです。
 
-- Target ： 操作対象の `ObjectPoolManager` です
+- Target ： 操作対象の `ObjectPool Manager` です
 - Switch Type ： このオブジェクトをインタラクトした時の挙動です
-  - Spawn ： `Tatget` のオーナーにTryToSpawn()を実行させます
-  - RandomSpawn ： `Tatget` のオーナーにShuffle()とTryToSpawn()を実行させます
-  - SpawnAll ： `Tatget` のオーナーにSpawnAll()を実行させます
-  - ReturnFirst ： `Tatget` のオーナーにReturn()を実行させます　※引数無し
-  - ReturnAll ： `Tatget` のオーナーにReturnAll()を実行させます
+  - Spawn ： *Tatget*のオーナーにTryToSpawn()を実行させます
+  - RandomSpawn ： *Tatget*のオーナーにShuffle()とTryToSpawn()を実行させます
+  - SpawnAll ： *Tatget*のオーナーにSpawnAll()を実行させます
+  - ReturnFirst ： *Tatget*のオーナーにReturn()を実行させます　※引数無し
+  - ReturnAll ： *Tatget*のオーナーにReturnAll()を実行させます
 
 ## サンプル
 

@@ -29,12 +29,12 @@ VRChatのワールドに設置できる、uGUIを使ったスライドショー�
 ## 使い方
 
 *Packages > Fukuro Udon > Samples > SmartSlideshow* にサンプルプレハブが入っています。  
-サンプルプレハブをHierarchyに置いたら、 `Literature` オブジェクトの `Slide` 配列にテクスチャーをセットしてください。  
+サンプルプレハブをHierarchyに置いたら、**Literature**オブジェクトの*Slide*配列にテクスチャーをセットしてください。  
 このスライドショーギミックに使うテクスチャーはTexture Typeを *Sprite (2D and UI)* 形式にしてください。  
 ※ `Image` コンポーネントの *Source Image* にセットしたものはVRC上では無視されます。  
 
 あとはプレハブの設置場所や大きさを調整してお使いください。  
-`Smart Slideshow` オブジェクトのSettingsのパラメーターで以下機能の有効/無効を切り替えできます。
+**Smart Slideshow**オブジェクトのSettingsのパラメーターで以下機能の有効/無効を切り替えできます。
 
 - Is Global ： 表示内容を他プレイヤーと同期します。無効ならローカル動作となります。
 - Page Link ： スライドセットを切り替えた際に同じページ番号に飛びます。無効ならスライドセット毎にページ番号を記憶します。
@@ -69,7 +69,7 @@ VRChatのワールドに設置できる、uGUIを使ったスライドショー�
 
 ![SSs_literature](https://user-images.githubusercontent.com/86596687/194871367-210c77b6-d9e1-44d2-958c-ff688ce50fbc.png)
 
-### WebLiterature
+### Web Literature
 
 スライドセットの1単位にあたり、ここにウェブ画像への直リンクURLをセットします。
 **読み込む事が出来るURL・画像形式に制限があります。** 詳細は公式ドキュメントを参照ください。

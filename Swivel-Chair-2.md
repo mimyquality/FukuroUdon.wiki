@@ -28,8 +28,8 @@ VRChatのワールドに設置できるギミック椅子です。
 
 *Packages > Fukuro Udon > Samples > SwivelChair2* にサンプルプレハブが入っています。
 サンプルプレハブをHierarchyに置いたら、仮メッシュをEditorOnlyにするか1回だけUnpackして削除し、本命の椅子メッシュを入れて、設置位置やコライダーの大きさ等を調整してお使いください。  
-※ `Seat` オブジェクトの子に入れると、椅子の横回転時に一緒に回転します。  
-※ `SwivelChair2` オブジェクトの直下に入れると、椅子の横回転ギミックの影響を受けません。  
+※ **Seat**オブジェクトの子に入れると、椅子の横回転時に一緒に回転します。  
+※ **SwivelChair2**オブジェクトの直下に入れると、椅子の横回転ギミックの影響を受けません。  
 
 ### 操作方法 (VRモード)
 
@@ -61,7 +61,7 @@ Input Mode : CasterMove の時、バーチャルスティック上下でキャ�
 
 `Swivel Chair 2` (Additional Settings)  
 
-- Pickup ： 持ち運べる椅子にする時、ここに `VRCPickup` コンポーネントをセットしておくことで、椅子に座った人が座っている間ピックアップ不可になります。誤操作防止用。
+- Pickup ： 持ち運べる椅子にする時、ここに `VRC Pickup` コンポーネントをセットしておくことで、椅子に座った人が座っている間ピックアップ不可になります。誤操作防止用。
 - Caster ： キャスター移動機能を使う際は、ここに `SC2 Caster` コンポーネントをセットしてください。
 
 `SC2 Seat Adjuster`  
@@ -76,7 +76,7 @@ Input Mode : CasterMove の時、バーチャルスティック上下でキャ�
 
 - Tooltip Animator : 入力イベントをTriggerパラメーターとして渡すAnimatorをセットします。一応無くても動きます。
 - LongPushDuration : 椅子から降りるためのジャンプボタンの長押し判定時間。(単位:秒)
-- DoubleTapDuration : 椅子から降りるためのダブルタップ受付時間。(単位:秒)
+- DoubleTapDuration : 椅子から降りるためのダブルタップ受付時間。スマホモード専用。(単位:秒)
 
 `SC2 Caster`  
 
@@ -86,9 +86,9 @@ Input Mode : CasterMove の時、バーチャルスティック上下でキャ�
 
 ### 物理演算制御のキャスター移動について
 
-`SC2 Caster` と共に *Is Kinematic* がオフの `Rigidbody` が付いている場合、キャスター移動が物理演算制御になります。  
+`SC2 Caster` と共に*Is Kinematic*がオフの `Rigidbody` が付いている場合、キャスター移動が物理演算制御になります。  
 物理演算制御には、Unityの物理演算関連のコンポーネントに対する各種知識が必要になってきます。例えば、壁や床と接触するにはコライダーが必須です。  
-`SwivelChair2withPhysicsCaster_sample` プレハブでは、接地面との摩擦係数を減らすため、 `Caster` コライダーにはPhysicMaterialを付けています。 また、Unity 2019のうちは重心(Center of Mass)が手動設定できないため、UIレイヤー(どのレイヤーともコリジョンしない)に属した `Balancer` コライダーを追加する事で、低重心になるよう調節してあります。
+**SwivelChair2withPhysicsCaster_sample**プレハブでは、接地面との摩擦係数を減らすため、 `Caster` コライダーにはPhysicMaterialを付けています。 また、Unity 2019のうちは重心(Center of Mass)が手動設定できないため、UIレイヤー(どのレイヤーともコリジョンしない)に属した**Balancer**コライダーを追加する事で、低重心になるよう調節してあります。
 
 ## サンプル
 
