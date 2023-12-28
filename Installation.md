@@ -1,11 +1,11 @@
 # 導入手順
 
-## VPMリポジトリーのインポート
+## リポジトリーのインポート
 
 VCC(VRChat Creator Companion)をインストール済みの場合、以下の**どちらか一つ**の手順を行うことでMimyLabのリポジトリーをインポートできます。  
 
 > [!NOTE]
-> 既にインポートしている場合はこの手順をスキップできます。  
+> 既にインポートしている場合はこの手順をスキップできます。[VPMパッケージのインポート](#vpmパッケージのインポート)へ進んでください。
 
 - <https://vpm.mimylab.com/> へアクセスし、「Add to VCC」から`https://vpm.mimylab.com/index.json`を追加
 - VCCのウィンドウで`Setting - Packages - Add Repository`の順に開き、`https://vpm.mimylab.com/index.json`を追加
