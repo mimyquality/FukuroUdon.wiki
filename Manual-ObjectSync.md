@@ -54,7 +54,7 @@ ManualObjectSyncを付けたいオブジェクトをHierarchyから選択し、�
 
 ### ピックアップイベント転送スクリプト
 
-オマケで、ピックアップ系イベント(OnPickup, OnPickupUseDown, OnPickupUseUp, OnDrop)とInteractイベントをを別のオブジェクトに付いた `Udon Behaviour` (またはU#スクリプト)に横流しできる、 `Pickup Event Transfer` コンポーネントを追加しました。  
+オマケで、ピックアップ系イベント(OnPickup, OnPickupUseDown, OnPickupUseUp, OnDrop)とInteractイベントを別のオブジェクトに付いた `Udon Behaviour` (またはU#スクリプト)に横流しできる、 `Pickup Event Transfer` コンポーネントを追加しました。  
 `VRC Object Sync` を使ったピックアップオブジェクトから *ManualSync* な `Udon Behaviour` 、U#スクリプトを使いたい場合に便利です。
 
 ## 高度な使い方
