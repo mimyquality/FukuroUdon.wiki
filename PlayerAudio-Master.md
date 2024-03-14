@@ -97,10 +97,10 @@ VRChatのワールドに設置して、インスタンス内の各プレイヤ�
 - Enable Channel Mode : チャンネル機能を有効にします
 - Channel : チャンネル番号
 - Channel Unmatch Mode : 自身(ローカルプレイヤー)と適合したプレイヤーのチャンネル番号が不一致だった時の動作
-  - None : `PlayerAudio Supervisor` のデフォルト値を適用します
+  - Default : `PlayerAudio Supervisor` のデフォルト値を適用します
   - Fallback : *Unmatch Fallback* にセットされた `PlayerAudio Regulator` の値を適用します
-  - Passthrough : この条件に適合しなかったことにして、次の条件判断に移ります。逆に言うと、条件判断にチャンネルの一致も含むようになります。
-- Unmatch Fallback : *Channel Unmatch Mode*がFallbackの時に、フォールバック先として参照される `PlayerAudio Regulator`
+  - Passthrough : この条件に適合しなかったことにして、次の条件判断に移ります。逆に言うと、条件判断にチャンネルの一致も含むようになります
+- Unmatch Fallback : *Channel Unmatch Mode*がFallbackの時に、フォールバック先として参照される `PlayerAudio Regulator` 。ここにセットしたものが `PlayerAudio Supervisor` にセットされている必要はありません
 - White List Player Name : この配列に登録された名前のプレイヤーのみが条件に適合するようになります。配列Sizeが0ならこの機能は使われません
 - Voice Gain : プレイヤー声量のゲイン(増幅値)
 - Voice Distance Near : プレイヤー声量の距離減衰開始距離 (単位meter)
