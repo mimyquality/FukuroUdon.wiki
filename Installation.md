@@ -26,7 +26,8 @@ VCCから任意のプロジェクトを選択し、「Manage Project」からMan
 
 リポジトリーを使わずに導入したい場合は、[Release](https://github.com/mimyquality/FukuroUdon/releases)からunitypackageファイルをダウンロードして、プロジェクトにインポートしてください。  
 
-**注意：** VPM版Fukuro Udonパッケージをインポートする前に、[BOOTH版アセット](https://mimyquality.booth.pm/item_lists/rdaT1p1m)からインポートしたものは予め削除しておいてください。
+> [!WARNING]
+> VPM版Fukuro Udonパッケージをインポートする前に、[BOOTH版アセット](https://mimyquality.booth.pm/item_lists/rdaT1p1m)からインポートしたものは予め削除しておいてください。
 
 ## 利用方法
 
