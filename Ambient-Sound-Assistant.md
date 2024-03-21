@@ -5,6 +5,8 @@ AudioSourceの距離減衰は通常、球状にしか設定できません。そ
 
 副産物として、 `Vector3 viewPointPosition` , `Quaternion viewPointRotation` 変数をそれぞれ持つUdonBehaviourに対して、ローカルプレイヤーのビューポイントが更新される度にその座標を渡してくれる一元管理ギミックが入っています。(PostLateUpdate()を分散したくなかったので)  
 
+![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/684711a0-453b-42f7-b10c-7d6b7d8273ee)
+
 ## 導入手順
 
 [[Installation|Installation]]
@@ -33,7 +35,7 @@ AudioSourceの距離減衰は通常、球状にしか設定できません。そ
 > [!NOTE]
 > コライダーは範囲内かの計算にのみ使っているため、有効である必要はありますが衝突判定は不要です。そのため、「**UI**」レイヤーに設定することを推奨します。  
 
-設置イメージ
+![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/01f34ecc-81db-4880-a0df-c6b2d60063dc)
 
 ## 高度な使い方
 
