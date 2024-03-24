@@ -1,4 +1,4 @@
-## 概要
+# 概要
 
 VRChatのワールドに設置して、インスタンス内の各プレイヤーの声量とアバター音量を統括管理し制御するためのギミックです。  
 組み合わせにより、個室、ミュート/シャウトエリア、メガホン、遠隔通話などの機能を同時に組み込むことができるようになります。  
@@ -28,11 +28,6 @@ VRChatのワールドに設置して、インスタンス内の各プレイヤ�
 > プレイヤー声量とアバター音量の各設定値の詳細は[公式ドキュメント](https://docs.vrchat.com/docs/player-audio)を参照ください。  
 > アバター音量の各種設定は、アバターの音源に元々設定されている値とUdonから設定された値のうち小さい方が採用されます。扱う際は考慮すると良いでしょう。  
 
-> [!TIP]
-> 距離減衰を無効にするには、Udonからプレイヤーの声とアバターの音を2D音源化する事ができないため、Distance NearとDistance Farを両方最大値の999,999(m)に設定して疑似的に再現します。距離減衰せずに元の音量で聞こえるようになるため、Gain(ゲイン、増幅値)は0～5くらいの小さめの値にする事をオススメします。  
-> 逆にミュートにしたい場合はNearとFarを両方0にしてください。  
-> Volumetric Radiusはこの設定のために触らないで、**0のまま**にしておく事を推奨します。
-
 `PlayerAudio Regulator` にはチャンネル機能があり、個別に有効無効を選べます。  
 有効にすると、条件に適合したプレイヤーにはまずチャンネル番号が割り振られるようになり、自身(ローカルプレイヤー)とチャンネル番号が一致した時のみ、その `PlayerAudio Regulator` の設定を適用するようになります。チャンネル番号が不一致の時の動作は*Channel Unmatch Mode*で選べます。
 
@@ -41,6 +36,11 @@ VRChatのワールドに設置して、インスタンス内の各プレイヤ�
 
 `PlayerAudio Regulator` にはホワイトリスト機能があり、*White List Player Name*配列にプレイヤーの名前(Display Name)をセットすることで、その名前と一致するプレイヤーのみが条件にマッチするようになります。  
 主にイベントスタッフ専用の音量設定をしたい場合などに使う事を想定しています。  
+
+> [!TIP]
+> 距離減衰を無効にするには、Udonからプレイヤーの声とアバターの音を2D音源化する事ができないため、Distance NearとDistance Farを両方最大値の999,999(m)に設定して疑似的に再現します。距離減衰せずに元の音量で聞こえるようになるため、Gain(ゲイン、増幅値)は0～5くらいの小さめの値にする事をオススメします。  
+> 逆にミュートにしたい場合はNearとFarを両方0にしてください。  
+> Volumetric Radiusはこの設定のために触らないで、**0のまま**にしておく事を推奨します。
 
 ## サンプルについて
 
@@ -119,7 +119,6 @@ VRChatのワールドに設置して、インスタンス内の各プレイヤ�
 このコンポーネントは固有の条件を持たず、必ず条件に適合します。  
 チャンネル機能やホワイトリスト機能等の共通項の判定は有効です。  
 
-
 ### PlayerAudio Regulator Area
 
 このコンポーネントと一緒に付いたコライダーの範囲に居るプレイヤーとマッチするようになります。  
@@ -157,6 +156,24 @@ VRChatのワールドに設置して、インスタンス内の各プレイヤ�
 | bool | AssignPlayer(VRCPlayerApi target) | 引数に指定したプレイヤーを登録します。返り値には登録の成否が入ります。 |
 | void | ReleasePlayer(VRCPlayerApi target) | 引数に指定したプレイヤーを解除します。                              |
 | void | ReleaseAllPlayer() | このコンポーネントから全プレイヤーの登録を解除します。                               |
+
+### PlayerAudio Regulator AvatarScale
+
+このコンポーネント固有の条件を持たず、共通項の判定のみで適合します。  
+設定項目のうち、プレイヤー声量とアバター音量のGain, Distance Near, Distance Far, Volumetric Radiusが、アバターの身長(EyeHeight)に応じて変動します。  
+変化量は、設定項目にある *Base EyeHeight* を基準として、アバターの身長(EyeHeight)倍だけ変化します。  
+*Base EyeHeight* より大きい時は *OverScale Multiplier* によって拡大倍率を調整出来ます。同様に、 *Base EyeHeight* より小さい時は *UnderScale Multiplier* によって縮小倍率を調整できます。  
+つまり、基準身長より大きいときだけプレイヤー声量を拡大させる、といった使い方ができます。(デフォルト設定がそうなっています)  
+
+変化量(倍率)の計算式を以下に示します。  
+
+対象プレイヤーの現在のAvatar EyeHeightが *Base EyeHeight* より大きい時
+
+> 倍率 = OverScaleMultiplier * AvatarEyeHeight /  BaseEyeHeight
+
+対象プレイヤーの現在のAvatar EyeHeightが *Base EyeHeight* より小さい時
+
+> 倍率 = 1 - UnderScaleMultiplier * (1 - AvatarEyeHeight /  BaseEyeHeight)
 
 ### PARSwitchController
 
