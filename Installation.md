@@ -53,8 +53,6 @@ VCCから任意のプロジェクトを選択し、「Manage Project」からMan
 ご自身のU#スクリプトを纏めたフォルダーに、 **Assembly Definition** ファイルと **U# Assembly Definition** ファイルを設定します。ファイル名は同じにしてください。  
 こちらは最初の設定が少々複雑ですが、一度設定してしまえばこのフォルダー内のスクリプトからはFukuroUdon内のスクリプトにアクセスできるようになります。  
 
-![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/272f57ec-7306-4e1e-99c8-cf3865be28ef)
-
 参考： https://vrclibrary.com/wiki/books/varneons-udonsharp-development-practices/page/assembly-definitions
 
 > [!NOTE]
