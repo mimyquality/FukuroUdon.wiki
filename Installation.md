@@ -57,3 +57,5 @@ VCCから任意のプロジェクトを選択し、「Manage Project」からMan
 > このAssembly Definitionファイルの Auto Referenced は有効にしても大丈夫です。  
 
 参考： https://vrclibrary.com/wiki/books/varneons-udonsharp-development-practices/page/assembly-definitions
+
+![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/a1ec2d3b-9caf-4e6d-a0a1-54104edb6f22)
