@@ -50,10 +50,16 @@ VCCから任意のプロジェクトを選択し、「Manage Project」からMan
 
 ### Fukuro Udonを参照するAssembly Definitionを定義する
 
-ご自身のU#スクリプトを纏めたフォルダーに、 **Assembly Definition** ファイルと **U# Assembly Definition** ファイルを設定します。ファイル名は同じにしてください。  
 こちらは最初の設定が少々複雑ですが、一度設定してしまえばこのフォルダー内のスクリプトからはFukuroUdon内のスクリプトにアクセスできるようになります。  
+
+1. ご自身のU#スクリプトを纏めたフォルダーに、 **Assembly Definition** ファイルと **U# Assembly Definition** ファイルを設定します。ファイル名は同じにしてください。
+2. **Assembly Definition** の *Assembly Definition References* に、FukuroUdonのasmdefを追加します。
+3. **Assembly Definition** の *Assembly Definition References* に、UdonSharpRuntimeやその他必要なasmdefを追加していきます。 
+4. **U# Assembly Definition** の *Source Assembly* に **Assembly Definition** ファイルをセットします。
+
+参考： <https://vrclibrary.com/wiki/books/varneons-udonsharp-development-practices/page/assembly-definitions>
 
 > [!NOTE]
 > このAssembly Definitionファイルの Auto Referenced は有効にしても大丈夫です。  
 
-参考： <https://vrclibrary.com/wiki/books/varneons-udonsharp-development-practices/page/assembly-definitions>
+![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/a1ec2d3b-9caf-4e6d-a0a1-54104edb6f22)
