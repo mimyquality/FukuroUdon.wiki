@@ -1,9 +1,11 @@
 # 概要
 
+ワールドの環境音を更にいい感じにするために、AudioSourceの再生位置を可変にするギミック群です。  
+
 AudioSourceの距離減衰は通常、球状にしか設定できません。そのため、細長かったり複雑な形状をした音の発生源を表現しようとすると、大量のAudioSourceを置く必要がありました。  
 このギミックは、距離減衰開始範囲の形状を、指定したコライダーの形に拡張できます。これにより、AudioSourceの設置数を節約する事が出来ます。  
 
-副産物として、 `Vector3 viewPointPosition` , `Quaternion viewPointRotation` 変数をそれぞれ持つUdonBehaviourに対して、ローカルプレイヤーのビューポイントが更新される度にその座標を渡してくれる一元管理ギミックが入っています。(PostLateUpdate()を分散したくなかったので)  
+また、プレイヤーが衝突した時に、衝突したコライダーとの接触点から音やパーティクルを出せるようにするギミックが入っています。  
 
 ![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/684711a0-453b-42f7-b10c-7d6b7d8273ee)
 
@@ -13,7 +15,9 @@ AudioSourceの距離減衰は通常、球状にしか設定できません。そ
 
 ## 使い方
 
-このギミックは、指定したコライダーの範囲内で、指定した `Audio Source` コンポーネントをオブジェクトごと受け取った座標に動かす `Flexible Spatial Audio` コンポーネントと、 `Flexible Spatial Audio` にローカルプレイヤーのビューポイント座標を渡す `View Point Tracker` コンポーネントで構成されています。  
+### 距離減衰拡張ギミック
+
+このギミックは、指定したコライダーの範囲内で、指定した `Audio Source` コンポーネントのオブジェクトを受け取った座標に動かす `Flexible Spatial Audio` コンポーネントと、 `Flexible Spatial Audio` にローカルプレイヤーのビューポイント座標を渡す `View Point Tracker` コンポーネントで構成されています。  
 `View Point Tracker` は複数設置しても動きますが、基本的にシーン中に1個だけ置いて使い回してください。  
 `Flexible Spatial Audio` は音を設置したいエリアの数だけシーンに追加してください。  
 
@@ -37,10 +41,23 @@ AudioSourceの距離減衰は通常、球状にしか設定できません。そ
 
 ![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/01f34ecc-81db-4880-a0df-c6b2d60063dc)
 
+### プレイヤー衝突エフェクト発生ギミック
+
+*Is Trigger* を有効にしたコライダーに `Impact Effect by Player` コンポーネントを付ける事で、コライダーにプレイヤーが衝突する度に、セットしたプレハブの複製を1つ、衝突地点でアクティブにします。アクティブになったオブジェクトは *Effect Time* で指定した秒数後に非アクティブになり、次の衝突に再利用されます。  
+プレハブの中に *Play on Awake* を有効にした `Audio Source` や `Particle System` コンポーネントを含めておくことで、プレイヤーがコライダーに衝突する度に効果音・エフェクトを衝突地点に発生させることができる寸法です。  
+
+追加設定として2つ目のプレハブを設定でき、衝突時のプレイヤーの速度に応じて切り替わるようにできます。  
+同時にアクティブにできる個数を *Pool Size* で指定する事ができます。  
+
+> [!NOTE]
+> *Normal* を(0, 0, 0)以外の値にすることで、この"法面"側から衝突した時のみギミックが発生するようにできます。  
+> これは例えば、このギミックを二つ置いて、コライダーの"表面"と"裏面"のどちらから侵入したかで効果音を変えたい、といった時に便利です。  
+
 ## 高度な使い方
 
 ### View Point Tracker
 
+PostLateUpdate()を分散したくなかった副産物として用意した、ローカルプレイヤーのビューポイントが更新される度にその座標を渡してくれる一元管理ギミックです。  
 *View Point Receiver* 配列には `IViewPointReceiver` を継承したU#コンポーネントをセットすることができ、下記メソッドに、ローカルプレイヤーのビューポイント座標を毎フレーム送信します。  
 
 ```csharp
@@ -58,3 +75,15 @@ publicな *viewPointPosition* 変数(Vector3型)を持つ *UdonBehaviour* コン
 - Inner Sound ： (オプション)Areaにセットしたコライダーの範囲にローカルプレイヤーのビューポイントがある間、ここにセットした `Audio Source` が有効になり、Decay Soundの `Audio Source` が無効になります。また、Innner Soundもローカルプレイヤーのビューポイントに最接近します。  
 - Effective Range Offset ： 負荷対策のため、ローカルプレイヤーのビューポイントが最寄りAreaコライダー接面から「Decay Sound の Max Distance ＋ Effective Range Offset」距離以上離れている間、Decay Soundの `Audio Source` を無効にします。  
 - Area ： `Sphere Collider`, `Capsule Collider`, `Box Collider`, Convexをオンにした`Mesh Collider` がセット可能です。一つ以上セットしてください。複数セットすると一つの複合コライダーとして計算します。
+
+### Impact Effect by Player
+
+以下のパラメーターがあります。
+
+- Effect Prefab ： ここにセットしたプレハブが複製、プールされ、必要に応じてアクティブになります。セットするプレハブはHierarchy上に無くてもOKです。
+- Impact Speed ： プレイヤーがこの速度以上で接触した時に**Effect Prefab**をアクティブにします。
+- High Effect Prefab ： ここにセットしたプレハブが複製、プールされ、必要に応じてアクティブになります。セットするプレハブはHierarchy上に無くてもOKです。
+- High Splash Speed ： プレイヤーがこの速度以上で接触した時に、**Effect Prefab**の代わりに**High Effect Prefab**をアクティブにします。
+- Pool Size ： プレハブをInstantiate(複製)する個数。この数まで同時にアクティブ化可能になります。ワールド読み込みの負荷が高い場合は値を下げてください。最大32。
+- Normal ： 衝突を受け付ける”法面”を規定します。(0, 0, 0)以外に設定すると、反対方向からの衝突を無視するようになります。ローカル座標系です。デフォルトは(0, 1, 0)、つまりこのコライダーに上から衝突した時だけ反応します。
+- Effect Time ： アクティブになったプレハブは、この時間が経過後に非アクティブに戻ります。単位：秒

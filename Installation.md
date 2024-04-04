@@ -54,7 +54,7 @@ VCCから任意のプロジェクトを選択し、「Manage Project」からMan
 
 1. ご自身のU#スクリプトを纏めたフォルダーに、 **Assembly Definition** ファイルと **U# Assembly Definition** ファイルを設定します。ファイル名は同じにしてください。
 2. **Assembly Definition** の *Assembly Definition References* に、FukuroUdonのasmdefを追加します。
-3. **Assembly Definition** の *Assembly Definition References* に、UdonSharpRuntimeやその他必要なasmdefを追加していきます。 
+3. **Assembly Definition** の *Assembly Definition References* に、UdonSharpRuntimeやその他必要なasmdefを追加していきます。
 4. **U# Assembly Definition** の *Source Assembly* に **Assembly Definition** ファイルをセットします。
 
 参考： <https://vrclibrary.com/wiki/books/varneons-udonsharp-development-practices/page/assembly-definitions>
