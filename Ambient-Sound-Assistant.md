@@ -2,7 +2,7 @@
 
 ワールドの環境音を更にいい感じにするために、AudioSourceの再生位置を可変にするギミック群です。  
 
-AudioSourceの距離減衰は通常、球状にしか設定できません。そのため、細長かったり複雑な形状をした音の発生源を表現しようとすると、大量のAudioSourceを置く必要がありました。  
+AudioSourceやAudioReverbZoneの距離減衰は通常、球状にしか設定できません。そのため、細長かったり複雑な形状をした音の発生源を表現しようとすると、大量のAudioSourceを置く必要がありました。  
 このギミックは、距離減衰開始範囲の形状を、指定したコライダーの形に拡張できます。これにより、AudioSourceの設置数を節約する事が出来ます。  
 
 また、プレイヤーが衝突した時に、衝突したコライダーとの接触点から音やパーティクルを出せるようにするギミックが入っています。  
@@ -20,10 +20,11 @@ AudioSourceの距離減衰は通常、球状にしか設定できません。そ
 このギミックは、指定したコライダーの範囲内で、指定した `Audio Source` コンポーネントのオブジェクトを受け取った座標に動かす `Flexible Spatial Audio` コンポーネントと、 `Flexible Spatial Audio` にローカルプレイヤーのビューポイント座標を渡す `View Point Tracker` コンポーネントで構成されています。  
 `View Point Tracker` は複数設置しても動きますが、基本的にシーン中に1個だけ置いて使い回してください。  
 `Flexible Spatial Audio` は音を設置したいエリアの数だけシーンに追加してください。  
+リバーブ効果エリアを設置したい場合は、同様に `Flexible Revetb Zone` を設置したいエリアの数だけシーンに追加してください。  
 
 > [!NOTE]
 > *Packages > Fukuro Udon > Samples > AmbientSoundAssistant* にサンプルプレハブが入っています。構成の参考にしてください。  
-> **Flexible Spatial Audio** を追加したい時は、 *Packages > Fukuro Udon > Runtime > AmbientSoundAssistant > Prefabs* に入っています。
+> **Flexible Spatial Audio**, **Flexible ReverbZone** を追加したい時は、 *Packages > Fukuro Udon > Runtime > AmbientSoundAssistant > Prefabs* に入っています。
 
 設置した `Flexible Spatial Audio` は全て `View Point Tracker` の *View Point Reveiver* 配列に追加してください。  
 `Flexible Spatial Audio` の *Decay Sound* に鳴らしたい `Audio Source` をセットしてください。
@@ -40,6 +41,8 @@ AudioSourceの距離減衰は通常、球状にしか設定できません。そ
 > コライダーは範囲内かの計算にのみ使っているため、有効である必要はありますが衝突判定は不要です。そのため、「**UI**」レイヤーに設定することを推奨します。  
 
 ![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/01f34ecc-81db-4880-a0df-c6b2d60063dc)
+
+`Flexible RevetbZone` も同様に、設置したものを全て `View Point Tracker` の *View Point Reveiver* 配列に追加してください。*Reverb Zone* にセットした `Audio Revetb Zone` が、コライダーの範囲内でローカルプレイヤーのビューポイントに追従します。  
 
 ### プレイヤー衝突エフェクト発生ギミック
 
@@ -75,6 +78,23 @@ publicな *viewPointPosition* 変数(Vector3型)を持つ *UdonBehaviour* コン
 - Inner Sound ： (オプション)Areaにセットしたコライダーの範囲にローカルプレイヤーのビューポイントがある間、ここにセットした `Audio Source` が有効になり、Decay Soundの `Audio Source` が無効になります。また、Innner Soundもローカルプレイヤーのビューポイントに最接近します。  
 - Effective Range Offset ： 負荷対策のため、ローカルプレイヤーのビューポイントが最寄りAreaコライダー接面から「Decay Sound の Max Distance ＋ Effective Range Offset」距離以上離れている間、Decay Soundの `Audio Source` を無効にします。  
 - Area ： `Sphere Collider`, `Capsule Collider`, `Box Collider`, Convexをオンにした`Mesh Collider` がセット可能です。一つ以上セットしてください。複数セットすると一つの複合コライダーとして計算します。
+
+### Flexible Reverb Zone
+
+以下のパラメーターがあります。
+
+- Reverb Zone ： ここにセットした `Audio Reverb Zone` がAreaにセットしたコライダーの範囲で、ローカルプレイヤーのビューポイントに最接近します。  
+- Area ： `Sphere Collider`, `Capsule Collider`, `Box Collider`, Convexをオンにした`Mesh Collider` がセット可能です。一つ以上セットしてください。複数セットすると一つの複合コライダーとして計算します。  
+
+### Flexible Transform
+
+おまけで、汎用的に使えるバージョンを用意しました。  
+以下のパラメーターがあります。  
+
+- Target ： ここにセットしたオブジェクトがAreaにセットしたコライダーの範囲で、ローカルプレイヤーのビューポイントに最接近します。また、ビューポイントと回転方向が一致します。  
+- Position Only ： チェックすると、Transformの位置(Position)のみを制御し、回転方向(Rotation)は動かしません。  
+- Inactive Out Of Range ： チェックすると、ローカルプレイヤーのビューポイントがActive Rangeで指定した距離以上Targetから離れた時、Targetオブジェクトを非アクティブにします。最接近するとアクティブになります。  
+- Area ： `Sphere Collider`, `Capsule Collider`, `Box Collider`, Convexをオンにした`Mesh Collider` がセット可能です。一つ以上セットしてください。複数セットすると一つの複合コライダーとして計算します。  
 
 ### Impact Effect by Player
 
