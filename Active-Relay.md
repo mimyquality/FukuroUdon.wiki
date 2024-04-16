@@ -9,6 +9,7 @@
 
 ## パッケージ内容
 
+- ActiveRelayToGameObject
 - ActiveRelayToComponent
 - ActiveRelayToAnimator
 - ActiveRelayToEffect
@@ -17,20 +18,29 @@
 ## 使い方
 
 ActiveRelayを付けたいオブジェクトをHierarchyから選択し、「Add Comppnent」から `ActiveRelayTo` と検索して、使いたいコンポーネントを選んでアタッチしてください。  
-サンプルフォルダから使いたいPrefabをHierarchyに置く方法でもOKです。  
-選んだコンポーネントに応じて、オブジェクトのアクティブ切り替えに合わせて実行される効果が違います。
+*Packages > Fukuro Udon > Samples > ActiveRelay* フォルダーから使いたいPrefabをHierarchyに置く方法でもOKです。  
+選んだコンポーネントに応じて、オブジェクトのアクティブ切り替えに合わせて実行される効果が違います。  
 
 ![activerelayaddcomponent](https://user-images.githubusercontent.com/86596687/196491486-3720587a-243e-4e73-8d65-d80ba13d4ce8.png)
 
+### Active Relay To GameObject
+
+- Event Type ： 連動させたい条件
+  - Active And Inactive ： オブジェクトがアクティブになった時と非アクティブになった時
+  - Active ： オブジェクトがアクティブになった時のみ
+  - Inactive ： オブジェクトが非アクティブになった時のみ
+- GameObjects ： この配列にセットしたゲームオブジェクトは、このゲームオブジェクトがアクティブになった時にアクティブに、非アクティブになった時に非アクティブになります。  
+- Invert ： 動作を反転します(このオブジェクトがアクティブになった時に配列のゲームオブジェクトを非アクティブに、非アクティブになった時にアクティブにします)
+
 ### Active Relay To Component
 
-- Invert ： 動作を反転します(オブジェクトがアクティブになった時に配列のコンポーネントを無効に、非アクティブになった時に有効にします)
-- Components ： この配列にセットしたコンポーネントのうち下表にあるものは、このオブジェクトのアクティブ(activeInHierarchy)が反転した時に表記の動作をします。Udonの制約により汎用化が難しかったため需要の高そうなもののみ。表記にないコンポーネントは要望があれば追加実装します。
+- Components ： この配列にセットしたコンポーネントのうち下表にあるものは、このオブジェクトのアクティブ(activeInHierarchy)が反転した時に表記の動作をします。Udonの制約により汎用化が難しかったため需要の高そうなもののみ。表記にないコンポーネントは要望があれば追加実装します。  
   - GameObject ： オブジェクトがアクティブになった時にオブジェクトをアクティブに、非アクティブになった時に非アクティブにします
   - *** Collider ： オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
   - *** Renderer ： オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
   - Occlusion Portal ： オブジェクトがアクティブになった時に *Open* を **無効** に、非アクティブになった時に **有効** にします
   - *** Constraint ： オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
+- Invert ： 動作を反転します(このオブジェクトがアクティブになった時に配列のコンポーネントを無効に、非アクティブになった時に有効にします)
 
 ### Active Relay To Animator
 
