@@ -19,11 +19,15 @@ VRChatのワールドに設置できるドアギミックです。スライド�
 ## 使い方
 
 *Packages > Fukuro Udon > Samples > GrabSlideDoor* にサンプルプレハブが入っています。  
-サンプルプレハブをHierarchyに置いたら、それぞれのオブジェクトの子にある仮メッシュオブジェクトを消して、ドアのモデルに差し替えてください。  
+サンプルプレハブをHierarchyに置いたら1回Unpackして、 **MoveDoor** の中にある仮メッシュオブジェクト(**MoveModel**)を消して、ご自身のドアのモデルに差し替えてください。  
+**StaticModel** オブジェクトは子にドア枠などを入れる想定ですが、不要であれば丸ごと削除してください。  
+
+![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/68ba9bc7-8dd4-473f-a2a6-4bde05569889)
+
 **PickupHandle** の子にはメッシュオブジェクトは入れずに、コライダーだけ取っ手にしたい位置・サイズに調整してください。位置はTransformで、大きさはColliderのSizeで調整することをお勧めします。  
 ドアの開閉状態を同期させたくない場合は、このオブジェクトに付いている `VRC Object Sync` をRemove(削除)してください。
 
-スライドドアは `Limited Position Constraint` の、スイングドアは `Limited Look Constraint` の各パラメーターを調整する事で可動範囲を制限できます。
+スライドドアは **MoveDoor** オブジェクトに付いている `Limited Position Constraint` コンポーネントの、スイングドアは `Limited LookAt Constraint` コンポーネントの各パラメーターを調整する事で可動範囲を制限できます。
 
 ### Limited Position Constraint
 
