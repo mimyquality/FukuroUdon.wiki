@@ -1,7 +1,9 @@
 # 概要
 
 オブジェクトにアタッチすることで、そのオブジェクトのアクティブ切り替えに合わせて別オブジェクトのアクティブを切り替えたり、音を鳴らしたり、Animatorのパラメーターを書き換えたり、指定したコンポーネントのオンオフをしたりする汎用ギミック集です。  
-オブジェクトのアクティブをオンオフするスイッチギミックと併用することで、スクリプトを書かずに痒いところに手が届くギミックが組めるようになります。
+オブジェクトのアクティブをオンオフするスイッチギミックと併用することで、スクリプトを書かずに痒いところに手が届くギミックが組めるようになります。  
+
+様々なイベントをトリガーにしてオブジェクトのアクティブを切り替える汎用ギミックもあります。
 
 ## 導入手順
 
@@ -9,19 +11,18 @@
 
 ## パッケージ内容
 
-- ActiveRelayToGameObject
-- ActiveRelayToComponent
-- ActiveRelayToAnimator
-- ActiveRelayToEffect
-- ActiveRelayToUdonBehaviour
+- ActiveRelay to ファミリー
+- ActiveRelay by ファミリー
 
 ## 使い方
 
-ActiveRelayを付けたいオブジェクトをHierarchyから選択し、「Add Comppnent」から `ActiveRelayTo` と検索して、使いたいコンポーネントを選んでアタッチしてください。  
-*Packages > Fukuro Udon > Samples > ActiveRelay* フォルダーから使いたいPrefabをHierarchyに置く方法でもOKです。  
-選んだコンポーネントに応じて、オブジェクトのアクティブ切り替えに合わせて実行される効果が違います。  
+ActiveRelayを付けたいオブジェクトをHierarchyから選択し、「Add Comppnent」から `ActiveRelay` と検索して、使いたいコンポーネントを選んでアタッチしてください。  
+一部はPrefab化されているため、 *Packages > Fukuro Udon > Samples > ActiveRelay* フォルダーから使いたいPrefabをHierarchyに置く方法でもOKです。  
 
 ![activerelayaddcomponent](https://user-images.githubusercontent.com/86596687/196491486-3720587a-243e-4e73-8d65-d80ba13d4ce8.png)
+
+**ActiveRelay to** シリーズは、アタッチしたオブジェクトのアクティブが切り替わると、選んだコンポーネントに応じた効果が実行されます。  
+**ActiveRelay by** シリーズは、アタッチしたオブジェクトが選んだコンポーネントに応じたUnity/VRChatイベントを受け取ると、セットしたオブジェクトのアクティブを切り替えます。  
 
 ### ActiveRelay to GameObject
 
@@ -108,3 +109,82 @@ ActiveRelayを付けたいオブジェクトをHierarchyから選択し、「Add
 
 > [!WARNING]
 > このコンポーネントは同期が絡むため、高頻度で切り替わらないよう、使い方に気を付けてください。  
+
+### ActiveRelay by Interact
+
+コライダーと共にアタッチすると、インタラクト(いわゆるUse判定)可能なオブジェクトになります。  
+インタラクトされる度に *Action Type* の内容を実行します。  
+
+- Game Objects ： この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
+- Action Type ： オブジェクトのアクティブ操作の実行内容
+  - Toggle Active ： そのオブジェクトのアクティブ状態を反転します
+  - Activate ： オブジェクトをアクティブにします
+  - Inactivate ： オブジェクトを非アクティブにします
+
+### ActiveRelay by Pickup
+
+`VRCPickup` コンポーネントと共にアタッチすると、 *Event Type* で選択したピックアップ系イベントをトリガーに *Action Type* の内容を実行します。  
+
+- Game Objects ： この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
+- Action Type ： オブジェクトのアクティブ操作の実行内容
+  - Toggle Active ： そのオブジェクトのアクティブ状態を反転します
+  - Activate ： オブジェクトをアクティブにします
+  - Inactivate ： オブジェクトを非アクティブにします
+- Event Type ： 実行条件
+  - Pickup ： ピックアップした時
+  - PickupUseDown ： ピックアップ中にUse(マウスなら左クリック、VRコントローラーならトリガー)した時
+  - PickupUseUp ： ピックアップ中のUse(マウスなら左クリック、VRコントローラーならトリガー)をやめた時
+  - Drop ： ピックアップをやめた時
+
+### ActiveRelay by Station
+
+`VRCStation` コンポーネントと共にアタッチすると、 *Event Type* で選択したStation系(いわゆるSit)イベントをトリガーに *Action Type* の内容を実行します。  
+
+- Game Objects ： この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
+- Action Type ： オブジェクトのアクティブ操作の実行内容
+  - Toggle Active ： そのオブジェクトのアクティブ状態を反転します
+  - Activate ： オブジェクトをアクティブにします
+  - Inactivate ： オブジェクトを非アクティブにします
+- Event Type ： 実行条件
+  - Player Enter And Exit ： 自分含む誰かがStationに座ったか降りた時
+  - Player Enter ： 自分含む誰かがStationに座った時
+  - Player Exit ： 自分含む誰かがStationから降りた時
+  - LocalPlayer Enter And Exit ： 自身がStationに座ったか降りた時
+  - LocalPlayer Enter ： 自身がStationに座った時
+  - LocalPlayer Exit ： 自身がStationから降りた時
+  
+### ActiveRelay by PlayerCollision
+
+*Is Trigger* チェックを外したコライダーと共にアタッチすると、プレイヤーが *Event Type* で選択したコリジョンイベントを発生させた時に *Action Type* の内容を実行します。  
+このオブジェクトはプレイヤーと衝突できるレイヤーになっている必要があります。  
+
+- Game Objects ： この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
+- Action Type ： オブジェクトのアクティブ操作の実行内容
+  - Toggle Active ： そのオブジェクトのアクティブ状態を反転します
+  - Activate ： オブジェクトをアクティブにします
+  - Inactivate ： オブジェクトを非アクティブにします
+- Event Type ： 実行条件
+  - Player Enter And Exit ： 自分含む誰かがコライダーに接触したか接触状態から離れた時
+  - Player Enter ： 自分含む誰かがコライダーに接触した時
+  - Player Exit ： 自分含む誰かがコライダー接触状態から離れた時
+  - LocalPlayer Enter And Exit ： 自身がコライダーに接触したか接触状態から離れた時
+  - LocalPlayer Enter ： 自身がコライダーに接触した時
+  - LocalPlayer Exit ： 自身がコライダー接触状態から離れた時
+
+### ActiveRelay by PlayerTrigger
+
+*Is Trigger* チェックを入れたコライダーと共にアタッチすると、プレイヤーが *Event Type* で選択したトリガーイベントを発生させた時に *Action Type* の内容を実行します。  
+このオブジェクトはプレイヤーと衝突できるレイヤーになっている必要があります。  
+
+- Game Objects ： この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
+- Action Type ： オブジェクトのアクティブ操作の実行内容
+  - Toggle Active ： そのオブジェクトのアクティブ状態を反転します
+  - Activate ： オブジェクトをアクティブにします
+  - Inactivate ： オブジェクトを非アクティブにします
+- Event Type ： 実行条件
+  - Player Enter And Exit ： 自分含む誰かがコライダーに侵入したか侵入状態から離れた時
+  - Player Enter ： 自分含む誰かがコライダーに侵入した時
+  - Player Exit ： 自分含む誰かがコライダー侵入状態から離れた時
+  - LocalPlayer Enter And Exit ： 自身がコライダーに侵入したか侵入状態から離れた時
+  - LocalPlayer Enter ： 自身がコライダーに侵入した時
+  - LocalPlayer Exit ： 自身がコライダー侵入状態から離れた時
