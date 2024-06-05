@@ -53,7 +53,9 @@ AudioSourceやAudioReverbZoneの距離減衰は通常、球状にしか設定で
 ローカルプレイヤーのビューポイントがこのコライダーの範囲内にある間、セットされたメッシュが有効になります。逆に範囲外にある間は無効になります。  
 
 囲う必要がなく特定の境界面の片側全てでのみ有効になれば良いメッシュに対しては、 `Boundary Culling` が使えます。  
-境界面は、Pointにセットしたオブジェクトの座標を基点として、NormalでPointオブジェクト基準の法面を決める形で指定します。例えば(X 0, Y 1, Z 0)では、Y軸が垂線となる平面を境界面として、Y+側が内側となります。
+境界面は、Pointにセットしたオブジェクトの座標を基点として、NormalでPointオブジェクト基準の法面を決める形で指定します。例えば(X 0, Y 1, Z 0)では、Y軸が垂線となる平面を境界面として、Y+側が内側となります。  
+
+![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/81301ab7-039d-457c-b0d2-10bd2607ff79)
 
 このギミックは `View Point Tracker` と連携して使用する前提です。設置した `Area Culling` や `Boundary Culling` は全て `View Point Tracker` の *View Point Reveiver* 配列に追加してください。(上記の距離減衰ギミックと併用する場合、同じ一つの `View Point Tracker` を共用できます。)  
 
