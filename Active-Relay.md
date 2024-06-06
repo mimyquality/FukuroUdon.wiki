@@ -115,15 +115,25 @@ ActiveRelayを付けたいオブジェクトをHierarchyから選択し、「Add
 コライダーと共にアタッチすると、インタラクト(いわゆるUse判定)可能なオブジェクトになります。  
 インタラクトされる度に *Action Type* の内容を実行します。  
 
+> [!IMPORTANT]
+> アクティブ切り替え操作に同期が不要な場合(ローカルギミックとして使いたい場合)は、 **Synchronization Method** を *None* にしてください。
+> 逆にアクティブ切り替え操作を同期したい場合は、 **Synchronization Method** を *Manual* にしてください。  
+
 - Game Objects ： この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
 - Action Type ： オブジェクトのアクティブ操作の実行内容
   - Toggle Active ： そのオブジェクトのアクティブ状態を反転します
   - Activate ： オブジェクトをアクティブにします
   - Inactivate ： オブジェクトを非アクティブにします
+- Local Only ： チェックすると、Synchronization Methodが同期モードでもアクティブ状態の同期を反映しなくなります
 
 ### ActiveRelay by Pickup
 
 `VRCPickup` コンポーネントと共にアタッチすると、 *Event Type* で選択したピックアップ系イベントをトリガーに *Action Type* の内容を実行します。  
+
+> [!IMPORTANT]
+> アクティブ切り替え操作に同期が不要な場合(ローカルギミックとして使いたい場合)は、 **Synchronization Method** を *None* にしてください。  
+> 逆にアクティブ切り替え操作を同期したい場合は、 **Synchronization Method** を *Manual* にしてください。  
+> (ピックアップオブジェクトに `VRC ObjectSync` を付けて位置同期もする場合は、 **Synchronization Method** を *Continue* にしてください。)  
 
 - Game Objects ： この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
 - Action Type ： オブジェクトのアクティブ操作の実行内容
@@ -135,6 +145,7 @@ ActiveRelayを付けたいオブジェクトをHierarchyから選択し、「Add
   - PickupUseDown ： ピックアップ中にUse(マウスなら左クリック、VRコントローラーならトリガー)した時
   - PickupUseUp ： ピックアップ中のUse(マウスなら左クリック、VRコントローラーならトリガー)をやめた時
   - Drop ： ピックアップをやめた時
+- Local Only ： チェックすると、Synchronization Methodが同期モードでもアクティブ状態の同期を反映しなくなります
 
 ### ActiveRelay by Station
 
