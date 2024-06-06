@@ -134,7 +134,7 @@ ActiveRelayを付けたいオブジェクトをHierarchyから選択し、「Add
 > [!IMPORTANT]
 > アクティブ切り替え操作に同期が不要な場合(ローカルギミックとして使いたい場合)は、 **Synchronization Method** を *None* にしてください。  
 > 逆にアクティブ切り替え操作を同期したい場合は、 **Synchronization Method** を *Manual* にしてください。  
-> (ピックアップオブジェクトに `VRC ObjectSync` を付けて位置同期もする場合は、 **Synchronization Method** を *Continues* にしてください。)  
+> (ピックアップオブジェクトに `VRC ObjectSync` を付けて位置同期もする場合は、 **Synchronization Method** を *Continuous* にしてください。)  
 > ![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/d350f277-af96-4943-8faa-ec9e2b979a2f)
 
 - Game Objects ： この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
