@@ -169,7 +169,19 @@ ActiveRelayを付けたいオブジェクトをHierarchyから選択し、「Add
   - LocalPlayer Enter And Exit ： 自身がStationに座ったか降りた時
   - LocalPlayer Enter ： 自身がStationに座った時
   - LocalPlayer Exit ： 自身がStationから降りた時
-  
+
+### ActiveRelay by PlayerRespawn
+
+プレイヤーがリスポーンした時に *Action Type* の内容を実行します。  
+
+- Game Objects ： この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
+- Action Type ： オブジェクトのアクティブ操作の実行内容
+  - Toggle Active ： そのオブジェクトのアクティブ状態を反転します
+  - Activate ： オブジェクトをアクティブにします
+  - Inactivate ： オブジェクトを非アクティブにします
+- Local Only ： チェックすると、自分自身がリスポーンした時だけ実行します。デフォルト有効
+
+
 ### ActiveRelay by PlayerCollision
 
 *Is Trigger* チェックを外したコライダーと共にアタッチすると、プレイヤーが *Event Type* で選択したコリジョンイベントを発生させた時に *Action Type* の内容を実行します。  
