@@ -48,6 +48,8 @@ AudioSourceやAudioReverbZoneの距離減衰は通常、球状にしか設定で
 
 ### メッシュ表示切り替えギミック
 
+![image](https://github.com/user-attachments/assets/db18303b-a090-4c4e-b848-2df2623f48b4)
+
 空のゲームオブジェクトに `Area Culling` コンポーネントをAdd Componentして、表示切り替えをしたいメッシュをセットしてください。Renderer型(`Mesh Renderer`, `SkinnedMesh Renderer`, `Sprite Renderer`, etc...)であればセット可能です。  
 *Area* 配列には `Sphere Collider`, `Capsule Collider`, `Box Collider`, Convexをオンにした`Mesh Collider` がセット可能です。一つ以上セットしてください。複数セットすると一つの複合コライダーとして計算します。  
 ローカルプレイヤーのビューポイントがこのコライダーの範囲内にある間、セットされたメッシュが有効になります。逆に範囲外にある間は無効になります。  
