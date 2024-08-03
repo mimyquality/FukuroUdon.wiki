@@ -219,7 +219,7 @@ ActiveRelayを付けたいオブジェクトをHierarchyから選択し、「Add
 
 ### ActiveRelay by Visible
 
-Renderer系(Mesh Renderer, SkinnedMesh Renderer, Sprite Renderer, etc...)コンポーネントと共にアタッチすると、そのレンダラー(メッシュ)が視界内/外になった時に *Action Type* の内容を実行します。  
+Renderer系(`Mesh Renderer`, `SkinnedMesh Renderer`, `Sprite Renderer`, etc...)コンポーネントと共にアタッチすると、そのレンダラー(メッシュ)が視界内/外になった時に *Action Type* の内容を実行します。  
 視界内かどうかは、メッシュのBoundsとカメラの視錐台範囲によって判断されます。  
 
 - Game Objects ： この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
