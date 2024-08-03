@@ -181,7 +181,6 @@ ActiveRelayを付けたいオブジェクトをHierarchyから選択し、「Add
   - Inactivate ： オブジェクトを非アクティブにします
 - Local Only ： チェックすると、自分自身がリスポーンした時だけ実行します。デフォルト有効
 
-
 ### ActiveRelay by PlayerCollision
 
 *Is Trigger* チェックを外したコライダーと共にアタッチすると、プレイヤーが *Event Type* で選択したコリジョンイベントを発生させた時に *Action Type* の内容を実行します。  
@@ -217,3 +216,18 @@ ActiveRelayを付けたいオブジェクトをHierarchyから選択し、「Add
   - LocalPlayer Enter And Exit ： 自身がコライダーに侵入したか侵入状態から離れた時
   - LocalPlayer Enter ： 自身がコライダーに侵入した時
   - LocalPlayer Exit ： 自身がコライダー侵入状態から離れた時
+
+### ActiveRelay by Visible
+
+Renderer系(Mesh Renderer, SkinnedMesh Renderer, Sprite Renderer, etc...)コンポーネントと共にアタッチすると、そのレンダラー(メッシュ)が視界内/外になった時に *Action Type* の内容を実行します。  
+視界内かどうかは、メッシュのBoundsとカメラの視錐台範囲によって判断されます。  
+
+- Game Objects ： この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
+- Action Type ： オブジェクトのアクティブ操作の実行内容
+  - Toggle Active ： そのオブジェクトのアクティブ状態を反転します
+  - Activate ： オブジェクトをアクティブにします
+  - Inactivate ： オブジェクトを非アクティブにします
+- Event Type ： 実行条件
+  - Became Visible And Invisible ： レンダラーが視界内になったか視界外になった時
+  - Became Visible ： レンダラーが視界内になった時
+  - Became Invisible ： レンダラーが視界外になった時
