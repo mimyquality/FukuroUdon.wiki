@@ -10,7 +10,7 @@ AudioSourceやAudioReverbZoneの距離減衰は通常、球状にしか設定で
 
 また、プレイヤーが衝突した時に、衝突したコライダーとの接触点から音やパーティクルを出せるようにするギミックが入っています。  
 
-![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/684711a0-453b-42f7-b10c-7d6b7d8273ee)
+![image](https://github.com/user-attachments/assets/833e6417-7b4e-40aa-97e8-aa7ca98d6c3f)
 
 ## 導入手順
 
@@ -19,6 +19,8 @@ AudioSourceやAudioReverbZoneの距離減衰は通常、球状にしか設定で
 ## 使い方
 
 ### 距離減衰拡張ギミック
+
+![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/01f34ecc-81db-4880-a0df-c6b2d60063dc)
 
 このギミックは、指定したコライダーの範囲内で、指定した `Audio Source` コンポーネントのオブジェクトを受け取った座標に動かす `Flexible Spatial Audio` コンポーネントと、 `Flexible Spatial Audio` にローカルプレイヤーのビューポイント座標を渡す `View Point Tracker` コンポーネントで構成されています。  
 `View Point Tracker` は複数設置しても動きますが、基本的にシーン中に1個だけ置いて使い回してください。  
@@ -41,8 +43,6 @@ AudioSourceやAudioReverbZoneの距離減衰は通常、球状にしか設定で
 
 > [!NOTE]
 > コライダーは範囲内かの計算にのみ使っているため、有効である必要はありますが衝突判定は不要です。そのため、「**UI**」レイヤーに設定することを推奨します。  
-
-![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/01f34ecc-81db-4880-a0df-c6b2d60063dc)
 
 `Flexible RevetbZone` も同様に、設置したものを全て `View Point Tracker` の *View Point Reveiver* 配列に追加してください。*Reverb Zone* にセットした `Audio Revetb Zone` が、コライダーの範囲内でローカルプレイヤーのビューポイントに追従します。  
 
@@ -121,7 +121,7 @@ publicな *viewPointPosition* 変数(Vector3型)を持つ *UdonBehaviour* コン
 以下のパラメーターがあります。  
 
 - Renderer ： ローカルプレイヤーのビューポイントがAreaにセットしたコライダーの範囲内にある間、ここにセットした `Renderer` 系コンポーネントが有効になります。逆にコライダーの範囲外にある間は無効になります。  
-- Invert ： 上記の有効・無効を反転します。つまり、ローカルプレイヤーのビューポイントがAreaにセットしたコライダーの範囲内だとメッシュが無効に、範囲外だと有効になります。  
+- Invert ： 上記の有効・無効を反転します。つまり、ローカルプレイヤーのビューポイントがAreaにセットしたコライダーの範囲内だと `Renderer` 系コンポーネントが無効に、範囲外だと有効になります。  
 - Area ： `Sphere Collider`, `Capsule Collider`, `Box Collider`, Convexをオンにした`Mesh Collider` がセット可能です。一つ以上セットしてください。複数セットすると一つの複合コライダーとして計算します。  
 
 ### Boundary Culling
