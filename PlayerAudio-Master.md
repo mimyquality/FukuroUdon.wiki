@@ -105,6 +105,7 @@ VRChatのワールドに設置して、インスタンス内の各プレイヤ�
   - Default : `PlayerAudio Supervisor` のデフォルト値を適用します
   - Fallback : *Unmatch Fallback* にセットされた `PlayerAudio Regulator` の値を適用します
   - Passthrough : この条件に適合しなかったことにして、次の条件判断に移ります。逆に言うと、条件判断にチャンネルの一致も含むようになります
+  - Pretend : この `PlayerAudio Regulator` 自身の値を適用します。つまり、チャンネルにマッチしているかのように振る舞います
 - Unmatch Fallback : *Channel Unmatch Mode*がFallbackの時に、フォールバック先として参照される `PlayerAudio Regulator` 。ここにセットしたものが `PlayerAudio Supervisor` にセットされている必要はありません
 - White List Player Name : この配列に登録された名前のプレイヤーのみが条件に適合するようになります。配列Sizeが0ならこの機能は使われません
 - Voice Gain : プレイヤー声量のゲイン(増幅値)
