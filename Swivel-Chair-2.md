@@ -69,13 +69,14 @@ VRChat の Persistence 機能に対応した、 **AdjustmentSync** プレハブ�
 
 このプレハブを `Swivel Chair 2` コンポーネントの付いたオブジェクトの子に入れることで、そのスイベルチェアー2で調節した座位置が、インスタンスを跨いで保存されるようになります。  
 
-
+![image](https://github.com/user-attachments/assets/f4442716-57a3-4feb-8c46-a98aab7b3a84)
 
 更に、 *Enable Link* にチェックを入れて *Link Number* を合わせたスイベルチェアー2同士は、調節した座位置が共有されるようになります。  
+例えば形が同じ複数ある椅子が一括で調整されるので、プレイヤーが椅子毎に座位置の調整をしなくて良くなります。  
 
+![image](https://github.com/user-attachments/assets/3f5db002-49c4-4b77-99d1-529aa0f7e2af)
 
-
-> [!INFO]
+> [!NOTE]
 > 通信量節約のため、座位置は椅子から降りた時に保存・共有されます。  
 
 ## 高度な使い方
