@@ -62,6 +62,22 @@ Input Mode : Vertical の時、バーチャルスティック上下で座高調�
 Input Mode : Horizontal の時、バーチャルスティック上下で座深調整、左右で横に座位置調整  
 Input Mode : CasterMove の時、バーチャルスティック上下でキャスター前後移動、左右で椅子ごと左右回転  
 
+## 座位置保存機能 (ver3.0.0 以降)
+
+VRChat の Persistence 機能に対応した、 **AdjustmentSync** プレハブを追加しました。  
+*Packages > Fukuro Udon > Runtime > SwivelChair2 > Prefabs* に入っています。  
+
+このプレハブを `Swivel Chair 2` コンポーネントの付いたオブジェクトの子に入れることで、そのスイベルチェアー2で調節した座位置が、インスタンスを跨いで保存されるようになります。  
+
+
+
+更に、 *Enable Link* にチェックを入れて *Link Number* を合わせたスイベルチェアー2同士は、調節した座位置が共有されるようになります。  
+
+
+
+> [!INFO]
+> 通信量節約のため、座位置は椅子から降りた時に保存・共有されます。  
+
 ## 高度な使い方
 
 ### Swivel Chair 2の各コンポーネントのパラメーターについて
