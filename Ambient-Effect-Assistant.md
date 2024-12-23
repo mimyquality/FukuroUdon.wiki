@@ -76,7 +76,10 @@ Game Objects配列にはゲームオブジェクトならなんでもセット�
 *Normal* を(0, 0, 0)以外の値にすることで、この"法面"側から衝突した時のみギミックが発生するようにできます。これは例えば、このギミックを二つ置いて、コライダーの"表面"と"裏面"のどちらから侵入したかで効果音を変えたい、といった時に便利です。  
 
 > [!NOTE]
-> 仕様上、このコンポーネントにセットしたPrefabは大量にInstantiate(複製)されます。VRC Spatial Audio Sourceが過剰に多いと不具合があるようなので、Audio SourceにはVRC Spatial Audio Sourceを付けずに、Audio Sourceのパラメーターのみで調整する事をオススメします。  
+> セットするプレハブは必ずしもシーンになる必要はありません。ProjectタブのPrefabファイルを直接コンポーネントにセットして使う事ができます。  
+
+> [!NOTE]
+> 仕様上、このコンポーネントにセットしたプレハブは大量にInstantiate(複製)されます。VRC Spatial Audio Sourceが過剰に多いと不具合があるようなので、Audio SourceにはVRC Spatial Audio Sourceを付けずに、Audio Sourceのパラメーターのみで調整する事をオススメします。  
 
 ## 高度な使い方
 
@@ -134,7 +137,7 @@ publicな *viewPointPosition* 変数(Vector3型)を持つ *UdonBehaviour* コン
 - Renderers ： ローカルプレイヤーのビューポイントが指定した境界面内にある間、ここにセットした `Renderer` 系コンポーネントが有効になります。逆に境界面外にある間は無効になります。  
 - Game Objects ： ローカルプレイヤーのビューポイントがAreaにセットしたコライダーの範囲内にある間、ここにセットしたゲームオブジェクトがアクティブになります。逆にコライダーの範囲外にある間は非アクティブになります。  
 - Point ： 境界面の基準点となるオブジェクト。(ワールド空間)  
-- Normal ： Pointオブジェクトのどの法面を境界面とするか指定します。例えば(X 0, Y 1, Z 0)では、Y軸が垂線となる平面を境界面として、Y+側が内側となります。
+- Normal ： Pointオブジェクトのどの法面を境界面とするか指定します。例えば(0, 1, 0)では、Y軸が垂線となる平面を境界面として、Y+側が内側となります。
 
 ### Impact Effect by Player
 
@@ -143,7 +146,7 @@ publicな *viewPointPosition* 変数(Vector3型)を持つ *UdonBehaviour* コン
 - Effect Prefab ： ここにセットしたプレハブが複製、プールされ、必要に応じてアクティブになります。セットするプレハブはHierarchy上に無くてもOKです。
 - Impact Speed ： プレイヤーがこの速度以上で接触した時に**Effect Prefab**をアクティブにします。
 - High Effect Prefab ： ここにセットしたプレハブが複製、プールされ、必要に応じてアクティブになります。セットするプレハブはHierarchy上に無くてもOKです。
-- High Splash Speed ： プレイヤーがこの速度以上で接触した時に、**Effect Prefab**の代わりに**High Effect Prefab**をアクティブにします。
+- High Impact Speed ： プレイヤーがこの速度以上で接触した時に、**Effect Prefab**の代わりに**High Effect Prefab**をアクティブにします。
 - Pool Size ： プレハブをInstantiate(複製)する個数。この数まで同時にアクティブ化可能になります。ワールド読み込みの負荷が高い場合は値を下げてください。最大32。
 - Normal ： 衝突を受け付ける”法面”を規定します。(0, 0, 0)以外に設定すると、反対方向からの衝突を無視するようになります。ローカル座標系です。デフォルトは(0, 1, 0)、つまりこのコライダーに上から衝突した時だけ反応します。
 - Effect Time ： アクティブになったプレハブは、この時間が経過後に非アクティブに戻ります。単位：秒
