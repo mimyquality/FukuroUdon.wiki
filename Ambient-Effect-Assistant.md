@@ -48,7 +48,7 @@ AudioSourceやAudioReverbZoneの距離減衰は通常、球状にしか設定で
 
 ### メッシュ表示切り替えギミック
 
-![image](https://github.com/user-attachments/assets/db18303b-a090-4c4e-b848-2df2623f48b4)
+![image](https://github.com/user-attachments/assets/26208849-683b-4d00-ae3b-2690c7048ca4)
 
 空のゲームオブジェクトに `Area Culling` コンポーネントをAdd Componentして、表示切り替えをしたいメッシュをセットしてください。  
 Renderers配列にはRenderer型(`Mesh Renderer`, `SkinnedMesh Renderer`, `Sprite Renderer`, etc...)がセット可能です。  
@@ -60,7 +60,7 @@ Game Objects配列にはゲームオブジェクトならなんでもセット�
 > コライダーは範囲内かの計算にのみ使っているため、有効である必要はありますが衝突判定は不要です。そのため、「**UI**」レイヤーに設定することを推奨します。  
 
 囲う必要がなく特定の境界面の片側全てでのみ有効になれば良いメッシュに対しては、 `Boundary Culling` が使えます。  
-境界面は、Pointにセットしたオブジェクトの座標を基点として、NormalでPointオブジェクト基準の法面を決める形で指定します。例えば(X 0, Y 1, Z 0)では、Y軸が垂線となる平面を境界面として、Y+側が内側となります。  
+境界面は、Pointにセットしたオブジェクトの座標を基点として、NormalでPointオブジェクト基準の法面を決める形で指定します。例えば(0, 1, 0)では、Y軸が垂線となる平面を境界面として、Y+側が内側となります。  
 
 ![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/81301ab7-039d-457c-b0d2-10bd2607ff79)
 
