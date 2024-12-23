@@ -68,6 +68,8 @@ Game Objects配列にはゲームオブジェクトならなんでもセット�
 
 ### プレイヤー衝突エフェクト発生ギミック
 
+![image](https://github.com/user-attachments/assets/0e5f6b71-be9f-4755-ab10-e12d78614c7c)
+
 *Is Trigger* を有効にしたコライダーに `Impact Effect by Player` コンポーネントを付ける事で、コライダーにプレイヤーが衝突する度に、セットしたプレハブの複製を1つ、衝突地点でアクティブにします。アクティブになったオブジェクトは *Effect Time* で指定した秒数後に非アクティブになり、次の衝突に再利用されます。  
 プレハブの中に *Play on Awake* を有効にした `Audio Source` や `Particle System` コンポーネントを含めておくことで、プレイヤーがコライダーに衝突する度に効果音・エフェクトを衝突地点に発生させることができる寸法です。  
 
