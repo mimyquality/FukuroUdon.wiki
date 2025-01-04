@@ -68,9 +68,11 @@ Game Objects配列にはゲームオブジェクトならなんでもセット�
 
 ### UI の距離フェードギミック
 
+![image](https://github.com/user-attachments/assets/6df5d121-bb11-4a8a-bc9b-5beecce3d478)
+
 Unity には [Canvas Group](https://docs.unity3d.com/ja/2022.3/Manual/class-CanvasGroup.html) というコンポーネントがあり、このコンポーネントを付けた UI の Alpha値(透明度)などを子孫オブジェクトまで一括で操作することができます。  
 `Canvas Distance Fade` は、このコンポーネントの *Alpha* と *Interactable* を操作して、UI に対して距離フェードを実現するギミックです。  
-任意の UI( `Canvas` オブジェクト)に `Canvas Group` を追加してから、空のゲームオブジェクトに `Canvas Distance Fade` を追加して、その *Canvas Groups* 配列に `Canvas Group` をセットしていってください。複数の `Canvas Group` をまとめて設定できるため、 `Canvas Distance Fade` を `Canvas Group` と同じオブジェクトに直接付ける必要はありません。  
+空のゲームオブジェクトに `Canvas Distance Fade` を追加して、任意の UI ( `Canvas` オブジェクト)に `Canvas Group` を追加してから、その *Canvas Groups* 配列に `Canvas Group` をセットしていってください。複数の `Canvas Group` をまとめて設定できるため、 `Canvas Distance Fade` を複数設置したり、`Canvas Group` と同じオブジェクトに直接付ける必要はありません。  
 
 距離は `Canvas Group` コンポーネントごとに評価され、`Canvas Group` コンポーネントが付いているオブジェクトの座標からプレイヤーの視点までの距離で判断します。  
 *Fade Start* より近いと Aplha = 1、*Fade End* より遠いと Aplha = 0、*Fade Start* ～ *Fade End* 間にいる間はその位置に応じてAplha値が線形比例します。  
