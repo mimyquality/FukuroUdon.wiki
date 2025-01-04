@@ -66,6 +66,19 @@ Game Objects配列にはゲームオブジェクトならなんでもセット�
 
 このギミックは `View Point Tracker` と連携して使用する前提です。設置した `Area Culling` や `Boundary Culling` は全て `View Point Tracker` の *View Point Reveiver* 配列に追加してください。(上記の距離減衰ギミックと併用する場合、同じ一つの `View Point Tracker` を共用できます。)  
 
+### UI の距離フェードギミック
+
+Unity には [Canvas Group](https://docs.unity3d.com/ja/2022.3/Manual/class-CanvasGroup.html) というコンポーネントがあり、このコンポーネントを付けた UI の Alpha値(透明度)などを子孫オブジェクトまで一括で操作することができます。  
+`Canvas Distance Fade` は、このコンポーネントの *Alpha* と *Interactable* を操作して、UI に対して距離フェードを実現するギミックです。  
+任意の UI( `Canvas` オブジェクト)に `Canvas Group` を追加してから、空のゲームオブジェクトに `Canvas Distance Fade` を追加して、その *Canvas Groups* 配列に `Canvas Group` をセットしていってください。複数の `Canvas Group` をまとめて設定できるため、 `Canvas Distance Fade` を `Canvas Group` と同じオブジェクトに直接付ける必要はありません。  
+
+距離は `Canvas Group` コンポーネントごとに評価され、`Canvas Group` コンポーネントが付いているオブジェクトの座標からプレイヤーの視点までの距離で判断します。  
+*Fade Start* より近いと Aplha = 1、*Fade End* より遠いと Aplha = 0、*Fade Start* ～ *Fade End* 間にいる間はその位置に応じてAplha値が線形比例します。  
+なお、*Fade Start* > *Fade End* に値を設定すると、*Fade Start* より遠いと Aplha = 1、*Fade End* より近いと Aplha = 0 に反転します。  
+また、Alpha値が 0 になっている間は *Interactable* も無効になります。  
+
+このギミックは `View Point Tracker` と連携して使用する前提です。設置した `Canvas Distance Fade` は全て `View Point Tracker` の *View Point Reveiver* 配列に追加してください。(他のギミックと同じく、一つの `View Point Tracker` を共用できます。)  
+
 ### プレイヤー衝突エフェクト発生ギミック
 
 ![image](https://github.com/user-attachments/assets/0e5f6b71-be9f-4755-ab10-e12d78614c7c)
@@ -78,7 +91,7 @@ Game Objects配列にはゲームオブジェクトならなんでもセット�
 *Normal* を(0, 0, 0)以外の値にすることで、この"法面"側から衝突した時のみギミックが発生するようにできます。これは例えば、このギミックを二つ置いて、コライダーの"表面"と"裏面"のどちらから侵入したかで効果音を変えたい、といった時に便利です。  
 
 > [!NOTE]
-> セットするプレハブは必ずしもシーンになる必要はありません。ProjectタブのPrefabファイルを直接コンポーネントにセットして使う事ができます。  
+> セットするプレハブは必ずしもシーンに置いてある必要はありません。ProjectタブのPrefabファイルを直接コンポーネントにセットして使う事ができます。  
 
 > [!NOTE]
 > 仕様上、このコンポーネントにセットしたプレハブは大量にInstantiate(複製)されます。VRC Spatial Audio Sourceが過剰に多いと不具合があるようなので、Audio SourceにはVRC Spatial Audio Sourceを付けずに、Audio Sourceのパラメーターのみで調整する事をオススメします。  
@@ -140,6 +153,16 @@ publicな *viewPointPosition* 変数(Vector3型)を持つ *UdonBehaviour* コン
 - Game Objects ： ローカルプレイヤーのビューポイントがAreaにセットしたコライダーの範囲内にある間、ここにセットしたゲームオブジェクトがアクティブになります。逆にコライダーの範囲外にある間は非アクティブになります。  
 - Point ： 境界面の基準点となるオブジェクト。(ワールド空間)  
 - Normal ： Pointオブジェクトのどの法面を境界面とするか指定します。例えば(0, 1, 0)では、Y軸が垂線となる平面を境界面として、Y+側が内側となります。
+
+### Canvas Distance Fade
+
+以下のパラメーターがあります。  
+
+- Canvas Groups ： ここにセットした `Canvas Group` の Aplha値と Interactable が操作されます。  
+- Fade Start ： この距離よりプレイヤーのビューポイントが近い時 Aplha = 1 になります。  
+- Fade End ： この距離よりプレイヤーのビューポイントが遠い時 Aplha = 0 になり、Interactable が無効になります。  
+  - Fade Start ～ Fade End 間にプレイヤーのビューポイントがある間は、距離の割合に応じて Aplha 値が線形比例します。  
+  - 値が Fade Start > Fade End で設定されていると遠近の処理が反転します。  
 
 ### Impact Effect by Player
 
