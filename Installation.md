@@ -2,7 +2,8 @@
 
 ## リポジトリーのインポート
 
-VCC(VRChat Creator Companion)をインストール済みの場合、以下の**どちらか一つ**の手順を行うことでMimyLabのリポジトリーをインポートできます。  
+VCC(VRChat Creator Companion)または[ALCOM](https://vrc-get.anatawa12.com/ja/alcom/)をインストール済みの場合、以下の**どちらか一つ**の手順を行うことでMimyLabのリポジトリーをインポートできます。  
+(ALCOM利用者は適宜読み替えてください)  
 
 > [!NOTE]
 > 既にインポートしている場合はこの手順をスキップできます。[VPMパッケージのインポート](#vpmパッケージのインポート)へ進んでください。
