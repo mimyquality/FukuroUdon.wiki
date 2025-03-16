@@ -34,6 +34,17 @@ ActiveRelayを付けたいオブジェクトをHierarchyから選択し、「Add
 - Invert ： 動作を反転します(このオブジェクトがアクティブになった時に配列のゲームオブジェクトを非アクティブに、非アクティブになった時にアクティブにします)
 - Delay Time ： 動作を指定秒数だけ遅延させます。0なら無効(従来通り遅延無し動作)
 
+### ActiveRelay to Transform
+
+- Event Type ： 連動させたい条件
+  - Active And Inactive ： オブジェクトがアクティブになった時と非アクティブになった時
+  - Active ： オブジェクトがアクティブになった時のみ
+  - Inactive ： オブジェクトが非アクティブになった時のみ
+- Transforms ： この配列にセットしたゲームオブジェクトは、このオブジェクトのアクティブ(activeInHierarchy)が反転した時に指定の座標に移動・回転します
+- Position ： 移動先になる位置です
+- Rotation ： 回転後になる向きです
+- Relative To ： Position と Rotation の適用をワールド座標にするかローカル座標にするか
+
 ### ActiveRelay to Component
 
 - Event Type ： 連動させたい条件
@@ -62,15 +73,32 @@ ActiveRelayを付けたいオブジェクトをHierarchyから選択し、「Add
 
 ### ActiveRelay to Effect
 
-- Invert ： *Emit For \*\*\** が0の時の動作を反転します
-- Audio Source For Active ： *Sound For Active* に登録された音声の再生先
-- Sound For Active ： オブジェクトがアクティブになった時に再生される音声ファイル
-- Particle For Active ： *Emit For Active* によるパーティクル放出の実行先
-- Emit For Active ： オブジェクトがアクティブになった時に放出するパーティクルの数。0の時はEmissionモジュールを有効にします
-- Audio Source For Inactive ： *Sound For Inactive* に登録された音声の再生先
-- Sound For Inactive ： オブジェクトが非アクティブになった時に再生される音声ファイル
-- Particle For Inactive ： *Emit For Inactive* によるパーティクル放出の実行先
-- Emit For Inactive ： オブジェクトが非アクティブになった時に放出するパーティクルの数。0の時はEmissionモジュールを無効にします
+- Audio Source For Active ： このオブジェクトがアクティブになった時の操作対象の AudioSource
+- Audio Source State For Active ： このオブジェクトがアクティブになった時に実行する操作内容
+  - NoC hange ： 何もしません。Sound For Active だけ使いたい時用
+  - Play ： 頭から再生します
+  - Pause ： 再生を中断します
+  - Stop ： 再生を停止します
+- Sound For Active ： このオブジェクトがアクティブになった時に PlayOneShot() で再生される音声ファイル
+- Particle For Active ： このオブジェクトがアクティブになった時の操作対象の ParticleSystem
+- Emission Module For Active ：  このオブジェクトがアクティブになった時に Emission モジュールの状態をどうするか
+  - No Change ： 何もしません。Emit For Active だけ使いたい時用
+  - Enable ： Emission モジュールを有効にします
+  - Disable ： Emission モジュールを無効にします
+- Emit For Active ： オブジェクトがアクティブになった時に放出するパーティクルの数
+- Audio Source For Inactive ： このオブジェクトが非アクティブになった時の操作対象の AudioSource
+- Audio Source State For Inactive ： このオブジェクトが非アクティブになった時に実行する操作内容
+  - NoC hange ： 何もしません。Sound For Inactive だけ使いたい時用
+  - Play ： 頭から再生します
+  - Pause ： 再生を中断します
+  - Stop ： 再生を停止します
+- Sound For Inactive ： このオブジェクトが非アクティブになった時に PlayOneShot() で再生される音声ファイル
+- Particle For Inactive ： このオブジェクトが非アクティブになった時の操作対象の ParticleSystem
+- Emission Module For Inactive ：  このオブジェクトが非アクティブになった時に Emission モジュールの状態をどうするか
+  - No Change ： 何もしません。Emit For Inactive だけ使いたい時用
+  - Enable ： Emission モジュールを有効にします
+  - Disable ： Emission モジュールを無効にします
+- Emit For Inactive ： オブジェクトが非アクティブになった時に放出するパーティクルの数
 
 ### ActiveRelay to UdonBehaviour
 
