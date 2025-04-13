@@ -22,8 +22,8 @@ AudioSourceやAudioReverbZoneの距離減衰は通常、球状にしか設定で
 
 ![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/01f34ecc-81db-4880-a0df-c6b2d60063dc)
 
-このギミックは、指定したコライダーの範囲内で、指定した `Audio Source` コンポーネントのオブジェクトを受け取った座標に動かす `Flexible Spatial Audio` コンポーネントと、 `Flexible Spatial Audio` にローカルプレイヤーのビューポイント座標を渡す `View Point Tracker` コンポーネントで構成されています。  
-`View Point Tracker` は複数設置しても動きますが、基本的にシーン中に1個だけ置いて使い回してください。  
+このギミックは、指定したコライダーの範囲内で、指定した `Audio Source` コンポーネントのオブジェクトを受け取った座標に動かす `Flexible Spatial Audio` コンポーネントと、 `Flexible Spatial Audio` にローカルプレイヤーのビューポイント座標を渡す `ViewPoint Tracker` コンポーネントで構成されています。  
+`ViewPoint Tracker` は複数設置しても動きますが、基本的にシーン中に1個だけ置いて使い回してください。  
 `Flexible Spatial Audio` は音を設置したいエリアの数だけシーンに追加してください。  
 リバーブ効果エリアを設置したい場合は、同様に `Flexible Revetb Zone` を設置したいエリアの数だけシーンに追加してください。  
 
@@ -31,7 +31,7 @@ AudioSourceやAudioReverbZoneの距離減衰は通常、球状にしか設定で
 > *Packages > Fukuro Udon > Samples > AmbientSoundAssistant* にサンプルプレハブが入っています。構成の参考にしてください。  
 > **Flexible Spatial Audio**, **Flexible ReverbZone** を追加したい時は、 *Packages > Fukuro Udon > Runtime > AmbientSoundAssistant > Prefabs* に入っています。
 
-設置した `Flexible Spatial Audio` は全て `View Point Tracker` の *View Point Reveiver* 配列に追加してください。  
+設置した `Flexible Spatial Audio` は全て `ViewPoint Tracker` の *View Point Reveiver* 配列に追加してください。  
 `Flexible Spatial Audio` の *Decay Sound* に鳴らしたい `Audio Source` をセットしてください。
 ローカルプレイヤーがコライダー範囲 ＋ *Decay Sound* の *Max Distance* ＋ *Effective Range Offset* の範囲内にいる間、 `Audio Source` コンポーネントが有効になります。再生管理はしませんので、 *Play on Awake* にチェックを入れておいてください。  
 
@@ -44,7 +44,7 @@ AudioSourceやAudioReverbZoneの距離減衰は通常、球状にしか設定で
 > [!NOTE]
 > コライダーは範囲内かの計算にのみ使っているため、有効である必要はありますが衝突判定は不要です。そのため、「**UI**」レイヤーに設定することを推奨します。  
 
-`Flexible RevetbZone` も同様に、設置したものを全て `View Point Tracker` の *View Point Reveiver* 配列に追加してください。*Reverb Zone* にセットした `Audio Revetb Zone` が、コライダーの範囲内でローカルプレイヤーのビューポイントに追従します。  
+`Flexible RevetbZone` も同様に、設置したものを全て `ViewPoint Tracker` の *View Point Reveiver* 配列に追加してください。*Reverb Zone* にセットした `Audio Revetb Zone` が、コライダーの範囲内でローカルプレイヤーのビューポイントに追従します。  
 
 ### メッシュ表示切り替えギミック
 
@@ -64,7 +64,7 @@ Game Objects配列にはゲームオブジェクトならなんでもセット�
 
 ![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/81301ab7-039d-457c-b0d2-10bd2607ff79)
 
-このギミックは `View Point Tracker` と連携して使用する前提です。設置した `Area Culling` や `Boundary Culling` は全て `View Point Tracker` の *View Point Reveiver* 配列に追加してください。(上記の距離減衰ギミックと併用する場合、同じ一つの `View Point Tracker` を共用できます。)  
+このギミックは `ViewPoint Tracker` と連携して使用する前提です。設置した `Area Culling` や `Boundary Culling` は全て `ViewPoint Tracker` の *View Point Reveiver* 配列に追加してください。(上記の距離減衰ギミックと併用する場合、同じ一つの `ViewPoint Tracker` を共用できます。)  
 
 ### UI の距離フェードギミック
 
@@ -79,7 +79,7 @@ Unity には [Canvas Group](https://docs.unity3d.com/ja/2022.3/Manual/class-Canv
 なお、*Fade Start* > *Fade End* に値を設定すると、*Fade Start* より遠いと Aplha = 1、*Fade End* より近いと Aplha = 0 に反転します。  
 また、Alpha値が 0 になっている間は *Interactable* も無効になります。  
 
-このギミックは `View Point Tracker` と連携して使用する前提です。設置した `Canvas Distance Fade` は全て `View Point Tracker` の *View Point Reveiver* 配列に追加してください。(他のギミックと同じく、一つの `View Point Tracker` を共用できます。)  
+このギミックは `ViewPoint Tracker` と連携して使用する前提です。設置した `Canvas Distance Fade` は全て `ViewPoint Tracker` の *View Point Reveiver* 配列に追加してください。(他のギミックと同じく、一つの `ViewPoint Tracker` を共用できます。)  
 
 ### プレイヤー衝突エフェクト発生ギミック
 
@@ -100,7 +100,7 @@ Unity には [Canvas Group](https://docs.unity3d.com/ja/2022.3/Manual/class-Canv
 
 ## 高度な使い方
 
-### View Point Tracker
+### ViewPoint Tracker
 
 PostLateUpdate()を分散したくなかった副産物として用意した、ローカルプレイヤーのビューポイントが更新される度にその座標を渡してくれる一元管理ギミックです。  
 *View Point Receiver* 配列には `IViewPointReceiver` を継承したU#コンポーネントをセットすることができ、下記メソッドに、ローカルプレイヤーのビューポイント座標を毎フレーム送信します。  

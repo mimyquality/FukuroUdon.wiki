@@ -8,10 +8,10 @@ VRChatのワールドに設置できるギミック椅子です。
 - [Option]椅子のキャスター移動
 - [Option]ピックアップによる椅子の運搬
 
-旧SwivelChairからの追加変更点として、  
+旧 SwivelChair からの追加変更点として、  
 
-- スマホモードに対応しました。
-- 椅子に座っている間、Sit判定や関係するピックアップ判定を無効にします。
+- スマホ版(Android/iOS)に対応しました。
+- 椅子に座っている間、Sit 判定や関係するピックアップ判定を無効にします。
 - キャスター移動とピックアップ運搬機能が共存可能になりました。
 - 物理演算制御でキャスター移動が可能となりました。
 
@@ -26,8 +26,8 @@ VRChatのワールドに設置できるギミック椅子です。
 
 ## 使い方
 
-*Packages > Fukuro Udon > Samples > SwivelChair2* にサンプルのPrefab各種が入っています。  
-PrefabをHierarchyに置けば、椅子ギミックとして動きます。  
+*Packages > Fukuro Udon > Samples > SwivelChair2* にサンプルの Prefab 各種が入っています。  
+Prefab を Hierarchy に置けば、椅子ギミックとして動きます。  
 サンプルプレハブには基本機能のみのものや、ピックアップして移動させられるもの、キャスター移動機能が設定済みのものなどバリエーションを用意してあります。必要に応じてチョイスしてください。  
 
 そのままだと仮メッシュオブジェクトのままで見栄えが悪いので、仮メッシュオブジェクトは削除し、本命の椅子メッシュオブジェクトを入れて、設置位置やコライダーの大きさ等を調整してお使いください。  
@@ -35,26 +35,26 @@ PrefabをHierarchyに置けば、椅子ギミックとして動きます。
 ![image](https://github.com/user-attachments/assets/74237ded-12ff-4897-9158-8238212b4676)
 
 > [!TIP]
-> **Seat**オブジェクトの子に入れると、椅子の横回転時に一緒に回転します。  
-> ※ **SwivelChair2**オブジェクトの直下に入れると、椅子の横回転ギミックの影響を受けません。  
+> **Seat** オブジェクトの子に入れると、椅子の横回転時に一緒に回転します。  
+> ※ **SwivelChair2** オブジェクトの直下に入れると、椅子の横回転ギミックの影響を受けません。  
 
-### 操作方法 (VRモード)
+### 操作方法 (VR)
 
 ジャンプボタン長押しで椅子から降りる  
-ジャンプボタンを押す度にInput Mode切り替え  
+ジャンプボタンを押す度に Input Mode 切り替え  
 Input Mode : Vertical の時、左サムスティック上下で座高調整、左右で横に座位置調整、右サムスティック左右でスイベル回転  
 Input Mode : Horizontal の時、左サムスティック上下で座深調整、左右で横に座位置調整  
 Input Mode : CasterMove の時、左サムスティック上下左右でキャスター水平移動、右サムスティック左右で椅子ごと左右回転  
 
-### 操作方法 (デスクトップモード)
+### 操作方法 (PCデスクトップ)
 
 ジャンプボタン長押しで椅子から降りる  
-ジャンプボタンを押す度にInput Mode切り替え  
+ジャンプボタンを押す度に Input Mode 切り替え  
 Input Mode : Vertical の時、W Sキー上下で座高調整、A Dキーでスイベル回転  
 Input Mode : Horizontal の時、W Sキーで座深調整、A Dキーで横に座位置調整  
 Input Mode : CasterMove の時、W Sキーでキャスター前後移動、A Dキーで椅子ごと左右回転  
 
-### 操作方法 (スマホモード)
+### 操作方法 (スマホアプリ)
 
 ジャンプボタンをダブルタップで椅子から降りる  
 ジャンプボタンを押す度にInput Mode切り替え  
@@ -81,7 +81,7 @@ VRChat の Persistence 機能に対応した、 **AdjustmentSync** プレハブ�
 
 ## 高度な使い方
 
-### Swivel Chair 2の各コンポーネントのパラメーターについて
+### Swivel Chair 2 の各コンポーネントのパラメーターについて
 
 `Swivel Chair 2` (Additional Settings)  
 
@@ -98,7 +98,7 @@ VRChat の Persistence 機能に対応した、 **AdjustmentSync** プレハブ�
 
 `SC2 Input Manager`  
 
-- Tooltip Animator : 入力イベントをTriggerパラメーターとして渡すAnimatorをセットします。一応無くても動きます。
+- Tooltip Animator : 入力イベントをTriggerパラメーターとして渡す Animator をセットします。一応無くても動きます。
 - LongPushDuration : 椅子から降りるためのジャンプボタンの長押し判定時間。(単位:秒)
 - DoubleTapDuration : 椅子から降りるためのダブルタップ受付時間。スマホモード専用。(単位:秒)
 
@@ -110,9 +110,9 @@ VRChat の Persistence 機能に対応した、 **AdjustmentSync** プレハブ�
 
 ### 物理演算制御のキャスター移動について
 
-`SC2 Caster` と共に*Is Kinematic*がオフの `Rigidbody` が付いている場合、キャスター移動が物理演算制御になります。  
-物理演算制御には、Unityの物理演算関連のコンポーネントに対する各種知識が必要になってきます。例えば、壁や床と接触するにはコライダーが必須です。  
-**SwivelChair2withPhysicsCaster_sample**プレハブでは、接地面との摩擦係数を減らすため、 `Caster` コライダーにはPhysicMaterialを付けています。 また、Unity 2019のうちは重心(Center of Mass)が手動設定できないため、UIレイヤー(どのレイヤーともコリジョンしない)に属した**Balancer**コライダーを追加する事で、低重心になるよう調節してあります。
+`SC2 Caster` と共に *Is Kinematic* がオフの `Rigidbody` が付いている場合、キャスター移動が物理演算制御になります。  
+物理演算制御には、Unity の物理演算関連のコンポーネントに対する各種知識が必要になってきます。例えば、壁や床と接触するにはコライダーが必須です。  
+**SwivelChair2withPhysicsCaster_sample** プレハブでは、接地面との摩擦係数を減らすため、 `Caster` コライダーには PhysicMaterial を付けています。 また、Unity 2019のうちは重心(Center of Mass)が手動設定できないため、UI レイヤー(どのレイヤーともコリジョンしない)に属した**Balancer** コライダーを追加する事で、低重心になるよう調節してあります。
 
 ## サンプル
 

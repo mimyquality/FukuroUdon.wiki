@@ -1,7 +1,7 @@
 # 概要
 
 従来のミラースイッチは、複数の設定済みミラープレハブを切り替えて使うものが殆どでした。  
-このギミックでは、単一のミラープレハブに対して、その設定値をUdonから直接書き換え操作する事で、柔軟に切り替える事が出来るようにしたものです。  
+このギミックでは、単一のミラープレハブに対して、その設定値を Udon から直接書き換え操作する事で、柔軟に切り替える事が出来るようにしたものです。  
 
 有り体に言うと、 `VRC Mirror Reflection` を操作するU#スクリプトセットです。
 
@@ -14,8 +14,8 @@
 
 ## パッケージ内容
 
-- `VRC Mirror Reflection` をUdonから操作しやすくするマネージャーコンポーネント
-- VRCMirrorに関連する設定を持っておくプロファイルコンポーネント
+- `VRC Mirror Reflection` を Udon から操作しやすくするマネージャーコンポーネント
+- VRC Mirror に関連する設定を持っておくプロファイルコンポーネント
 - 各種操作スイッチ
 
 ## 使い方
@@ -32,6 +32,7 @@
 
 `VRC Mirror Reflection` を前提としたスクリプトです。  
 `VRC Mirror Reflection` のエイリアスとなるプロパティと、以下の追加メソッドとプロパティが扱えます。
+
 | 型・返り値 | 名前         | 説明                                                                        |
 | ------ | ------------ | --------------------------------------------------------------------------- |
 | bool   | DisablePixelLights | `VRCMirrorReflection.m_DisablePixelLights` のエイリアスです。  |
@@ -41,8 +42,8 @@
 | Material | CustomSkybox | `VRCMirrorReflection.customSkybox` のエイリアスです。 |
 | Color | CustomClearColor | `VRCMirrorReflection.customClearColor` のエイリアスです。 |
 | Material | CustomMaterial | ミラーメッシュ( `VRC Mirror Reflection` に一緒に付いている `Mesh Renderer` )のマテリアルへのエイリアスです。 |
-| void | SetProfile(int) | *Profile List*の指定番号のプロファイルを読み込み、ミラーに反映します。 |
-| void | SetProfile0～9 | メソッド名の数字と一致する*Profile List*番号のプロファイルを読み込み、ミラーに反映します。仕様上0から9までの10個までが操作可能です。uGUIからの操作用。 |
+| void | SetProfile(int) | *Profile List* の指定番号のプロファイルを読み込み、ミラーに反映します。 |
+| void | SetProfile0～9 | メソッド名の数字と一致する *Profile List* 番号のプロファイルを読み込み、ミラーに反映します。仕様上0から9までの10個までが操作可能です。uGUI からの操作用。 |
 
 なお、 `VRC Mirror Reflection` のパラメーターのうち、
 
@@ -50,9 +51,9 @@
 - Maximum Antialiasing
 - Custom Shader
 
-はUdonから操作できません。  
-うち上2つは、VRChatクライアント上からプレイヤーが設定する項目となります。
-Custom Shaderは代わりとして、ミラーメッシュのマテリアルを差し替える形でシェーダーの切替を実現します。
+は Udon から操作できません。  
+うち上2つは、VRChat クライアント上からプレイヤーが設定する項目となります。
+Custom Shader は代わりとして、ミラーメッシュのマテリアルを差し替える形でシェーダーの切替を実現します。
 
 ### Mirror Profile
 
@@ -64,16 +65,16 @@ Custom Shaderは代わりとして、ミラーメッシュのマテリアルを�
 - Custom Material : ミラーメッシュに割り当てられるマテリアルです。ここにマテリアルが割り当てられていない場合は無視されます。
 - Camera Clear Flags : レンダリング前に背景をクリアするためにミラーが使用する Clear Flags を指定します。デフォルトの *From Reference Camera* では、ミラー面をレンダリングするカメラと同じフラグが使用されます。
 - Custom Skybox : *Camera Crear Flags* が Custom Skybox に設定されている場合、このマテリアルが背景として使用されます。マテリアルが割り当てられていない場合、背景は黒になります。
-- Custom Clear Color : *Camera Crear Flags* が Solid Color に設定されている場合、この色が背景として使用されます。Aチャンネルの透過が有効なため、PlayerOnlyMirrorシェーダー等のくり抜きシェーダーと組み合わせて使う事ができます。
+- Custom Clear Color : *Camera Crear Flags* が Solid Color に設定されている場合、この色が背景として使用されます。Aチャンネルの透過が有効なため、PlayerOnlyMirror シェーダー等のくり抜きシェーダーと組み合わせて使う事ができます。
 
-### MirrorProfile ChangeSwitch
+### MirrorProfile Change Switch
 
 `Mirror Tuner` のプロファイルを切り替えるための操作スイッチ用スクリプトです。
 
 - Mirror Tuner : 操作対象の `Mirror Tuner` です。
-- Target Number : `Mirror Tuner` に対し、この番号でSetProfile()を実行します。
+- Target Number : `Mirror Tuner` に対し、この番号で SetProfile() を実行します。
 
-### Mirror ToggleSwitch
+### Mirror Toggle Switch
 
 インタラクトする度に、 *Target List* にセットした全オブジェクトのアクティブ状態を反転するスクリプトです。  
 ミラー専用のような名前になっていますが，汎用的に使えます。

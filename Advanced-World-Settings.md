@@ -23,7 +23,7 @@ VRCSDKのサンプルフォルダーに入っているVRCWorldプレハブでは
 既にシーン中に**VRCWorld**がある場合は、 `VRC Scene Descriptor` と一緒に付いている `WorldSettings` のUdonコンポーネントをRemoveして、代わりに**AdvancedWorldSettings**プレハブをHierarchyに一つだけ置いてください。  
 どこに置いても構いませんが、アクティブにはしておいてください。
 
-分かる人向けに言うと、 `AdvancedWorldSettings` コンポーネントがHierarchy中に一つあれば良いので、これをVRC Scene Descriptorと同じオブジェクトにAdd ComponentなどしてもOKです。
+分かる人向けに言うと、 `Advanced World Settings` コンポーネントがHierarchy中に一つあれば良いので、これをVRC Scene Descriptorと同じオブジェクトにAdd ComponentなどしてもOKです。
 
 設定できるパラメーターには以下のものがあります。
 
@@ -71,5 +71,7 @@ VRCSDKのサンプルフォルダーに入っているVRCWorldプレハブでは
 ### アバタースケーリング関連(初期化)
 
 - Initialize Avatar Eye Hight : アバタースケールを初期化するか。チェックされていると、そのタイミングで初期化されるようになります
+  - Join : インスタンスに参加した時
+  - Avatar Change : アバターを変更する度に
 - Avatar Eye Height Lower Limit : アバターのスケールがこの値以下だった場合、この値に初期化されます (単位meter)
 - Avatar Eye Height Upper Limit : アバターのスケールがこの値以上だった場合、この値に初期化されます (単位meter)

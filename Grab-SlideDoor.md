@@ -24,8 +24,8 @@ VRChatのワールドに設置できるドアギミックです。スライド�
 
 ![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/68ba9bc7-8dd4-473f-a2a6-4bde05569889)
 
-**PickupHandle** の子にはメッシュオブジェクトは入れずに、コライダーだけ取っ手にしたい位置・サイズに調整してください。位置はTransformで、大きさはColliderのSizeで調整することをお勧めします。  
-ドアの開閉状態を同期させたくない場合は、このオブジェクトに付いている `VRC Object Sync` をRemove(削除)してください。
+**PickupHandle** の子にはメッシュオブジェクトは入れずに、コライダーだけ取っ手にしたい位置・サイズに調整してください。位置は Transform で、大きさは Collider の Size で調整することをお勧めします。  
+ドアの開閉状態を同期させたくない場合は、このオブジェクトに付いている `VRC Object Sync` を Remove (削除)してください。
 
 スライドドアは **MoveDoor** オブジェクトに付いている `Limited Position Constraint` コンポーネントの、スイングドアは `Limited LookAt Constraint` コンポーネントの各パラメーターを調整する事で可動範囲を制限できます。
 
@@ -35,10 +35,10 @@ VRChatのワールドに設置できるドアギミックです。スライド�
 - X Min / Max ： X軸方向の可動範囲を制限します(ローカル空間)
 - Y Min / Max ： Y軸方向の可動範囲を制限します(ローカル空間)
 - Z Min / Max ： Z軸方向の可動範囲を制限します(ローカル空間)
-- Activate When Reach \*\*\* ： このオブジェクトが\*\*\*の制限位置まで到達した時に、この配列に登録されたオブジェクトをアクティブにします。`Occlusion Portal` コンポーネントがある場合はアクティブにする代わりに *Open* プロパティを有効にします。
-- Inactivate When Reach \*\*\* ： このオブジェクトが\*\*\*の制限位置まで到達した時に、この配列に登録されたオブジェクトを非アクティブにします。`Occlusion Portal` コンポーネントがある場合はアクティブにする代わりに *Open* プロパティを無効にします。
+- Activate When Reach \*\*\* ： このオブジェクトが \*\*\* の制限位置まで到達した時に、この配列に登録されたオブジェクトをアクティブにします。`Occlusion Portal` コンポーネントがある場合はアクティブにする代わりに *Open* プロパティを有効にします。
+- Inactivate When Reach \*\*\* ： このオブジェクトが \*\*\* の制限位置まで到達した時に、この配列に登録されたオブジェクトを非アクティブにします。`Occlusion Portal` コンポーネントがある場合はアクティブにする代わりに *Open* プロパティを無効にします。
 
-### Limited Look Constraint
+### Limited LookAt Constraint
 
 - Enable Pitch ： デフォルトではYaw軸のみ回転するようになっており、このチェックを入れるとPitch軸にも回転するようになります。
 - Yaw Right / Left ： 初期の向きを基準に、Yaw軸の回転角を制限します。単位は度(°)です。
@@ -50,7 +50,7 @@ VRChatのワールドに設置できるドアギミックです。スライド�
 
 `Limited Position Constraint` は `Position Constraint` に追従範囲の制限機能が増えたようなスクリプトで、  
 `Limited Look Constraint` は `LookAt Constraint` に追従角度の制限機能が増えたようなスクリプトになっています。  
-この追従対象に、手を離す(Dropする)と所定の位置に戻ってくるピックアップオブジェクト( **PickupHandle** )を指定する事で、掴めるドアギミックを実現しています。  
+この追従対象に、手を離す(Drop する)と所定の位置に戻ってくるピックアップオブジェクト(**PickupHandle**)を指定する事で、掴めるドアギミックを実現しています。  
 つまり、 `Limited Position Constraint` / `Limited Look Constraint` それぞれを、単体の範囲制限付きコンストレイントのように使う事ができます。
 
 ## サンプル
