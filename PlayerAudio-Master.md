@@ -77,7 +77,7 @@ VRChatのワールドに設置して、インスタンス内の各プレイヤ�
 > 操作メニュー内の **PlayerName** プレハブに `VRC Enable Persistence` コンポーネントを追加する事で、プレイヤーのチャンネル登録状態がインスタンスを跨いで保持されるようになります。  
 > ![image](https://github.com/user-attachments/assets/502604db-a2a9-4471-8664-dceb75e9ba7e)
 
-![image](https://github.com/user-attachments/assets/8a2545b3-4281-44a3-bf0b-f06c6e0604a6)
+![image](https://github.com/user-attachments/assets/023f2cfa-ff80-45a1-a483-3183fac85a70)
 
 ## 高度な使い方
 
