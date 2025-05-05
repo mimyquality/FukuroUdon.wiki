@@ -78,6 +78,8 @@ VRChat のワールドに設置して、インスタンス内の各プレイヤ�
 > PlayerAudioRegulatorRegister の数だけ設定する必要があることに気を付けてください。  
 > ![image](https://github.com/user-attachments/assets/502604db-a2a9-4471-8664-dceb75e9ba7e)
 
+![image](https://github.com/user-attachments/assets/023f2cfa-ff80-45a1-a483-3183fac85a70)
+
 ## 高度な使い方
 
 ### PA Supervisor
