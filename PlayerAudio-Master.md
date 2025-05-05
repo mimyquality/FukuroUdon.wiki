@@ -17,6 +17,7 @@ VRChat のワールドに設置して、インスタンス内の各プレイヤ�
 
 *Packages > Fukuro Udon > Samples > PlayerAudioMaster* フォルダーの中に、構築済みのサンプルプレハブ各種が入っています。Hierarchy に置いて Unpack し、中の設定を書き換えたり、必要に応じて複製・削除して調整してください。サンプルの各プレハブの内容については後述します。  
 プレハブにないものは、新たにゲームオブジェクトを作り、Add Componentから Fukuro Udon > PlayerAudio Master と辿って欲しいコンポーネントをアタッチして設定してください。  
+
 ![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/ab7c61f3-f531-401f-81db-70240b9c5fac)
 
 このギミックは、インスタンス内の全てのプレイヤーの状態を統括管理する `PA Supervisor` コンポーネントと、各プレイヤーとの条件マッチ状況と適用するプレイヤー声量・アバター音量を設定する `PA Regulator` 系コンポーネントの2種類で構成されます。  
@@ -76,9 +77,7 @@ VRChat のワールドに設置して、インスタンス内の各プレイヤ�
 > (ver 3.0.0以降)  
 > PlayerAudioRegulatorRegister プレハブの子オブジェクトにある **PARRegisterPlayer** オブジェクトに `VRC Enable Persistence` コンポーネントを追加する事で、そのチャンネルへの自身の登録状態がインスタンスを跨いで保持されるようになります。  
 > PlayerAudioRegulatorRegister の数だけ設定する必要があることに気を付けてください。  
-> ![image](https://github.com/user-attachments/assets/502604db-a2a9-4471-8664-dceb75e9ba7e)
-
-![image](https://github.com/user-attachments/assets/023f2cfa-ff80-45a1-a483-3183fac85a70)
+> ![image](https://github.com/user-attachments/assets/023f2cfa-ff80-45a1-a483-3183fac85a70)
 
 ## 高度な使い方
 
