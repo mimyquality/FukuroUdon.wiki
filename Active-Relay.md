@@ -1,6 +1,6 @@
 # 概要
 
-オブジェクトにアタッチすることで、そのオブジェクトのアクティブ切り替えに合わせて別オブジェクトのアクティブを切り替えたり、音を鳴らしたり、Animatorのパラメーターを書き換えたり、指定したコンポーネントのオンオフをしたりする汎用ギミック集です。  
+オブジェクトにアタッチすることで、そのオブジェクトのアクティブ切り替えに合わせて別オブジェクトのアクティブを切り替えたり、音を鳴らしたり、Animator のパラメーターを書き換えたり、指定したコンポーネントのオンオフをしたりする汎用ギミック集です。  
 オブジェクトのアクティブをオンオフするスイッチギミックと併用することで、スクリプトを書かずに痒いところに手が届くギミックが組めるようになります。  
 
 様々なイベントをトリガーにしてオブジェクトのアクティブを切り替える汎用ギミックもあります。
@@ -16,13 +16,13 @@
 
 ## 使い方
 
-ActiveRelayを付けたいオブジェクトをHierarchyから選択し、「Add Comppnent」から `ActiveRelay` と検索して、使いたいコンポーネントを選んでアタッチしてください。  
-一部はPrefab化されているため、 *Packages > Fukuro Udon > Samples > ActiveRelay* フォルダーから使いたいPrefabをHierarchyに置く方法でもOKです。  
+ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「Add Comppnent」から `ActiveRelay` と検索して、使いたいコンポーネントを選んでアタッチしてください。  
+一部は Prefab 化されているため、 *Packages > Fukuro Udon > Samples > ActiveRelay* フォルダーから使いたい Prefab を Hierarchy に置く方法でもOKです。  
 
 ![activerelayaddcomponent](https://user-images.githubusercontent.com/86596687/196491486-3720587a-243e-4e73-8d65-d80ba13d4ce8.png)
 
 **ActiveRelay to** シリーズは、アタッチしたオブジェクトのアクティブが切り替わると、選んだコンポーネントに応じた効果が実行されます。  
-**ActiveRelay by** シリーズは、アタッチしたオブジェクトが選んだコンポーネントに応じたUnity/VRChatイベントを受け取ると、セットしたオブジェクトのアクティブを切り替えます。  
+**ActiveRelay by** シリーズは、アタッチしたオブジェクトが選んだコンポーネントに応じた Unity/VRChat イベントを受け取ると、セットしたオブジェクトのアクティブを切り替えます。  
 
 ### ActiveRelay to GameObject
 
@@ -40,10 +40,13 @@ ActiveRelayを付けたいオブジェクトをHierarchyから選択し、「Add
   - Active And Inactive ： オブジェクトがアクティブになった時と非アクティブになった時
   - Active ： オブジェクトがアクティブになった時のみ
   - Inactive ： オブジェクトが非アクティブになった時のみ
-- Transforms ： この配列にセットしたゲームオブジェクトは、このオブジェクトのアクティブ(activeInHierarchy)が反転した時に指定の座標に移動・回転します
-- Position ： 移動先になる位置です
-- Rotation ： 回転後になる向きです
-- Relative To ： Position と Rotation の適用をワールド座標にするかローカル座標にするか
+- Transforms ： この配列にセットしたゲームオブジェクトの Transform は、このオブジェクトのアクティブ(activeInHierarchy)が反転した時に指定した値に移動・回転・拡縮します
+- Change Property ： Transform のどの項目を連動させるか。デフォルトは Position と Rotation が有効
+- Position ： 移動先になる位置
+- Rotation ： 回転後の向き
+- Scale ： 拡縮後の大きさ
+- Relative To ： Position, Rotation, Scale の値をワールド座標で適用するかローカル座標で適用するか
+- Reference Transform ： ここにオブジェクトがセットされている場合、 Position, Rotation, Scale の値はセットされたオブジェクト(Transform)の値が使われます
 
 ### ActiveRelay to Component
 
@@ -65,11 +68,11 @@ ActiveRelayを付けたいオブジェクトをHierarchyから選択し、「Add
   - Active ： オブジェクトがアクティブになった時のみ
   - Inactive ： オブジェクトが非アクティブになった時のみ
   - Active And Inactive ： オブジェクトがアクティブになった時と非アクティブになった時
-- Animator ： パラメーターをセットするAnimator
-- Trigger Name ： 指定した名前のTrigger型にtrueをセットします
-- Bool Name ： 指定した名前のBool型に *Bool Value* の値をセットします
-- Int Name ： 指定した名前のInt型に *Int Value* の値をセットします
-- Float Name ： 指定した名前のFloat型に *Float Value* の値をセットします
+- Animator ： パラメーターをセットする Animator
+- Trigger Name ： 指定した名前の Trigger型に true をセットします
+- Bool Name ： 指定した名前の Bool型に *Bool Value* の値をセットします
+- Int Name ： 指定した名前の Int型に *Int Value* の値をセットします
+- Float Name ： 指定した名前の Float型に *Float Value* の値をセットします
 
 ### ActiveRelay to Effect
 
@@ -102,8 +105,8 @@ ActiveRelayを付けたいオブジェクトをHierarchyから選択し、「Add
 
 ### ActiveRelay to UdonBehaviour
 
-- Udon Behaviour For Active ： オブジェクトがアクティブになった時に、配列にあるUdon Behaviour全てに対し *SendCustomEvent( Custom Event Name For Active )* を実行します
-- Udon Behaviour For Inactive ： オブジェクトが非アクティブになった時に、配列にあるUdon Behaviour全てに対し *SendCustomEvent( Custom Event Name For Inactive )* を実行します
+- Udon Behaviour For Active ： オブジェクトがアクティブになった時に、配列にある UdonBehaviour 全てに対し *SendCustomEvent( Custom Event Name For Active )* を実行します
+- Udon Behaviour For Inactive ： オブジェクトが非アクティブになった時に、配列にある UdonBehaviour 全てに対し *SendCustomEvent( Custom Event Name For Inactive )* を実行します
 
 ### ActiveRelay to VRCComponent
 
@@ -111,9 +114,9 @@ ActiveRelayを付けたいオブジェクトをHierarchyから選択し、「Add
   - Active And Inactive ： オブジェクトがアクティブになった時と非アクティブになった時
   - Active ： オブジェクトがアクティブになった時のみ
   - Inactive ： オブジェクトが非アクティブになった時のみ
-- Avatar Pedestals ： 配列にある `VRC Avatar Pedestal` 全てに対し、オブジェクトがアクティブになった時に *ChangeAvatarOnUse* を有効に、非アクティブになった時に無効にします
+- Avatar Pedestals ： 配列にある `VRC Avatar Pedestal` 全てに対し、オブジェクトがアクティブになった時に *Change Avatar On Use* を有効に、非アクティブになった時に無効にします
 - Pickups ： 配列にある `VRC Pickup` 全てに対し、オブジェクトがアクティブになった時に *pickupable* を有効に、非アクティブになった時に無効にします
-- Stations ： 配列にある `VRC Station` 全てに対し、オブジェクトがアクティブになった時に *disableStationExit* を有効に、非アクティブになった時に無効にします
+- Stations ： 配列にある `VRC Station` 全てに対し、オブジェクトがアクティブになった時に *Disable Station Exit* を有効に、非アクティブになった時に無効にします
 - Invert ： 動作を反転します
 
 ### ActiveRelay to ObjectSync
@@ -134,15 +137,15 @@ ActiveRelayを付けたいオブジェクトをHierarchyから選択し、「Add
   - Invert ： 配列にある全てに対し、オブジェクトがアクティブになった時に *Use Gravity* を無効に、非アクティブになった時に有効にします。この動作は同期します
 - Respawn
   - NoChange ： 何もしません
-  - Normal ： 配列にある全てに対し、オブジェクトがアクティブになった時に Respawn()を実行します。この動作は同期します
-  - Invert ： 配列にある全てに対し、オブジェクトが非アクティブになった時に Respawn()を実行します。この動作は同期します
+  - Normal ： 配列にある全てに対し、オブジェクトがアクティブになった時に Respawn() を実行します。この動作は同期します
+  - Invert ： 配列にある全てに対し、オブジェクトが非アクティブになった時に Respawn() を実行します。この動作は同期します
 
 > [!WARNING]
 > このコンポーネントは同期が絡むため、高頻度で切り替わらないよう、使い方に気を付けてください。  
 
 ### ActiveRelay by Interact
 
-コライダーと共にアタッチすると、インタラクト(いわゆるUse判定)可能なオブジェクトになります。  
+コライダーと共にアタッチすると、インタラクト(いわゆる Use判定)可能なオブジェクトになります。  
 インタラクトされる度に *Action Type* の内容を実行します。  
 
 > [!IMPORTANT]
@@ -156,7 +159,7 @@ ActiveRelayを付けたいオブジェクトをHierarchyから選択し、「Add
   - Toggle Active ： そのオブジェクトのアクティブ状態を反転します
   - Activate ： オブジェクトをアクティブにします
   - Inactivate ： オブジェクトを非アクティブにします
-- Local Only ： チェックすると、Synchronization Methodが同期モードでもアクティブ状態の同期を反映しなくなります
+- Local Only ： チェックすると、Synchronization Method が同期モードでもアクティブ状態の同期を反映しなくなります
 
 ### ActiveRelay by Pickup
 
@@ -176,14 +179,14 @@ ActiveRelayを付けたいオブジェクトをHierarchyから選択し、「Add
   - Inactivate ： オブジェクトを非アクティブにします
 - Event Type ： 実行条件
   - Pickup ： ピックアップした時
-  - PickupUseDown ： ピックアップ中にUse(マウスなら左クリック、VRコントローラーならトリガー)した時
-  - PickupUseUp ： ピックアップ中のUse(マウスなら左クリック、VRコントローラーならトリガー)をやめた時
+  - PickupUseDown ： ピックアップ中に Use (マウスなら左クリック、VRコントローラーならトリガー)した時
+  - PickupUseUp ： ピックアップ中の Use (マウスなら左クリック、VRコントローラーならトリガー)をやめた時
   - Drop ： ピックアップをやめた時
-- Local Only ： チェックすると、Synchronization Methodが同期モードでもアクティブ状態の同期を反映しなくなります
+- Local Only ： チェックすると、Synchronization Method が同期モードでもアクティブ状態の同期を反映しなくなります
 
 ### ActiveRelay by Station
 
-`VRCStation` コンポーネントと共にアタッチすると、 *Event Type* で選択したStation系(いわゆるSit)イベントをトリガーに *Action Type* の内容を実行します。  
+`VRCStation` コンポーネントと共にアタッチすると、 *Event Type* で選択した Station系(いわゆる Sit)イベントをトリガーに *Action Type* の内容を実行します。  
 
 - Game Objects ： この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
 - Action Type ： オブジェクトのアクティブ操作の実行内容
@@ -191,12 +194,12 @@ ActiveRelayを付けたいオブジェクトをHierarchyから選択し、「Add
   - Activate ： オブジェクトをアクティブにします
   - Inactivate ： オブジェクトを非アクティブにします
 - Event Type ： 実行条件
-  - Player Enter And Exit ： 自分含む誰かがStationに座ったか降りた時
-  - Player Enter ： 自分含む誰かがStationに座った時
-  - Player Exit ： 自分含む誰かがStationから降りた時
-  - LocalPlayer Enter And Exit ： 自身がStationに座ったか降りた時
-  - LocalPlayer Enter ： 自身がStationに座った時
-  - LocalPlayer Exit ： 自身がStationから降りた時
+  - Player Enter And Exit ： 自分含む誰かが Station に座ったか降りた時
+  - Player Enter ： 自分含む誰かが Station に座った時
+  - Player Exit ： 自分含む誰かが Station から降りた時
+  - LocalPlayer Enter And Exit ： 自身が Station に座ったか降りた時
+  - LocalPlayer Enter ： 自身が Station に座った時
+  - LocalPlayer Exit ： 自身が Station から降りた時
 
 ### ActiveRelay by PlayerRespawn
 

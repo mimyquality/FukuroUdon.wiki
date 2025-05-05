@@ -1,6 +1,6 @@
 # 概要
 
-VRChatのワールドに設置して、インスタンス内の各プレイヤーの声量とアバター音量を統括管理し制御するためのギミックです。  
+VRChat のワールドに設置して、インスタンス内の各プレイヤーの声量とアバター音量を統括管理し制御するためのギミックです。  
 組み合わせにより、個室、ミュート/シャウトエリア、メガホン、遠隔通話などの機能を同時に組み込むことができるようになります。  
 
 ## 導入手順
@@ -67,14 +67,15 @@ VRChatのワールドに設置して、インスタンス内の各プレイヤ�
 このプレハブは、電信(Telephone)をピックアップして Use している間、同色(チャンネル)設定のエリアにいる人に対しては必ず声が届く設定のサンプルです。それ以外のプレイヤー同士は通常声量のままです。  
 チャンネル番号を同じにすれば、一つの電信で複数のエリアに対して声を届ける設定にしたり、一つのエリアに対して複数の電信をリンクさせる事も可能です。
 
-### PlayerAudioMaster_List_Sample
+### PlayerAudioMaster_Channel_Sample
 
-このプレハブは、予め1～5でチャンネル設定された `PA Regulator List` とそれを操作するメニューで構成されたサンプルです。  
+このプレハブは、予め1～5でチャンネル設定された `PA Regulator Register` とそれを操作するメニューで構成されたサンプルです。  
 同じチャンネルに登録した人同士は距離を無視して会話できるようになります。  
 
 > [!NOTE]
 > (ver 3.0.0以降)  
-> 操作メニュー内の **PlayerName** プレハブに `VRC Enable Persistence` コンポーネントを追加する事で、プレイヤーのチャンネル登録状態がインスタンスを跨いで保持されるようになります。  
+> PlayerAudioRegulatorRegister プレハブの子オブジェクトにある **PARRegisterPlayer** オブジェクトに `VRC Enable Persistence` コンポーネントを追加する事で、そのチャンネルへの自身の登録状態がインスタンスを跨いで保持されるようになります。  
+> PlayerAudioRegulatorRegister の数だけ設定する必要があることに気を付けてください。  
 > ![image](https://github.com/user-attachments/assets/502604db-a2a9-4471-8664-dceb75e9ba7e)
 
 ## 高度な使い方
@@ -163,6 +164,23 @@ VRChatのワールドに設置して、インスタンス内の各プレイヤ�
 | void | ReleasePlayer(VRCPlayerApi target) | 引数に指定したプレイヤーを解除します。                              |
 | void | ReleaseAllPlayer() | このコンポーネントから全プレイヤーの登録を解除します。                               |
 
+### PA Regulator Register
+
+このコンポーネントには複数のプレイヤーを登録することができ、登録されたプレイヤーが適合するようになります。  
+PA Regulator List との違いは、こちらは Persistence に対応した機構にしてあり、オーナー権の移譲をしないため、より安定して動作します。そのため、登録状況の保存・同期用に子オブジェクト(PAR Register Player)が必要です。  
+プレイヤーの登録には、別途連携するU#スクリプトから、オーナー権のある状態で以下メソッドを実行してください。  
+
+| 返り値       | 名前               | 説明                                                                     |
+| ------------ | ------------------ | ----------------------------------------------------------------------- |
+| bool | AssignPlayer() | 自身(ローカルプレイヤー)を登録します。返り値には登録の成否が入ります。                    |
+| void | ReleasePlayer() | 自身(ローカルプレイヤー)を解除します。                                                |
+
+### PAR Register Player
+
+Persistence の [PlayerObject](https://creators.vrchat.com/worlds/udon/persistence/player-object) 機能を使い、PA Regulator Register のプレイヤー登録状況を保存・同期するコンポーネントです。  
+PA Regulator Register の必須コンポーネントですが、オブジェクトを分ける関係上 Add Component するだけでは連携されません。構築済み Prefab を使うことを推奨します。  
+このオブジェクトに追加で `VRC Enable Persistence` コンポーネントを付けると、自身の登録状況がインスタンスを跨いで同期されます。  
+
 ### PA Regulator AvatarScale
 
 このコンポーネント固有の条件を持たず、共通項の判定のみで適合します。  
@@ -208,23 +226,23 @@ VRChatのワールドに設置して、インスタンス内の各プレイヤ�
   - Release : インタラクトしたプレイヤーを指定した `PA Regulator List` から解除します
   - Release All : 指定した `PA Regulator List` に登録されている全プレイヤーを解除します
 
-### VoiceChannel Selecter
+### VoiceChannel Selector
 
-このコンポーネントは uGUI の Button と連携し、 `PA Regulator List` に自身を登録できるようにする補助コンポーネントです。  
+このコンポーネントは uGUI の Button と連携し、 `PA Regulator Register` に自身を登録できるようにする補助コンポーネントです。  
 具体的な構造は、サンプルの PlayerChannelSettingMenuプレハブを見てもらうのが早いかと思います。  
 
-- Target Regulator : ここに指定した `PA Regulator List` に向けて自身を登録/解除します
-- Button Channel OFF : 同じ要素番号にセットされた `PA Regulator List` に自身が居ない時用の Button コンポーネントをセットします
-- Button Channel ON : 同じ要素番号にセットされた `PA Regulator List` に自身が登録済みの時用の Button コンポーネントをセットします
+- Target Regulator : ここに指定した `PA Regulator Register` に向けて自身を登録/解除します
+- Button Channel OFF : 同じ要素番号にセットされた `PA Regulator Register` に自身が居ない時用の Button コンポーネントをセットします
+- Button Channel ON : 同じ要素番号にセットされた `PA Regulator Register` に自身が登録済みの時用の Button コンポーネントをセットします
+- Channel Slot : 登録状況が変化したときに、プレイヤー名表示 uGUI パーツの移動先とするオブジェクトをセットします
+- Player States : プレイヤー名表示 uGUI パーツのインスタンス化用
 
-### VoiceChannel PlayerList
+### VoiceChannel Player States
 
-このコンポーネントは uGUI に表示用の補助コンポーネントで、指定のチャンネルに存在するプレイヤーを一覧表示します。  
-具体的な構造は、サンプルの PlayerChannelSettingMenu プレハブを見てもらうのが早いかと思います。  
+このコンポーネントは `VoiceChannel Selector` と連携して、そのプレイヤーがどの `PA Regulator Register` に属しているかを uGUI に表示する用の補助コンポーネントです。  
 
-- Player Prefab : プレイヤー名表示 uGUI パーツのインスタンス化用
-- Channel Slot : プレイヤー名表示 uGUI パーツのインスタンス化用
-- Channel List : この配列に登録した数字と一致するチャンネルに居るプレイヤーを、同じ要素番号の Channel Slot パーツ内に表示させます
+- Selector : 連携する VoiceChannel Selector
+- Players Name Text : プレイヤー名を表示する TextMeshPro コンポーネント
 
 ## サンプル
 
