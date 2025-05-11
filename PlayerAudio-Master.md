@@ -160,11 +160,15 @@ VRChat のワールドに設置して、インスタンス内の各プレイヤ�
 このコンポーネントには複数のプレイヤーを登録することができ、登録されたプレイヤーが適合するようになります。  
 プレイヤーの登録には、別途連携するU#スクリプトから、オーナー権のある状態で以下メソッドを実行してください。  
 
-| 返り値       | 名前               | 説明                                                                     |
-| ------------ | ------------------ | ----------------------------------------------------------------------- |
-| bool | AssignPlayer(VRCPlayerApi target) | 引数に指定したプレイヤーを登録します。返り値には登録の成否が入ります。 |
-| void | ReleasePlayer(VRCPlayerApi target) | 引数に指定したプレイヤーを解除します。                              |
-| void | ReleaseAllPlayer() | このコンポーネントから全プレイヤーの登録を解除します。                               |
+| 返り値       | 名前                 | 説明                                                                        |
+| ------------ | ------------------- | --------------------------------------------------------------------------- |
+| bool | AssignPlayer(VRCPlayerApi)  | 引数に指定したプレイヤーを登録します。返り値には登録の成否が入ります。             |
+| bool | AssignPlayer(int)           | 引数に指定した playerId のプレイヤーを登録します。返り値には登録の成否が入ります。 |
+| void | ReleasePlayer(VRCPlayerApi) | 引数に指定したプレイヤーを解除します。                                          |
+| void | ReleasePlayer(int)          | 引数に指定した playerId のプレイヤーを解除します。                              |
+| void | ReleaseAllPlayer()          | このコンポーネントから全プレイヤーの登録を解除します。                           |
+| void | CallAssignPlayer(int)       | `SendCustomNetworkEvent` から `AssignPlayer(int)` を呼ぶ用です。              |
+| void | CallReleasePlayer(int)      | `SendCustomNetworkEvent` から `ReleasePlayer(int)` を呼ぶ用です。             |
 
 ### PA Regulator Register
 
