@@ -77,7 +77,7 @@ VRChat のワールドに設置して、インスタンス内の各プレイヤ�
 > (ver 3.4.0以降)  
 > PlayerAudioRegulatorRegister プレハブの子オブジェクトにある **PARRegisterPlayer** オブジェクトに `VRC Enable Persistence` コンポーネントを追加する事で、そのチャンネルへの自身の登録状態がインスタンスを跨いで保持されるようになります。  
 > PlayerAudioRegulatorRegister の数だけ設定する必要があることに気を付けてください。  
-> 
+>
 > ![image](https://github.com/user-attachments/assets/023f2cfa-ff80-45a1-a483-3183fac85a70)
 
 ## 高度な使い方
