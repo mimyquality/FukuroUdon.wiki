@@ -62,22 +62,28 @@ Trigger イベントの詳細は Unity マニュアルの[衝突の基本](https
 `VRC Object Pool` を前提としたスクリプトです。  
 `VRC Object Pool` のエイリアスとなるメソッド・プロパティを含む、以下の追加メソッドとプロパティが扱えます。
 
-| 返り値       | 名前               | 説明                                                                                                                   |
+| 返り値       | 名前               | 説明                                                                                                                    |
 | ------------ | ------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| GameObject[] | Pool               | `VRCObjectPool.Pool` のエイリアスです                                                                                  |
-| Vector3[]    | StartPosition      | `VRCObjectPool.startPosition` のエイリアスです                                                                         |
-| Quaternion[] | StartRotation      | `VRCObjectPool.startRotation` のエイリアスです                                                                         |
-| GameObject   | LastSpawnedObject  | 最後にスポーンしたオブジェクト。一度も TryToSpawn に成功していない場合はnull                                             |
-| int          | CountAll           | 有効なプールオブジェクトの総数                                                                                         |
-| int          | CountActive        | アクティブになっているオブジェクトの数                                                                                 |
-| int          | CountInactive      | 非アクティブになっているオブジェクトの数                                                                               |
-| void         | Shuffle()          | `VRCObjectPool.Shuffle()` のエイリアスです                                                                             |
-| GameObject   | TryToSpawn()       | `VRCObjectPool.TryToSpawn()` のエイリアスです。返り値：スポーンに成功した時はその GameObject、それ以外は null            |
-| GameObject[] | SpawnAll()         | プール内の全てのオブジェクトが出るまで TryToSpawn します。返り値：スポーンに成功した GameObject が含まれた GameObject[] 配列 |
-| void         | Return(GameObject) | `VRCObjectPool.Return(GameObject)` のエイリアスです                                                                    |
-| void         | Return()           | プールの要素番号が最も若いアクティブオブジェクトを Return します                                                         |
-| void         | Return(int)        | Return するオブジェクトをプールの要素番号で指定して Return します                                                         |
-| void         | ReturnAll()        | 全てのプールオブジェクトを Return します                                                                                 |
+| GameObject[] | Pool               | `VRCObjectPool.Pool` のエイリアスです                                                                                   |
+| Vector3[]    | StartPosition      | `VRCObjectPool.startPosition` のエイリアスです                                                                          |
+| Quaternion[] | StartRotation      | `VRCObjectPool.startRotation` のエイリアスです                                                                          |
+| GameObject   | LastSpawnedObject  | 最後にスポーンしたオブジェクト。一度も TryToSpawn に成功していない場合はnull                                                |
+| int          | CountAll           | 有効なプールオブジェクトの総数                                                                                            |
+| int          | CountActive        | アクティブになっているオブジェクトの数                                                                                    |
+| int          | CountInactive      | 非アクティブになっているオブジェクトの数                                                                                  |
+| void         | Shuffle()          | `VRCObjectPool.Shuffle()` のエイリアスです                                                                              |
+| GameObject   | TryToSpawn()       | `VRCObjectPool.TryToSpawn()` のエイリアスです。返り値：スポーンに成功した時はその GameObject、それ以外は null               |
+| GameObject[] | SpawnAll()         | プール内の全てのオブジェクトが出るまで TryToSpawn します。返り値：スポーンに成功した GameObject が含まれた GameObject[] 配列  |
+| void         | Return(GameObject) | `VRCObjectPool.Return(GameObject)` のエイリアスです                                                                     |
+| void         | Return()           | プールの要素番号が最も若いアクティブオブジェクトを Return します                                                            |
+| void         | Return(int)        | Return するオブジェクトをプールの要素番号で指定して Return します                                                          |
+| void         | ReturnAll()        | 全てのプールオブジェクトを Return します                                                                                  |
+| void         | CallShuffle()      | `SendCustomNetworkEvent()` から呼び出す用の `Shuffle()` です                                                             |
+| void         | CallTryToSpawn()   | `SendCustomNetworkEvent()` から呼び出す用の `TryToSpawn()` です                                                          |
+| void         | CallSpawnAll()     | `SendCustomNetworkEvent()` から呼び出す用の `SpawnAll()` です                                                            |
+| void         | CallReturnFirst()  | `SendCustomNetworkEvent()` から呼び出す用の `Return()` です                                                              |
+| void         | CallReturn(int)    | `SendCustomNetworkEvent()` から呼び出す用の `Return(int)` です                                                           |
+| void         | CallReturnAll()    | `SendCustomNetworkEvent()` から呼び出す用の `ReturnAll()` です                                                           |
 
 ### ObjectPool Controller
 
@@ -86,11 +92,11 @@ Trigger イベントの詳細は Unity マニュアルの[衝突の基本](https
 
 - Target ： 操作対象の `ObjectPool Manager` です
 - Switch Type ： このオブジェクトをインタラクトした時の挙動です
-  - Spawn ： *Tatget* のオーナーに TryToSpawn() を実行させます
-  - RandomSpawn ： *Tatget* のオーナーに Shuffle() と TryToSpawn() を実行させます
-  - SpawnAll ： *Tatget* のオーナーに SpawnAll() を実行させます
-  - ReturnFirst ： *Tatget* のオーナーに Return() を実行させます　※引数無し
-  - ReturnAll ： *Tatget* のオーナーに ReturnAll() を実行させます
+  - Spawn ： *Tatget* のオーナーに CallTryToSpawn() を実行させます
+  - RandomSpawn ： *Tatget* のオーナーに CallShuffle() と CallTryToSpawn() を実行させます
+  - SpawnAll ： *Tatget* のオーナーに CallSpawnAll() を実行させます
+  - ReturnFirst ： *Tatget* のオーナーに CallReturnFirst() を実行させます　※引数無し
+  - ReturnAll ： *Tatget* のオーナーに CallReturnAll() を実行させます
 
 ## サンプル
 

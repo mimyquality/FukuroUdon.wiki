@@ -70,21 +70,25 @@ ManualObjectSyncを付けたいオブジェクトをHierarchyから選択し、�
 以下のpublicなメソッド・プロパティを持ちます。  オブジェクトのオーナーが実行してください。  
 一緒に付いている `Rigidbody` と `VRC Pickup` の一部パラメーターは `Manual Object Sync` から変更するようにしてください。変更は同期されます。
 
-| 返り値 | 名前         | 説明                                                                        |
-| ------ | ------------ | --------------------------------------------------------------------------- |
-| bool   | UseGravity   | `Ridigbody` が一緒に付いている場合、その *Use Gravity* パラメーターを変更します。  |
-| bool   | IsKinematic  | `RigidBody` が一緒に付いている場合、その *Is Kinematic* パラメーターを変更します。 |
-| bool   | Pickupable   | `VRC Pickup` が一緒に付いている場合、その *Pickupable* パラメーターを変更します。  |
-| bool   | IsHeld       | オブジェクトをピックアップ中か。他人がピックアップ中も true になります。(読み取り線用) |
-| PickupHand | PickupHand | どちらの手でピックアップしているか。他人がピックアップ中も変化します。(読み取り線用) |
-| bool   | IsEquiped    | オブジェクトがボーン装着モードか。(読み取り線用)                                  |
-| bool   | IsAttached   | オブジェクトがアタッチモードか。(読み取り線用)                                    |
-| void   | Respawn()    | オブジェクトを初期位置に強制移動させます。                                        |
-| void   | ResetScale() | オブジェクトのスケールを初期サイズに変更します。                                  |
+| 返り値 | 名前            | 説明                                                                             |
+| ------ | -------------- | -------------------------------------------------------------------------------- |
+| bool   | UseGravity     | `Ridigbody` が一緒に付いている場合、その *Use Gravity* パラメーターを変更します。     |
+| bool   | IsKinematic    | `RigidBody` が一緒に付いている場合、その *Is Kinematic* パラメーターを変更します。    |
+| bool   | Pickupable     | `VRC Pickup` が一緒に付いている場合、その *Pickupable* パラメーターを変更します。     |
+| bool   | IsHeld         | オブジェクトをピックアップ中か。他人がピックアップ中も true になります。(読み取り線用)  |
+| PickupHand | PickupHand | どちらの手でピックアップしているか。他人がピックアップ中も変化します。(読み取り線用)    |
+| bool   | IsEquiped      | オブジェクトがボーン装着モードか。(読み取り線用)                                     |
+| bool   | IsAttached     | オブジェクトがアタッチモードか。(読み取り線用)                                       |
+| void   | Respawn()      | オブジェクトを初期位置に強制移動させます。                                           |
+| void   | ResetScale()   | オブジェクトのスケールを初期サイズに変更します。                                     |
 | void   | Equip(HumanBodyBones) | オブジェクトをボーン装着モードにします。対象はオブジェクトのオーナーです。実行時に指定したボーンとのオフセット位置・向きを維持、同期します。 |
-| void   | Unequip()    | オブジェクトのボーン装着モードを解除します。                                     |
-| void   | Attach()     | オブジェクトをアタッチモードにします。オブジェクトが *Attach Point* で指定した位置・向きに揃います。 |
-| void   | Detach()     | オブジェクトのアタッチモードを解除します。                                     |
+| void   | Unequip()      | オブジェクトのボーン装着モードを解除します。                                         |
+| void   | Attach()       | オブジェクトをアタッチモードにします。オブジェクトが *Attach Point* で指定した位置・向きに揃います。 |
+| void   | Detach()       | オブジェクトのアタッチモードを解除します。                                           |
+| void   | CallEquip(int) | `SendCustomNetworkEvent` から呼び出す用の `Equip()` です。仕様上、引数をintにキャストする必要があります。 |
+| void   | CallUnequip()  | `SendCustomNetworkEvent` から呼び出す用の `Unequip()` です。                         |
+| void   | CallAttach()   | `SendCustomNetworkEvent` から呼び出す用の `Attach()` です。                         |
+| void   | CallDetach()   | `SendCustomNetworkEvent` から呼び出す用の `Detach()` です。                         |
 
 ### PickupEvent Transfer
 
