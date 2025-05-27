@@ -110,7 +110,7 @@ VRChat のワールドに設置して、インスタンス内の各プレイヤ�
   - Passthrough : この条件に適合しなかったことにして、次の条件判断に移ります。逆に言うと、条件判断にチャンネルの一致も含むようになります
   - Pretend : この `PA Regulator` 自身の値を適用します。つまり、チャンネルにマッチしているかのように振る舞います
 - Unmatch Fallback : *Channel Unmatch Mode* が Fallback の時に、フォールバック先として参照される `PA Regulator` 。ここにセットしたものが `PA Supervisor` にセットされている必要はありません
-- White List Player Name : この配列に登録された名前のプレイヤーのみが条件に適合するようになります。配列 Size が0ならこの機能は使われません
+- Allowed Player Name List : この配列に登録された名前のプレイヤーのみが条件に適合するようになります。配列 Size が0ならこの機能は使われません
 - Voice Gain : プレイヤー声量のゲイン(増幅値)
 - Voice Distance Near : プレイヤー声量の距離減衰開始距離 (単位meter)
 - Voice Distance Far : プレイヤー声量の発音限界距離 (単位meter)
@@ -126,7 +126,7 @@ VRChat のワールドに設置して、インスタンス内の各プレイヤ�
 ### PA Regulator Base
 
 このコンポーネントは固有の条件を持たず、必ず条件に適合します。  
-チャンネル機能やホワイトリスト機能等の共通項の判定は有効です。  
+チャンネル機能や許可リスト機能等の共通項の判定は有効です。  
 
 ### PA Regulator Area
 

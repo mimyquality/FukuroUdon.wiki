@@ -105,8 +105,16 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 
 ### ActiveRelay to UdonBehaviour
 
+- Network Target : ネットワークイベントとして実行する対象
+  - All : 自分自身を含めた全員に *SendCustomNetworkEvent* として実行します
+  - Owner : それぞれの UdonBehaviour のオーナーに向けて、 *SendCustomNetworkEvent* として実行します
+  - Others : 自分を除く全員に *SendCustomNetworkEvent* として実行します
+  - Self : 自分自身に対してのみ、*SendCustomEvent* として実行します
 - Udon Behaviour For Active ： オブジェクトがアクティブになった時に、配列にある UdonBehaviour 全てに対し *SendCustomEvent( Custom Event Name For Active )* を実行します
 - Udon Behaviour For Inactive ： オブジェクトが非アクティブになった時に、配列にある UdonBehaviour 全てに対し *SendCustomEvent( Custom Event Name For Inactive )* を実行します
+
+> [!WARNING]
+> このコンポーネントがグローバルにアクティブ操作される場合、NetworkTarget の設定は慎重にしてください。インスタンスにいる人数回分、一気に実行される可能性があります。  
 
 ### ActiveRelay to VRCComponent
 
@@ -154,6 +162,7 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 > *Local Only* のチェックも外す必要があります。  
 > ![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/e4b23e7d-18c5-40b4-bb87-fa95bf3a5b83)
 
+- Allowed Player Name List : この配列にセットした displayName のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
 - Game Objects ： この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
 - Action Type ： オブジェクトのアクティブ操作の実行内容
   - Toggle Active ： そのオブジェクトのアクティブ状態を反転します
@@ -172,6 +181,7 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 > (ピックアップオブジェクトに `VRC ObjectSync` を付けて位置同期もする場合は、 **Synchronization Method** を *Continuous* にしてください。)  
 > ![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/d350f277-af96-4943-8faa-ec9e2b979a2f)
 
+- Allowed Player Name List : この配列にセットした displayName のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
 - Game Objects ： この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
 - Action Type ： オブジェクトのアクティブ操作の実行内容
   - Toggle Active ： そのオブジェクトのアクティブ状態を反転します
@@ -188,23 +198,47 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 
 `VRCStation` コンポーネントと共にアタッチすると、 *Event Type* で選択した Station系(いわゆる Sit)イベントをトリガーに *Action Type* の内容を実行します。  
 
+- Allowed Player Name List : この配列にセットした displayName 名のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
 - Game Objects ： この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
 - Action Type ： オブジェクトのアクティブ操作の実行内容
   - Toggle Active ： そのオブジェクトのアクティブ状態を反転します
   - Activate ： オブジェクトをアクティブにします
   - Inactivate ： オブジェクトを非アクティブにします
-- Event Type ： 実行条件
-  - Player Enter And Exit ： 自分含む誰かが Station に座ったか降りた時
-  - Player Enter ： 自分含む誰かが Station に座った時
-  - Player Exit ： 自分含む誰かが Station から降りた時
-  - LocalPlayer Enter And Exit ： 自身が Station に座ったか降りた時
-  - LocalPlayer Enter ： 自身が Station に座った時
-  - LocalPlayer Exit ： 自身が Station から降りた時
+- Event Type ： 実行対象にするイベントの種類
+  - Player Enter And Exit ： 誰かがこの Station に座ったか降りた時
+  - Player Enter ： 誰かがこの Station に座った時
+  - Player Exit ： 誰かがこの Station から降りた時
+- Accept Player Type : 実行対象にするプレイヤーの種類
+  - All : 座った/降りたのが誰であっても実行する
+  - Owner : このオブジェクトのオーナーの時
+  - Others : 自分以外の誰かの時
+  - Self : 自分自身の時
+
+### ActiveRelay by Join Leave
+
+プレイヤーがインスタンスに参加または退室(*Event Type* で選択)した時に *Action Type* の内容を実行します。  
+
+- Allowed Player Name List : この配列にセットした displayName 名のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
+- Game Objects ： この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
+- Action Type ： オブジェクトのアクティブ操作の実行内容
+  - Toggle Active ： そのオブジェクトのアクティブ状態を反転します
+  - Activate ： オブジェクトをアクティブにします
+  - Inactivate ： オブジェクトを非アクティブにします
+- Event Type ： 実行対象にするイベントの種類
+  - Player Enter And Exit ： 誰かが参加(Join)または退室(Leave)した時
+  - Player Enter ： 誰かが参加(Join)した時
+  - Player Exit ： 誰かが退室(Leave)した時
+- Accept Player Type : 実行対象にするプレイヤーの種類
+  - All : 参加/退室したのが誰であっても実行する
+  - Owner : このオブジェクトのオーナーの時
+  - Others : 自分以外の誰かの時
+  - Self : 自分自身の時
 
 ### ActiveRelay by PlayerRespawn
 
 プレイヤーがリスポーンした時に *Action Type* の内容を実行します。  
 
+- Allowed Player Name List : この配列にセットした displayName のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
 - Game Objects ： この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
 - Action Type ： オブジェクトのアクティブ操作の実行内容
   - Toggle Active ： そのオブジェクトのアクティブ状態を反転します
@@ -217,42 +251,51 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 *Is Trigger* チェックを外したコライダーと共にアタッチすると、プレイヤーが *Event Type* で選択したコリジョンイベントを発生させた時に *Action Type* の内容を実行します。  
 このオブジェクトはプレイヤーと衝突できるレイヤーになっている必要があります。  
 
+- Allowed Player Name List : この配列にセットした displayName のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
 - Game Objects ： この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
 - Action Type ： オブジェクトのアクティブ操作の実行内容
   - Toggle Active ： そのオブジェクトのアクティブ状態を反転します
   - Activate ： オブジェクトをアクティブにします
   - Inactivate ： オブジェクトを非アクティブにします
-- Event Type ： 実行条件
-  - Player Enter And Exit ： 自分含む誰かがコライダーに接触したか接触状態から離れた時
-  - Player Enter ： 自分含む誰かがコライダーに接触した時
-  - Player Exit ： 自分含む誰かがコライダー接触状態から離れた時
-  - LocalPlayer Enter And Exit ： 自身がコライダーに接触したか接触状態から離れた時
-  - LocalPlayer Enter ： 自身がコライダーに接触した時
-  - LocalPlayer Exit ： 自身がコライダー接触状態から離れた時
+- Event Type ： 実行対象にするイベントの種類
+  - Player Enter And Exit ： 誰かがコライダーに接触したか接触状態から離れた時
+  - Player Enter ： 誰かがコライダーに接触した時
+  - Player Exit ： 誰かがコライダー接触状態から離れた時
+- Accept Player Type : 実行対象にするプレイヤーの種類
+  - All : 接触した/離れたのが誰であっても実行する
+  - Owner : このオブジェクトのオーナーの時
+  - Others : 自分以外の誰かの時
+  - Self : 自分自身の時
+
 
 ### ActiveRelay by PlayerTrigger
 
 *Is Trigger* チェックを入れたコライダーと共にアタッチすると、プレイヤーが *Event Type* で選択したトリガーイベントを発生させた時に *Action Type* の内容を実行します。  
 このオブジェクトはプレイヤーと衝突できるレイヤーになっている必要があります。  
 
+- Allowed Player Name List : この配列にセットした displayName のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
 - Game Objects ： この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
 - Action Type ： オブジェクトのアクティブ操作の実行内容
   - Toggle Active ： そのオブジェクトのアクティブ状態を反転します
   - Activate ： オブジェクトをアクティブにします
   - Inactivate ： オブジェクトを非アクティブにします
-- Event Type ： 実行条件
+- Event Type ： 実行対象にするイベントの種類
   - Player Enter And Exit ： 自分含む誰かがコライダーに侵入したか侵入状態から離れた時
   - Player Enter ： 自分含む誰かがコライダーに侵入した時
   - Player Exit ： 自分含む誰かがコライダー侵入状態から離れた時
-  - LocalPlayer Enter And Exit ： 自身がコライダーに侵入したか侵入状態から離れた時
-  - LocalPlayer Enter ： 自身がコライダーに侵入した時
-  - LocalPlayer Exit ： 自身がコライダー侵入状態から離れた時
+- Accept Player Type : 実行対象にするプレイヤーの種類
+  - All : 侵入した/離れたのが誰であっても実行する
+  - Owner : このオブジェクトのオーナーの時
+  - Others : 自分以外の誰かの時
+  - Self : 自分自身の時
+
 
 ### ActiveRelay by Visible
 
 Renderer系(`Mesh Renderer`, `SkinnedMesh Renderer`, `Sprite Renderer`, etc...)コンポーネントと共にアタッチすると、そのレンダラー(メッシュ)が視界内/外になった時に *Action Type* の内容を実行します。  
 視界内かどうかは、メッシュのBoundsとカメラの視錐台範囲によって判断されます。  
 
+- Allowed Player Name List : この配列にセットした displayName のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
 - Game Objects ： この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
 - Action Type ： オブジェクトのアクティブ操作の実行内容
   - Toggle Active ： そのオブジェクトのアクティブ状態を反転します
