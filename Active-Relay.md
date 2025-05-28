@@ -271,7 +271,6 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
   - Others : 自分以外の誰かの時
   - Self : 自分自身の時
 
-
 ### ActiveRelay by PlayerTrigger
 
 *Is Trigger* チェックを入れたコライダーと共にアタッチすると、プレイヤーが *Event Type* で選択したトリガーイベントを発生させた時に *Action Type* の内容を実行します。  
@@ -292,7 +291,6 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
   - Owner : このオブジェクトのオーナーの時
   - Others : 自分以外の誰かの時
   - Self : 自分自身の時
-
 
 ### ActiveRelay by Visible
 
