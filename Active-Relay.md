@@ -26,82 +26,85 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 
 ### ActiveRelay to GameObject
 
-- Event Type ： 連動させたい条件
-  - Active And Inactive ： オブジェクトがアクティブになった時と非アクティブになった時
-  - Active ： オブジェクトがアクティブになった時のみ
-  - Inactive ： オブジェクトが非アクティブになった時のみ
-- GameObjects ： この配列にセットしたゲームオブジェクトは、このゲームオブジェクトがアクティブになった時にアクティブに、非アクティブになった時に非アクティブになります
-- Invert ： 動作を反転します(このオブジェクトがアクティブになった時に配列のゲームオブジェクトを非アクティブに、非アクティブになった時にアクティブにします)
-- Delay Time ： 動作を指定秒数だけ遅延させます。0なら無効(従来通り遅延無し動作)
+- Event Type : 連動させたい条件
+  - Active And Inactive : オブジェクトがアクティブになった時と非アクティブになった時
+  - Active : オブジェクトがアクティブになった時のみ
+  - Inactive : オブジェクトが非アクティブになった時のみ
+- GameObjects : この配列にセットしたゲームオブジェクトは、このゲームオブジェクトがアクティブになった時にアクティブに、非アクティブになった時に非アクティブになります
+- Invert : 動作を反転します(このオブジェクトがアクティブになった時に配列のゲームオブジェクトを非アクティブに、非アクティブになった時にアクティブにします)
+- Delay Time : 動作を指定秒数だけ遅延させます。0なら無効(従来通り遅延無し動作)
 
 ### ActiveRelay to Transform
 
-- Event Type ： 連動させたい条件
-  - Active And Inactive ： オブジェクトがアクティブになった時と非アクティブになった時
-  - Active ： オブジェクトがアクティブになった時のみ
-  - Inactive ： オブジェクトが非アクティブになった時のみ
-- Transforms ： この配列にセットしたゲームオブジェクトの Transform は、このオブジェクトのアクティブ(activeInHierarchy)が反転した時に指定した値に移動・回転・拡縮します
-- Change Property ： Transform のどの項目を連動させるか。デフォルトは Position と Rotation が有効
-- Position ： 移動先になる位置
-- Rotation ： 回転後の向き
-- Scale ： 拡縮後の大きさ
-- Relative To ： Position, Rotation, Scale の値をワールド座標で適用するかローカル座標で適用するか
-- Reference Transform ： ここにオブジェクトがセットされている場合、 Position, Rotation, Scale の値はセットされたオブジェクト(Transform)の値が使われます
+- Event Type : 連動させたい条件
+  - Active And Inactive : オブジェクトがアクティブになった時と非アクティブになった時
+  - Active : オブジェクトがアクティブになった時のみ
+  - Inactive : オブジェクトが非アクティブになった時のみ
+- Transforms : この配列にセットしたゲームオブジェクトの Transform は、このオブジェクトのアクティブ(activeInHierarchy)が反転した時に指定した値に移動・回転・拡縮します
+- Change Property : Transform のどの項目を連動させるか。デフォルトは Position と Rotation が有効
+- Position : 移動先になる位置
+- Rotation : 回転後の向き
+- Scale : 拡縮後の大きさ
+- Relative To : Position, Rotation, Scale の値をワールド座標で適用するかローカル座標で適用するか
+- Reference Transform : ここにオブジェクトがセットされている場合、 Position, Rotation, Scale の値はセットされたオブジェクト(Transform)の値が使われます
 
 ### ActiveRelay to Component
 
-- Event Type ： 連動させたい条件
-  - Active And Inactive ： オブジェクトがアクティブになった時と非アクティブになった時
-  - Active ： オブジェクトがアクティブになった時のみ
-  - Inactive ： オブジェクトが非アクティブになった時のみ
-- Components ： この配列にセットしたコンポーネントのうち下表にあるものは、このオブジェクトのアクティブ(activeInHierarchy)が反転した時に表記の動作をします。Udonの制約により汎用化が難しかったため需要の高そうなもののみ。表記にないコンポーネントは要望があれば追加実装します。  
-  - *** Collider ： オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
-  - *** Renderer ： オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
-  - Occlusion Portal ： オブジェクトがアクティブになった時に *Open* を **無効** に、非アクティブになった時に **有効** にします
-  - *** Constraint ： オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
-  - Camera ： オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
-- Invert ： 動作を反転します(このオブジェクトがアクティブになった時に配列のコンポーネントを無効に、非アクティブになった時に有効にします)
+- Event Type : 連動させたい条件
+  - Active And Inactive : オブジェクトがアクティブになった時と非アクティブになった時
+  - Active : オブジェクトがアクティブになった時のみ
+  - Inactive : オブジェクトが非アクティブになった時のみ
+- Components : この配列にセットしたコンポーネントのうち下表にあるものは、このオブジェクトのアクティブ(activeInHierarchy)が反転した時に表記の動作をします。Udonの制約により汎用化が難しかったため需要の高そうなもののみ。表記にないコンポーネントは要望があれば追加実装します。  
+  - *** Collider : オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
+  - *** Renderer : オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
+  - *** Constraint : オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
+  - Light : オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
+  - Camera : オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
+  - Animator : オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
+  - Occlusion Portal : オブジェクトがアクティブになった時に *Open* を**無効**に、非アクティブになった時に**有効**にします
+  - CanvasGroup : オブジェクトがアクティブになった時に *interactable* を有効に、非アクティブになった時に無効にします
+- Invert : 動作を反転します(このオブジェクトがアクティブになった時に配列のコンポーネントを無効に、非アクティブになった時に有効にします)
 
 ### ActiveRelay to Animator
 
-- Event Type ： 連動させたい条件
-  - Active ： オブジェクトがアクティブになった時のみ
-  - Inactive ： オブジェクトが非アクティブになった時のみ
-  - Active And Inactive ： オブジェクトがアクティブになった時と非アクティブになった時
-- Animator ： パラメーターをセットする Animator
-- Trigger Name ： 指定した名前の Trigger型に true をセットします
-- Bool Name ： 指定した名前の Bool型に *Bool Value* の値をセットします
-- Int Name ： 指定した名前の Int型に *Int Value* の値をセットします
-- Float Name ： 指定した名前の Float型に *Float Value* の値をセットします
+- Event Type : 連動させたい条件
+  - Active : オブジェクトがアクティブになった時のみ
+  - Inactive : オブジェクトが非アクティブになった時のみ
+  - Active And Inactive : オブジェクトがアクティブになった時と非アクティブになった時
+- Animator : パラメーターをセットする Animator
+- Trigger Name : 指定した名前の Trigger型に true をセットします
+- Bool Name : 指定した名前の Bool型に *Bool Value* の値をセットします
+- Int Name : 指定した名前の Int型に *Int Value* の値をセットします
+- Float Name : 指定した名前の Float型に *Float Value* の値をセットします
 
 ### ActiveRelay to Effect
 
-- Audio Source For Active ： このオブジェクトがアクティブになった時の操作対象の AudioSource
-- Audio Source State For Active ： このオブジェクトがアクティブになった時に実行する操作内容
-  - NoC hange ： 何もしません。Sound For Active だけ使いたい時用
-  - Play ： 頭から再生します
-  - Pause ： 再生を中断します
-  - Stop ： 再生を停止します
-- Sound For Active ： このオブジェクトがアクティブになった時に PlayOneShot() で再生される音声ファイル
-- Particle For Active ： このオブジェクトがアクティブになった時の操作対象の ParticleSystem
-- Emission Module For Active ：  このオブジェクトがアクティブになった時に Emission モジュールの状態をどうするか
-  - No Change ： 何もしません。Emit For Active だけ使いたい時用
-  - Enable ： Emission モジュールを有効にします
-  - Disable ： Emission モジュールを無効にします
-- Emit For Active ： オブジェクトがアクティブになった時に放出するパーティクルの数
-- Audio Source For Inactive ： このオブジェクトが非アクティブになった時の操作対象の AudioSource
-- Audio Source State For Inactive ： このオブジェクトが非アクティブになった時に実行する操作内容
-  - NoC hange ： 何もしません。Sound For Inactive だけ使いたい時用
-  - Play ： 頭から再生します
-  - Pause ： 再生を中断します
-  - Stop ： 再生を停止します
-- Sound For Inactive ： このオブジェクトが非アクティブになった時に PlayOneShot() で再生される音声ファイル
-- Particle For Inactive ： このオブジェクトが非アクティブになった時の操作対象の ParticleSystem
-- Emission Module For Inactive ：  このオブジェクトが非アクティブになった時に Emission モジュールの状態をどうするか
-  - No Change ： 何もしません。Emit For Inactive だけ使いたい時用
-  - Enable ： Emission モジュールを有効にします
-  - Disable ： Emission モジュールを無効にします
-- Emit For Inactive ： オブジェクトが非アクティブになった時に放出するパーティクルの数
+- Audio Source For Active : このオブジェクトがアクティブになった時の操作対象の AudioSource
+- Audio Source State For Active : このオブジェクトがアクティブになった時に実行する操作内容
+  - NoC hange : 何もしません。Sound For Active だけ使いたい時用
+  - Play : 頭から再生します
+  - Pause : 再生を中断します
+  - Stop : 再生を停止します
+- Sound For Active : このオブジェクトがアクティブになった時に PlayOneShot() で再生される音声ファイル
+- Particle For Active : このオブジェクトがアクティブになった時の操作対象の ParticleSystem
+- Emission Module For Active :  このオブジェクトがアクティブになった時に Emission モジュールの状態をどうするか
+  - No Change : 何もしません。Emit For Active だけ使いたい時用
+  - Enable : Emission モジュールを有効にします
+  - Disable : Emission モジュールを無効にします
+- Emit For Active : オブジェクトがアクティブになった時に放出するパーティクルの数
+- Audio Source For Inactive : このオブジェクトが非アクティブになった時の操作対象の AudioSource
+- Audio Source State For Inactive : このオブジェクトが非アクティブになった時に実行する操作内容
+  - NoC hange : 何もしません。Sound For Inactive だけ使いたい時用
+  - Play : 頭から再生します
+  - Pause : 再生を中断します
+  - Stop : 再生を停止します
+- Sound For Inactive : このオブジェクトが非アクティブになった時に PlayOneShot() で再生される音声ファイル
+- Particle For Inactive : このオブジェクトが非アクティブになった時の操作対象の ParticleSystem
+- Emission Module For Inactive :  このオブジェクトが非アクティブになった時に Emission モジュールの状態をどうするか
+  - No Change : 何もしません。Emit For Inactive だけ使いたい時用
+  - Enable : Emission モジュールを有効にします
+  - Disable : Emission モジュールを無効にします
+- Emit For Inactive : オブジェクトが非アクティブになった時に放出するパーティクルの数
 
 ### ActiveRelay to UdonBehaviour
 
@@ -110,43 +113,44 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
   - Owner : それぞれの UdonBehaviour のオーナーに向けて、 *SendCustomNetworkEvent* として実行します
   - Others : 自分を除く全員に *SendCustomNetworkEvent* として実行します
   - Self : 自分自身に対してのみ、*SendCustomEvent* として実行します
-- Udon Behaviour For Active ： オブジェクトがアクティブになった時に、配列にある UdonBehaviour 全てに対し *SendCustomEvent( Custom Event Name For Active )* を実行します
-- Udon Behaviour For Inactive ： オブジェクトが非アクティブになった時に、配列にある UdonBehaviour 全てに対し *SendCustomEvent( Custom Event Name For Inactive )* を実行します
+- Udon Behaviour For Active : オブジェクトがアクティブになった時に、配列にある UdonBehaviour 全てに対し *SendCustomEvent( Custom Event Name For Active )* を実行します
+- Udon Behaviour For Inactive : オブジェクトが非アクティブになった時に、配列にある UdonBehaviour 全てに対し *SendCustomEvent( Custom Event Name For Inactive )* を実行します
 
 > [!WARNING]
 > このコンポーネントがグローバルにアクティブ操作される場合、NetworkTarget の設定は慎重にしてください。インスタンスにいる人数回分、一気に実行される可能性があります。  
 
 ### ActiveRelay to VRCComponent
 
-- Event Type ： 連動させたい条件
-  - Active And Inactive ： オブジェクトがアクティブになった時と非アクティブになった時
-  - Active ： オブジェクトがアクティブになった時のみ
-  - Inactive ： オブジェクトが非アクティブになった時のみ
-- Avatar Pedestals ： 配列にある `VRC Avatar Pedestal` 全てに対し、オブジェクトがアクティブになった時に *Change Avatar On Use* を有効に、非アクティブになった時に無効にします
-- Pickups ： 配列にある `VRC Pickup` 全てに対し、オブジェクトがアクティブになった時に *pickupable* を有効に、非アクティブになった時に無効にします
-- Stations ： 配列にある `VRC Station` 全てに対し、オブジェクトがアクティブになった時に *Disable Station Exit* を有効に、非アクティブになった時に無効にします
-- Invert ： 動作を反転します
+- Event Type : 連動させたい条件
+  - Active And Inactive : オブジェクトがアクティブになった時と非アクティブになった時
+  - Active : オブジェクトがアクティブになった時のみ
+  - Inactive : オブジェクトが非アクティブになった時のみ
+- Avatar Pedestals : 配列にある `VRC Avatar Pedestal` 全てに対し、オブジェクトがアクティブになった時に *Change Avatar On Use* を有効に、非アクティブになった時に無効にします
+- Pickups : 配列にある `VRC Pickup` 全てに対し、オブジェクトがアクティブになった時に *pickupable* を有効に、非アクティブになった時に無効にします
+- Stations : 配列にある `VRC Station` 全てに対し、オブジェクトがアクティブになった時に *Disable Station Exit* を有効に、非アクティブになった時に無効にします
+- UdonBehaviour : 配列にある `Udon Behaviour` 全てに対し、オブジェクトがアクティブになった時に *Disable Interactive* を有効(つまりインタラクト不可)に、非アクティブになった時に無効(つまりインタラクト可能)にします
+- Invert : 動作を反転します
 
 ### ActiveRelay to ObjectSync
 
-- Event Type ： 連動させたい条件
-  - Active And Inactive ： オブジェクトがアクティブになった時と非アクティブになった時
-  - Active ： オブジェクトがアクティブになった時のみ
-  - Inactive ： オブジェクトが非アクティブになった時のみ
-- VRC Object Syncs ： この配列にセットした `VRC Object Sync` は、このオブジェクトのアクティブ(activeInHierarchy)が反転した時に以下の動作をします
-- Manual Object Syncs ： この配列にセットした `Manual Object Sync` は、このオブジェクトのアクティブ(activeInHierarchy)が反転した時に以下の動作をします
+- Event Type : 連動させたい条件
+  - Active And Inactive : オブジェクトがアクティブになった時と非アクティブになった時
+  - Active : オブジェクトがアクティブになった時のみ
+  - Inactive : オブジェクトが非アクティブになった時のみ
+- VRC Object Syncs : この配列にセットした `VRC Object Sync` は、このオブジェクトのアクティブ(activeInHierarchy)が反転した時に以下の動作をします
+- Manual Object Syncs : この配列にセットした `Manual Object Sync` は、このオブジェクトのアクティブ(activeInHierarchy)が反転した時に以下の動作をします
 - Is Kinematic
-  - NoChange ： 何もしません
-  - Normal ： 配列にある全てに対し、オブジェクトがアクティブになった時に *Is Kinematic* を有効に、非アクティブになった時に無効にします。この動作は同期します
-  - Invert ： 配列にある全てに対し、オブジェクトがアクティブになった時に *Is Kinematic* を無効に、非アクティブになった時に有効にします。この動作は同期します
+  - NoChange : 何もしません
+  - Normal : 配列にある全てに対し、オブジェクトがアクティブになった時に *Is Kinematic* を有効に、非アクティブになった時に無効にします。この動作は同期します
+  - Invert : 配列にある全てに対し、オブジェクトがアクティブになった時に *Is Kinematic* を無効に、非アクティブになった時に有効にします。この動作は同期します
 - Use Gravity
-  - NoChange ： 何もしません
-  - Normal ： 配列にある全てに対し、オブジェクトがアクティブになった時に *Use Gravity* を有効に、非アクティブになった時に無効にします。この動作は同期します
-  - Invert ： 配列にある全てに対し、オブジェクトがアクティブになった時に *Use Gravity* を無効に、非アクティブになった時に有効にします。この動作は同期します
+  - NoChange : 何もしません
+  - Normal : 配列にある全てに対し、オブジェクトがアクティブになった時に *Use Gravity* を有効に、非アクティブになった時に無効にします。この動作は同期します
+  - Invert : 配列にある全てに対し、オブジェクトがアクティブになった時に *Use Gravity* を無効に、非アクティブになった時に有効にします。この動作は同期します
 - Respawn
-  - NoChange ： 何もしません
-  - Normal ： 配列にある全てに対し、オブジェクトがアクティブになった時に Respawn() を実行します。この動作は同期します
-  - Invert ： 配列にある全てに対し、オブジェクトが非アクティブになった時に Respawn() を実行します。この動作は同期します
+  - NoChange : 何もしません
+  - Normal : 配列にある全てに対し、オブジェクトがアクティブになった時に Respawn() を実行します。この動作は同期します
+  - Invert : 配列にある全てに対し、オブジェクトが非アクティブになった時に Respawn() を実行します。この動作は同期します
 
 > [!WARNING]
 > このコンポーネントは同期が絡むため、高頻度で切り替わらないよう、使い方に気を付けてください。  
@@ -163,12 +167,12 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 > ![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/e4b23e7d-18c5-40b4-bb87-fa95bf3a5b83)
 
 - Allowed Player Name List : この配列にセットした displayName のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
-- Game Objects ： この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
-- Action Type ： オブジェクトのアクティブ操作の実行内容
-  - Toggle Active ： そのオブジェクトのアクティブ状態を反転します
-  - Activate ： オブジェクトをアクティブにします
-  - Inactivate ： オブジェクトを非アクティブにします
-- Local Only ： チェックすると、Synchronization Method が同期モードでもアクティブ状態の同期を反映しなくなります
+- Game Objects : この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
+- Action Type : オブジェクトのアクティブ操作の実行内容
+  - Toggle Active : そのオブジェクトのアクティブ状態を反転します
+  - Activate : オブジェクトをアクティブにします
+  - Inactivate : オブジェクトを非アクティブにします
+- Local Only : チェックすると、Synchronization Method が同期モードでもアクティブ状態の同期を反映しなくなります
 
 ### ActiveRelay by Pickup
 
@@ -182,32 +186,32 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 > ![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/d350f277-af96-4943-8faa-ec9e2b979a2f)
 
 - Allowed Player Name List : この配列にセットした displayName のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
-- Game Objects ： この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
-- Action Type ： オブジェクトのアクティブ操作の実行内容
-  - Toggle Active ： そのオブジェクトのアクティブ状態を反転します
-  - Activate ： オブジェクトをアクティブにします
-  - Inactivate ： オブジェクトを非アクティブにします
-- Event Type ： 実行条件
-  - Pickup ： ピックアップした時
-  - PickupUseDown ： ピックアップ中に Use (マウスなら左クリック、VRコントローラーならトリガー)した時
-  - PickupUseUp ： ピックアップ中の Use (マウスなら左クリック、VRコントローラーならトリガー)をやめた時
-  - Drop ： ピックアップをやめた時
-- Local Only ： チェックすると、Synchronization Method が同期モードでもアクティブ状態の同期を反映しなくなります
+- Game Objects : この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
+- Action Type : オブジェクトのアクティブ操作の実行内容
+  - Toggle Active : そのオブジェクトのアクティブ状態を反転します
+  - Activate : オブジェクトをアクティブにします
+  - Inactivate : オブジェクトを非アクティブにします
+- Event Type : 実行条件
+  - Pickup : ピックアップした時
+  - PickupUseDown : ピックアップ中に Use (マウスなら左クリック、VRコントローラーならトリガー)した時
+  - PickupUseUp : ピックアップ中の Use (マウスなら左クリック、VRコントローラーならトリガー)をやめた時
+  - Drop : ピックアップをやめた時
+- Local Only : チェックすると、Synchronization Method が同期モードでもアクティブ状態の同期を反映しなくなります
 
 ### ActiveRelay by Station
 
 `VRCStation` コンポーネントと共にアタッチすると、 *Event Type* で選択した Station系(いわゆる Sit)イベントをトリガーに *Action Type* の内容を実行します。  
 
 - Allowed Player Name List : この配列にセットした displayName 名のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
-- Game Objects ： この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
-- Action Type ： オブジェクトのアクティブ操作の実行内容
-  - Toggle Active ： そのオブジェクトのアクティブ状態を反転します
-  - Activate ： オブジェクトをアクティブにします
-  - Inactivate ： オブジェクトを非アクティブにします
-- Event Type ： 実行対象にするイベントの種類
-  - Player Enter And Exit ： 誰かがこの Station に座ったか降りた時
-  - Player Enter ： 誰かがこの Station に座った時
-  - Player Exit ： 誰かがこの Station から降りた時
+- Game Objects : この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
+- Action Type : オブジェクトのアクティブ操作の実行内容
+  - Toggle Active : そのオブジェクトのアクティブ状態を反転します
+  - Activate : オブジェクトをアクティブにします
+  - Inactivate : オブジェクトを非アクティブにします
+- Event Type : 実行対象にするイベントの種類
+  - Player Enter And Exit : 誰かがこの Station に座ったか降りた時
+  - Player Enter : 誰かがこの Station に座った時
+  - Player Exit : 誰かがこの Station から降りた時
 - Accept Player Type : 実行対象にするプレイヤーの種類
   - All : 座った/降りたのが誰であっても実行する
   - Owner : このオブジェクトのオーナーの時
@@ -219,15 +223,15 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 プレイヤーがインスタンスに参加または退室(*Event Type* で選択)した時に *Action Type* の内容を実行します。  
 
 - Allowed Player Name List : この配列にセットした displayName 名のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
-- Game Objects ： この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
-- Action Type ： オブジェクトのアクティブ操作の実行内容
-  - Toggle Active ： そのオブジェクトのアクティブ状態を反転します
-  - Activate ： オブジェクトをアクティブにします
-  - Inactivate ： オブジェクトを非アクティブにします
-- Event Type ： 実行対象にするイベントの種類
-  - Player Enter And Exit ： 誰かが参加(Join)または退室(Leave)した時
-  - Player Enter ： 誰かが参加(Join)した時
-  - Player Exit ： 誰かが退室(Leave)した時
+- Game Objects : この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
+- Action Type : オブジェクトのアクティブ操作の実行内容
+  - Toggle Active : そのオブジェクトのアクティブ状態を反転します
+  - Activate : オブジェクトをアクティブにします
+  - Inactivate : オブジェクトを非アクティブにします
+- Event Type : 実行対象にするイベントの種類
+  - Player Enter And Exit : 誰かが参加(Join)または退室(Leave)した時
+  - Player Enter : 誰かが参加(Join)した時
+  - Player Exit : 誰かが退室(Leave)した時
 - Accept Player Type : 実行対象にするプレイヤーの種類
   - All : 参加/退室したのが誰であっても実行する
   - Owner : このオブジェクトのオーナーの時
@@ -239,12 +243,12 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 プレイヤーがリスポーンした時に *Action Type* の内容を実行します。  
 
 - Allowed Player Name List : この配列にセットした displayName のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
-- Game Objects ： この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
-- Action Type ： オブジェクトのアクティブ操作の実行内容
-  - Toggle Active ： そのオブジェクトのアクティブ状態を反転します
-  - Activate ： オブジェクトをアクティブにします
-  - Inactivate ： オブジェクトを非アクティブにします
-- Local Only ： チェックすると、自分自身がリスポーンした時だけ実行します。デフォルト有効
+- Game Objects : この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
+- Action Type : オブジェクトのアクティブ操作の実行内容
+  - Toggle Active : そのオブジェクトのアクティブ状態を反転します
+  - Activate : オブジェクトをアクティブにします
+  - Inactivate : オブジェクトを非アクティブにします
+- Local Only : チェックすると、自分自身がリスポーンした時だけ実行します。デフォルト有効
 
 ### ActiveRelay by PlayerCollision
 
@@ -252,15 +256,15 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 このオブジェクトはプレイヤーと衝突できるレイヤーになっている必要があります。  
 
 - Allowed Player Name List : この配列にセットした displayName のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
-- Game Objects ： この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
-- Action Type ： オブジェクトのアクティブ操作の実行内容
-  - Toggle Active ： そのオブジェクトのアクティブ状態を反転します
-  - Activate ： オブジェクトをアクティブにします
-  - Inactivate ： オブジェクトを非アクティブにします
-- Event Type ： 実行対象にするイベントの種類
-  - Player Enter And Exit ： 誰かがコライダーに接触したか接触状態から離れた時
-  - Player Enter ： 誰かがコライダーに接触した時
-  - Player Exit ： 誰かがコライダー接触状態から離れた時
+- Game Objects : この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
+- Action Type : オブジェクトのアクティブ操作の実行内容
+  - Toggle Active : そのオブジェクトのアクティブ状態を反転します
+  - Activate : オブジェクトをアクティブにします
+  - Inactivate : オブジェクトを非アクティブにします
+- Event Type : 実行対象にするイベントの種類
+  - Player Enter And Exit : 誰かがコライダーに接触したか接触状態から離れた時
+  - Player Enter : 誰かがコライダーに接触した時
+  - Player Exit : 誰かがコライダー接触状態から離れた時
 - Accept Player Type : 実行対象にするプレイヤーの種類
   - All : 接触した/離れたのが誰であっても実行する
   - Owner : このオブジェクトのオーナーの時
@@ -274,15 +278,15 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 このオブジェクトはプレイヤーと衝突できるレイヤーになっている必要があります。  
 
 - Allowed Player Name List : この配列にセットした displayName のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
-- Game Objects ： この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
-- Action Type ： オブジェクトのアクティブ操作の実行内容
-  - Toggle Active ： そのオブジェクトのアクティブ状態を反転します
-  - Activate ： オブジェクトをアクティブにします
-  - Inactivate ： オブジェクトを非アクティブにします
-- Event Type ： 実行対象にするイベントの種類
-  - Player Enter And Exit ： 自分含む誰かがコライダーに侵入したか侵入状態から離れた時
-  - Player Enter ： 自分含む誰かがコライダーに侵入した時
-  - Player Exit ： 自分含む誰かがコライダー侵入状態から離れた時
+- Game Objects : この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
+- Action Type : オブジェクトのアクティブ操作の実行内容
+  - Toggle Active : そのオブジェクトのアクティブ状態を反転します
+  - Activate : オブジェクトをアクティブにします
+  - Inactivate : オブジェクトを非アクティブにします
+- Event Type : 実行対象にするイベントの種類
+  - Player Enter And Exit : 自分含む誰かがコライダーに侵入したか侵入状態から離れた時
+  - Player Enter : 自分含む誰かがコライダーに侵入した時
+  - Player Exit : 自分含む誰かがコライダー侵入状態から離れた時
 - Accept Player Type : 実行対象にするプレイヤーの種類
   - All : 侵入した/離れたのが誰であっても実行する
   - Owner : このオブジェクトのオーナーの時
@@ -296,12 +300,12 @@ Renderer系(`Mesh Renderer`, `SkinnedMesh Renderer`, `Sprite Renderer`, etc...)�
 視界内かどうかは、メッシュのBoundsとカメラの視錐台範囲によって判断されます。  
 
 - Allowed Player Name List : この配列にセットした displayName のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
-- Game Objects ： この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
-- Action Type ： オブジェクトのアクティブ操作の実行内容
-  - Toggle Active ： そのオブジェクトのアクティブ状態を反転します
-  - Activate ： オブジェクトをアクティブにします
-  - Inactivate ： オブジェクトを非アクティブにします
-- Event Type ： 実行条件
-  - Became Visible And Invisible ： レンダラーが視界内になったか視界外になった時
-  - Became Visible ： レンダラーが視界内になった時
-  - Became Invisible ： レンダラーが視界外になった時
+- Game Objects : この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
+- Action Type : オブジェクトのアクティブ操作の実行内容
+  - Toggle Active : そのオブジェクトのアクティブ状態を反転します
+  - Activate : オブジェクトをアクティブにします
+  - Inactivate : オブジェクトを非アクティブにします
+- Event Type : 実行条件
+  - Became Visible And Invisible : レンダラーが視界内になったか視界外になった時
+  - Became Visible : レンダラーが視界内になった時
+  - Became Invisible : レンダラーが視界外になった時
