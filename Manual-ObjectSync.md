@@ -67,7 +67,7 @@ ManualObjectSyncを付けたいオブジェクトをHierarchyから選択し、�
 - Move Check Space ：Transform の変動チェックを自身のローカル空間で評価するか、ワールド空間で評価するか選択します。
 - Attach Point : アタッチモード中の追従先です。U#スクリプトから動的に差し替える事は出来ますが、同期しないので、差し替えるスクリプト側で同期を組んでください。
 
-以下のpublicなメソッド・プロパティを持ちます。  オブジェクトのオーナーが実行してください。  
+以下の public なメソッド・プロパティを持ちます。  オブジェクトのオーナーが実行してください。  
 一緒に付いている `Rigidbody` と `VRC Pickup` の一部パラメーターは `Manual Object Sync` から変更するようにしてください。変更は同期されます。
 
 | 返り値 | 名前            | 説明                                                                             |
@@ -89,6 +89,16 @@ ManualObjectSyncを付けたいオブジェクトをHierarchyから選択し、�
 | void   | CallUnequip()  | `SendCustomNetworkEvent` から呼び出す用の `Unequip()` です。                         |
 | void   | CallAttach()   | `SendCustomNetworkEvent` から呼び出す用の `Attach()` です。                         |
 | void   | CallDetach()   | `SendCustomNetworkEvent` から呼び出す用の `Detach()` です。                         |
+
+`Manual ObjectSync` と同じオブジェクトに任意の Udon スクリプトを付けて以下のメソッドを定義すると、そのイベントを受け取ることができます。  
+実装としては `UdonBehaviour.SendCustomEvent()` です。  
+
+|スコープ | 返り値 | 名前           | 説明                                                           |
+| ------ | ------ | ------------- | -------------------------------------------------------------- |
+| public | void   | OnEquip()     | `Manual ObjectSync` がボーン装着モードになった時に呼ばれます。     |
+| public | void   | OnUnequip()   | `Manual ObjectSync` のボーン装着モードが解除された時に呼ばれます   |
+| public | void   | OnAttach()    | `Manual ObjectSync` がアタッチモードになった時に呼ばれます。       |
+| public | void   | OnDetach()    | `Manual ObjectSync` のアタッチモードが解除された時に呼ばれます。   |
 
 ### PickupEvent Transfer
 
