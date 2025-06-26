@@ -65,8 +65,8 @@ Trigger イベントの詳細は Unity マニュアルの[衝突の基本](https
 | 返り値       | 名前               | 説明                                                                                                                    |
 | ------------ | ------------------ | ---------------------------------------------------------------------------------------------------------------------- |
 | GameObject[] | Pool               | `VRCObjectPool.Pool` のエイリアスです                                                                                   |
-| Vector3[]    | StartPosition      | `VRCObjectPool.startPosition` のエイリアスです                                                                          |
-| Quaternion[] | StartRotation      | `VRCObjectPool.startRotation` のエイリアスです                                                                          |
+| Vector3[]    | StartPosition      | `VRCObjectPool.Pool` の各オブジェクトの初期位置                                                                          |
+| Quaternion[] | StartRotation      | `VRCObjectPool.Pool` の各オブジェクトの初期回転                                                                          |
 | GameObject   | LastSpawnedObject  | 最後にスポーンしたオブジェクト。一度も TryToSpawn に成功していない場合はnull                                                |
 | int          | CountAll           | 有効なプールオブジェクトの総数                                                                                            |
 | int          | CountActive        | アクティブになっているオブジェクトの数                                                                                    |
