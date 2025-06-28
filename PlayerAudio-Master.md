@@ -25,6 +25,8 @@ VRChat のワールドに設置して、インスタンス内の各プレイヤ�
 `PA Regulator` 系コンポーネントが付いたオブジェクトの設置が終わったら、全て `PA Supervisor` コンポーネントの *Player Audio Regulators* 配列にセットしてください。この配列での並び順が、複数の条件に適合する時の優先順になります。(上にある方が優先)  
 プレイヤーが *Player Audio Regulators* 配列の全ての条件に適合しなかった場合は、 `PA Supervisor` に設定したデフォルト値に書き戻されます。
 
+![image](https://github.com/user-attachments/assets/dcc14142-6230-4a91-a424-9bede8cff300)
+
 > [!IMPORTANT]
 > プレイヤー声量とアバター音量の各設定値の詳細は[公式ドキュメント](https://docs.vrchat.com/docs/player-audio)を参照ください。  
 > アバター音量の各種設定は、アバターの音源に元々設定されている値と Udon から設定された値のうち小さい方が採用されます。扱う際は考慮すると良いでしょう。  
@@ -32,11 +34,15 @@ VRChat のワールドに設置して、インスタンス内の各プレイヤ�
 `PA Regulator` にはチャンネル機能があり、個別に有効無効を選べます。  
 有効にすると、条件に適合したプレイヤーにはまずチャンネル番号が割り振られるようになり、自身(ローカルプレイヤー)とチャンネル番号が一致した時のみ、その `PlayerAudio Regulator` の設定を適用するようになります。チャンネル番号が不一致の時の動作は *Channel Unmatch Mode* で選べます。
 
+![image](https://github.com/user-attachments/assets/04f06d30-ab27-4c9e-87a8-51fa43f02c2f)
+
 > [!TIP]
 > プライベートルーム的な設定にしたい場合、デフォルト(`PA Spervisor`)の音量をミュートに設定しておき、プライベートルームにチャンネル別にした `PA Regulator Area` を(優先度高めで)割り当て、通常会話ゾーンとして `PA Regulator Base` を(優先度最低で)割り当てる運用がオススメです。  
 
-`PA Regulator` にはホワイトリスト機能があり、*White List Player Name* 配列にプレイヤーの名前(Display Name)をセットすることで、その名前と一致するプレイヤーのみが条件にマッチするようになります。  
+`PA Regulator` には許可リスト機能があり、*Allowed Player Name List* 配列にプレイヤーの名前(Display Name)をセットすることで、その名前と一致するプレイヤーのみが条件にマッチするようになります。  
 主にイベントスタッフ専用の音量設定をしたい場合などに使う事を想定しています。  
+
+![image](https://github.com/user-attachments/assets/6cc04024-9c64-42aa-b728-c8b5fd22fd3c)
 
 > [!TIP]
 > 距離減衰を無効にするには、Udon からプレイヤーの声とアバターの音を2D音源化する事ができないため、Distance Near と Distance Far を両方最大値の999,999(m)に設定して疑似的に再現します。距離減衰せずに元の音量で聞こえるようになるため、Gain(ゲイン、増幅値)は0～5くらいの小さめの値にする事をオススメします。  
