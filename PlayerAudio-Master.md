@@ -42,7 +42,7 @@ VRChat のワールドに設置して、インスタンス内の各プレイヤ�
 `PA Regulator` には許可リスト機能があり、*Allowed Player Name List* 配列にプレイヤーの名前(Display Name)をセットすることで、その名前と一致するプレイヤーのみが条件にマッチするようになります。  
 主にイベントスタッフ専用の音量設定をしたい場合などに使う事を想定しています。  
 
-![image](https://github.com/user-attachments/assets/6cc04024-9c64-42aa-b728-c8b5fd22fd3c)
+![image](https://github.com/user-attachments/assets/670802c5-25b5-47b9-984e-4b0172986acb)
 
 > [!TIP]
 > 距離減衰を無効にするには、Udon からプレイヤーの声とアバターの音を2D音源化する事ができないため、Distance Near と Distance Far を両方最大値の999,999(m)に設定して疑似的に再現します。距離減衰せずに元の音量で聞こえるようになるため、Gain(ゲイン、増幅値)は0～5くらいの小さめの値にする事をオススメします。  
