@@ -81,14 +81,14 @@ VRChat の Persistence 機能に対応した、 **AdjustmentSync** プレハブ�
 
 ## 高度な使い方
 
-### Swivel Chair 2 の各コンポーネントのパラメーターについて
+### Swivel Chair2
 
-`Swivel Chair 2` (Additional Settings)  
+(Additional Settings)  
 
 - Pickup ： 持ち運べる椅子にする時、ここに `VRC Pickup` コンポーネントをセットしておくことで、椅子に座った人が座っている間ピックアップ不可になります。誤操作防止用。
 - Caster ： キャスター移動機能を使う際は、ここに `SC2 Caster` コンポーネントをセットしてください。
 
-`SC2 Seat Adjuster`  
+### SC2 Seat Adjuster
 
 - Adjust Min Limit ： 座位置調整範囲の下限側。(単位：ローカル座標)
 - Adjust Max Limit ： 座位置調整範囲の上限側。(単位：ローカル座標)
@@ -96,13 +96,13 @@ VRChat の Persistence 機能に対応した、 **AdjustmentSync** プレハブ�
 - Forward Snap Threthold : 椅子のスイベル回転量がこの閾値以内の場合、強制的に真正面を向きます。(単位：度)
 - Rotate Speed : スイベル回転時の回転速度です。(単位:度/s)
 
-`SC2 Input Manager`  
+### SC2 Input Manager
 
 - Tooltip Animator : 入力イベントをTriggerパラメーターとして渡す Animator をセットします。一応無くても動きます。
 - LongPushDuration : 椅子から降りるためのジャンプボタンの長押し判定時間。(単位:秒)
 - DoubleTapDuration : 椅子から降りるためのダブルタップ受付時間。スマホモード専用。(単位:秒)
 
-`SC2 Caster`  
+### SC2 Caster
 
 - Immobile : これが有効になっている間、キャスター移動をしなくなります。
 - Move Speed : キャスター移動時の移動速度です。(単位:m/s) 物理演算制御時は力になります。(単位:N)
