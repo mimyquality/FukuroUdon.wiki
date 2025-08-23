@@ -171,7 +171,7 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 - Action Type : オブジェクトのアクティブ操作の実行内容
   - Toggle Active : そのオブジェクトのアクティブ状態を反転します
   - Activate : オブジェクトをアクティブにします
-  - Inactivate : オブジェクトを非アクティブにします
+  - Deactivate : オブジェクトを非アクティブにします
 - Local Only : チェックすると、Synchronization Method が同期モードでもアクティブ状態の同期を反映しなくなります
 
 ### ActiveRelay by Pickup
@@ -190,7 +190,7 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 - Action Type : オブジェクトのアクティブ操作の実行内容
   - Toggle Active : そのオブジェクトのアクティブ状態を反転します
   - Activate : オブジェクトをアクティブにします
-  - Inactivate : オブジェクトを非アクティブにします
+  - Deactivate : オブジェクトを非アクティブにします
 - Event Type : 実行条件
   - Pickup : ピックアップした時
   - PickupUseDown : ピックアップ中に Use (マウスなら左クリック、VRコントローラーならトリガー)した時
@@ -207,7 +207,7 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 - Action Type : オブジェクトのアクティブ操作の実行内容
   - Toggle Active : そのオブジェクトのアクティブ状態を反転します
   - Activate : オブジェクトをアクティブにします
-  - Inactivate : オブジェクトを非アクティブにします
+  - Deactivate : オブジェクトを非アクティブにします
 - Event Type : 実行対象にするイベントの種類
   - Player Enter And Exit : 誰かがこの Station に座ったか降りた時
   - Player Enter : 誰かがこの Station に座った時
@@ -227,7 +227,7 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 - Action Type : オブジェクトのアクティブ操作の実行内容
   - Toggle Active : そのオブジェクトのアクティブ状態を反転します
   - Activate : オブジェクトをアクティブにします
-  - Inactivate : オブジェクトを非アクティブにします
+  - Deactivate : オブジェクトを非アクティブにします
 - Event Type : 実行対象にするイベントの種類
   - Player Enter And Exit : 誰かが参加(Join)または退室(Leave)した時
   - Player Enter : 誰かが参加(Join)した時
@@ -247,7 +247,7 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 - Action Type : オブジェクトのアクティブ操作の実行内容
   - Toggle Active : そのオブジェクトのアクティブ状態を反転します
   - Activate : オブジェクトをアクティブにします
-  - Inactivate : オブジェクトを非アクティブにします
+  - Deactivate : オブジェクトを非アクティブにします
 - Local Only : チェックすると、自分自身がリスポーンした時だけ実行します。デフォルト有効
 
 ### ActiveRelay by PlayerCollision
@@ -260,7 +260,7 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 - Action Type : オブジェクトのアクティブ操作の実行内容
   - Toggle Active : そのオブジェクトのアクティブ状態を反転します
   - Activate : オブジェクトをアクティブにします
-  - Inactivate : オブジェクトを非アクティブにします
+  - Deactivate : オブジェクトを非アクティブにします
 - Event Type : 実行対象にするイベントの種類
   - Player Enter And Exit : 誰かがコライダーに接触したか接触状態から離れた時
   - Player Enter : 誰かがコライダーに接触した時
@@ -281,7 +281,7 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 - Action Type : オブジェクトのアクティブ操作の実行内容
   - Toggle Active : そのオブジェクトのアクティブ状態を反転します
   - Activate : オブジェクトをアクティブにします
-  - Inactivate : オブジェクトを非アクティブにします
+  - Deactivate : オブジェクトを非アクティブにします
 - Event Type : 実行対象にするイベントの種類
   - Player Enter And Exit : 自分含む誰かがコライダーに侵入したか侵入状態から離れた時
   - Player Enter : 自分含む誰かがコライダーに侵入した時
@@ -302,8 +302,48 @@ Renderer系(`Mesh Renderer`, `SkinnedMesh Renderer`, `Sprite Renderer`, etc...)�
 - Action Type : オブジェクトのアクティブ操作の実行内容
   - Toggle Active : そのオブジェクトのアクティブ状態を反転します
   - Activate : オブジェクトをアクティブにします
-  - Inactivate : オブジェクトを非アクティブにします
+  - Deactivate : オブジェクトを非アクティブにします
 - Event Type : 実行条件
   - Became Visible And Invisible : レンダラーが視界内になったか視界外になった時
   - Became Visible : レンダラーが視界内になった時
   - Became Invisible : レンダラーが視界外になった時
+
+### ActiveRelay by Collision
+
+コライダーと共にアタッチすると、*Reactive Colliders* にセットしたコライダーと"衝突"した時に *Action Type* の内容を実行します。  
+
+- Allowed Player Name List : この配列にセットした displayName のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
+- Game Objects : この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
+- Action Type : オブジェクトのアクティブ操作の実行内容
+  - Toggle Active : そのオブジェクトのアクティブ状態を反転します
+  - Activate : オブジェクトをアクティブにします
+  - Deactivate : オブジェクトを非アクティブにします
+- Event Type : 実行対象にするイベントの種類
+  - Enter And Exit : 反応対象のコライダーと"衝突"したか衝突状態から離れた時
+  - Enter : 反応対象のコライダーと"衝突"した時
+  - Exit : 反応対象のコライダーとの衝突状態から離れた時
+- Reactive Colliders : この配列にセットしたコライダーが反応対象となります
+
+> [!IMPORTANT]
+> 衝突(Collision)や接触(Trigger)にはコライダーに加えて、片方に `Rigidbody` が必要です。詳細は以下  
+> <https://docs.unity3d.com/ja/2021.3/Manual/CollidersOverview.html>  
+
+### ActiveRelay by Trigger
+
+コライダーと共にアタッチすると、*Reactive Colliders* にセットしたコライダーと"接触"した時に *Action Type* の内容を実行します。  
+
+- Allowed Player Name List : この配列にセットした displayName のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
+- Game Objects : この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
+- Action Type : オブジェクトのアクティブ操作の実行内容
+  - Toggle Active : そのオブジェクトのアクティブ状態を反転します
+  - Activate : オブジェクトをアクティブにします
+  - Deactivate : オブジェクトを非アクティブにします
+- Event Type : 実行対象にするイベントの種類
+  - Enter And Exit : 反応対象のコライダーと"接触"したか接触状態から離れた時
+  - Enter : 反応対象のコライダーと"接触"した時
+  - Exit : 反応対象のコライダーとの接触状態から離れた時
+- Reactive Colliders : この配列にセットしたコライダーが反応対象となります
+
+> [!IMPORTANT]
+> 衝突(Collision)や接触(Trigger)にはコライダーに加えて、片方に `Rigidbody` が必要です。詳細は以下  
+> <https://docs.unity3d.com/ja/2021.3/Manual/CollidersOverview.html>  
