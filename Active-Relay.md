@@ -302,7 +302,7 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 
 ### ActiveRelay by PlayerParticleCollision
 
-### ActiveRelay by Drone
+### ActiveRelay by DroneTrigger
 
 ### ActiveRelay by Visible
 
