@@ -155,6 +155,14 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 > [!WARNING]
 > このコンポーネントは同期が絡むため、高頻度で切り替わらないよう、使い方に気を付けてください。  
 
+### ActiveRelay to Player Teleport
+
+### ActiveRelay to Player Mobility
+
+### ActiveRelay to AvatarScaling
+
+### ActiveRelay to Drone
+
 ### ActiveRelay by Interact
 
 コライダーと共にアタッチすると、インタラクト(いわゆる Use判定)可能なオブジェクトになります。  
@@ -292,6 +300,10 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
   - Others : 自分以外の誰かの時
   - Self : 自分自身の時
 
+### ActiveRelay by PlayerParticleCollision
+
+### ActiveRelay by Drone
+
 ### ActiveRelay by Visible
 
 Renderer系(`Mesh Renderer`, `SkinnedMesh Renderer`, `Sprite Renderer`, etc...)コンポーネントと共にアタッチすると、そのレンダラー(メッシュ)が視界内/外になった時に *Action Type* の内容を実行します。  
@@ -347,3 +359,5 @@ Renderer系(`Mesh Renderer`, `SkinnedMesh Renderer`, `Sprite Renderer`, etc...)�
 > [!IMPORTANT]
 > 衝突(Collision)や接触(Trigger)にはコライダーに加えて、片方に `Rigidbody` が必要です。詳細は以下  
 > <https://docs.unity3d.com/ja/2021.3/Manual/CollidersOverview.html>  
+
+### ActiveRelay by ParticleCollision
