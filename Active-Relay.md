@@ -67,6 +67,8 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 
 ### ActiveRelay to Animator
 
+指定した Animator が持つパラメーターを書き換えます。  
+
 - Event Type : 連動させたい条件
   - Active : オブジェクトがアクティブになった時のみ
   - Inactive : オブジェクトが非アクティブになった時のみ
@@ -78,6 +80,8 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 - Float Name : 指定した名前の Float型に *Float Value* の値をセットします
 
 ### ActiveRelay to Effect
+
+指定した Audio Source の再生状態を変更し、指定したパーティクルシステムの放出状態を変更します。  
 
 - Audio Source For Active : このオブジェクトがアクティブになった時の操作対象の AudioSource
 - Audio Source State For Active : このオブジェクトがアクティブになった時に実行する操作内容
@@ -157,11 +161,72 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 
 ### ActiveRelay to Player Teleport
 
+ローカルプレイヤーを瞬間移動させます。  
+
+- Event Type : 連動させたい条件
+  - Active And Inactive : オブジェクトがアクティブになった時と非アクティブになった時
+  - Active : オブジェクトがアクティブになった時のみ
+  - Inactive : オブジェクトが非アクティブになった時のみ
+- Teleport Target : 瞬間移動先の座標
+- Spawn Orientation : 瞬間移動後の向きの基準
+  - Default : VRChat のデフォルト設定(今のところ Align Player With Spawn Point と一緒です)
+  - Align Player With Spawn Point : プレイヤーの向きが Teleport Target に揃います
+  - Align Room With Spawn Point : プレイヤーのルームスケールの向きが Teleport Target に揃います
+- Lerp On Remote : チェックすると、リモートプレイヤーから見た時に瞬間移動では無く高速移動になります
+- Enable OnDeserialization Bug Fix : チェックすると、瞬間移動処理を1フレーム遅らせます
+
+> [!WARNING]
+> *Enable OnDeserialization Bug Fix* プロパティは、このオブジェクトのアクティブ操作が OnDeserialization() などのネットワークイベント内で実行される場合にチェックしてください。  
+> <https://creators.vrchat.com/worlds/udon/players/player-positions#teleportto>  
+
 ### ActiveRelay to Player Mobility
+
+ローカルプレイヤーの移動関係の設定値を変更します。  
+
+- Event Type : 連動させたい条件
+  - Active And Inactive : オブジェクトがアクティブになった時と非アクティブになった時
+  - Active : オブジェクトがアクティブになった時のみ
+  - Inactive : オブジェクトが非アクティブになった時のみ
+- Set Walk Speed : チェックすると *Walk Speed* の変更を実行対象に含めます
+- Walk Speed : プレイヤーの前後移動の早さ(VRモードでは Run Speed が優先)
+- Set Strafe Speed : チェックすると *Strafe Speed* の変更を実行対象に含めます
+- Strafe Speed : プレイヤーの左右移動の早さ
+- Set Run Speed : チェックすると *Run Speed* の変更を実行対象に含めます
+- Run Speed : プレイヤーのダッシュ移動(VRモードでは前後移動、DTモードでは左Shift を押しながら前後移動した時)の早さ
+- Set Jump Impulse : チェックすると *Jump Impluse* の変更を実行対象に含めます
+- Jump Impulse : プレイヤーのジャンプ力
+- Set Gravity Strength : チェックすると *Gravity Strength* の変更を実行対象に含めます
+- Gravity Strength : プレイヤーに掛かる重力
+- Immobilize : プレイヤーを移動禁止にする
+  - NoChange : 何もしません
+  - Enable : プレイヤーを移動禁止にします
+  - Disable : プレイヤーの移動禁止を解除します
 
 ### ActiveRelay to AvatarScaling
 
+ローカルプレイヤーの Avatar Eye Height を変更します。  
+
+- Event Type : 連動させたい条件
+  - Active And Inactive : オブジェクトがアクティブになった時と非アクティブになった時
+  - Active : オブジェクトがアクティブになった時のみ
+  - Inactive : オブジェクトが非アクティブになった時のみ
+- Set Mode : Eye Height の変更方法
+  - Meters : 直接この値に変更します。単位 [\m]
+  - Multiply : アバターのデフォルトの Eye Height に倍率として掛けます
+- Avatar Eye Height : この値を元に Eye Height を変更します
+
 ### ActiveRelay to Drone
+
+ローカルプレイヤーの VRC ドローンを瞬間移動させます。  
+
+- Event Type : 連動させたい条件
+  - Active And Inactive : オブジェクトがアクティブになった時と非アクティブになった時
+  - Active : オブジェクトがアクティブになった時のみ
+  - Inactive : オブジェクトが非アクティブになった時のみ
+- Teleport Target : ここにオブジェクトがセットされている場合、ローカルプレイヤーのドローンがこの座標に瞬間移動します
+- Lerp On Remote : チェックすると、リモートプレイヤーから見た時に瞬間移動では無く高速移動になります
+- Enable Set Velocity : チェックすると、瞬間移動直後の速度を *Velocity* (ワールド座標)にします
+- Velocity : 瞬間移動直後の速度(ワールド座標)
 
 ### ActiveRelay by Interact
 
@@ -302,7 +367,41 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 
 ### ActiveRelay by PlayerParticleCollision
 
+パーティクルシステムと共にアタッチすると、プレイヤーがパーティクルに接触した時に *Action Type* の内容を実行します。  
+パーティクルシステムの Collision モジュールが有効で、*Send Collision Messages* が有効になっている必要があります。  
+
+- Allowed Player Name List : この配列にセットした displayName のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
+- Game Objects : この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
+- Action Type : オブジェクトのアクティブ操作の実行内容
+  - Toggle Active : そのオブジェクトのアクティブ状態を反転します
+  - Activate : オブジェクトをアクティブにします
+  - Deactivate : オブジェクトを非アクティブにします
+- Accept Player Type : 実行対象にするプレイヤーの種類
+  - All : 接触したのが誰であっても実行する
+  - Owner : このオブジェクトのオーナーの時
+  - Others : 自分以外の誰かの時
+  - Self : 自分自身の時
+
 ### ActiveRelay by DroneTrigger
+
+*Is Trigger* チェックを入れたコライダーと共にアタッチすると、VRC ドローンが *Event Type* で選択したトリガーイベントを発生させた時に *Action Type* の内容を実行します。  
+このオブジェクトは VRC ドローンと衝突できるレイヤーになっている必要があります。  
+
+- Allowed Player Name List : この配列にセットした displayName のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
+- Game Objects : この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
+- Action Type : オブジェクトのアクティブ操作の実行内容
+  - Toggle Active : そのオブジェクトのアクティブ状態を反転します
+  - Activate : オブジェクトをアクティブにします
+  - Deactivate : オブジェクトを非アクティブにします
+- Event Type : 実行対象にするイベントの種類
+  - Drone Enter And Exit : 自分含む誰かのドローンがコライダーに侵入したか侵入状態から離れた時
+  - Drone Enter : 自分含む誰かのドローンがコライダーに侵入した時
+  - Drone Exit : 自分含む誰かのドローンがコライダー侵入状態から離れた時
+- Accept Player Type : 実行対象にするプレイヤーの種類
+  - All : ドローンが誰のものであっても実行する
+  - Owner : ドローンがこのオブジェクトのオーナーのものの時
+  - Others : ドローンが自分以外の誰かのものの時
+  - Self : ドローンが自分のものの時
 
 ### ActiveRelay by Visible
 
@@ -361,3 +460,18 @@ Renderer系(`Mesh Renderer`, `SkinnedMesh Renderer`, `Sprite Renderer`, etc...)�
 > <https://docs.unity3d.com/ja/2021.3/Manual/CollidersOverview.html>  
 
 ### ActiveRelay by ParticleCollision
+
+パーティクルシステムと共にアタッチすると、*Reactive Colliders* にセットしたコライダーと"衝突"した時に *Action Type* の内容を実行します。  
+パーティクルシステムの Collision モジュールが有効で、*Send Collision Messages* が有効になっている必要があります。  
+
+- Allowed Player Name List : この配列にセットした displayName のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
+- Game Objects : この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
+- Action Type : オブジェクトのアクティブ操作の実行内容
+  - Toggle Active : そのオブジェクトのアクティブ状態を反転します
+  - Activate : オブジェクトをアクティブにします
+  - Deactivate : オブジェクトを非アクティブにします
+- Event Type : 実行対象にするイベントの種類
+  - Enter And Exit : 反応対象のコライダーと"衝突"したか衝突状態から離れた時
+  - Enter : 反応対象のコライダーと"衝突"した時
+  - Exit : 反応対象のコライダーとの衝突状態から離れた時
+- Reactive Colliders : この配列にセットしたコライダーが反応対象となります
