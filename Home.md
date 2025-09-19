@@ -9,6 +9,7 @@ Fukuro Udonはみみー作のU#ギミック群おまとめVPMパッケージで�
 - [[Active Relay|Active-Relay]]
 - [[AmbientEffect Assistant|Ambient-Effect-Assistant]]
 - [[Advanced World Settings|Advanced-World-Settings]]
+- [[Better AvatarPedestal|Better-AvatarPedestal]]
 - [[GameObject Celler|GameObject-Celler]]
 - [[Grab SlideDoor|Grab-SlideDoor]]
 - [[Input Flying System|Input-Flying-System]]
