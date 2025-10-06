@@ -1,7 +1,7 @@
 # 概要
 
-オブジェクトにアタッチすることで、そのオブジェクトのアクティブ切り替えに合わせて別オブジェクトのアクティブを切り替えたり、音を鳴らしたり、Animator のパラメーターを書き換えたり、指定したコンポーネントのオンオフをしたりする汎用ギミック集です。  
-オブジェクトのアクティブをオンオフするスイッチギミックと併用することで、スクリプトを書かずに痒いところに手が届くギミックが組めるようになります。  
+オブジェクトにアタッチすることで、そのオブジェクトのアクティブ切り替えに合わせて別オブジェクトのアクティブを切り替えたり、音を鳴らしたり、Animator のパラメーターを書き換えたり、指定したコンポーネントのオンオフをしたりする汎用コンポーネント集です。  
+オブジェクトのアクティブをオンオフするスイッチギミックと併用することで、スクリプトを書かずに機能のちょい足しができるようになります。  
 
 様々なイベントをトリガーにしてオブジェクトのアクティブを切り替える汎用ギミックもあります。
 
@@ -11,8 +11,9 @@
 
 ## パッケージ内容
 
-- ActiveRelay to ファミリー
-- ActiveRelay by ファミリー
+- **ActiveRelay with** ファミリー : アタッチしたオブジェクトのアクティブが切り替わると、選んだコンポーネントに応じた効果がアタッチしたオブジェクトに適用されます。  
+- **ActiveRelay to** ファミリー : アタッチしたオブジェクトのアクティブが切り替わると、選んだコンポーネントに応じた効果が指定したオブジェクト全てに実行されます。  
+- **ActiveRelay by** ファミリー : アタッチしたオブジェクトが選んだコンポーネントに応じた Unity/VRChat イベントを受け取ると、指定したオブジェクト全てのアクティブを切り替えます。  
 
 ## 使い方
 
@@ -21,10 +22,32 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 
 ![activerelayaddcomponent](https://user-images.githubusercontent.com/86596687/196491486-3720587a-243e-4e73-8d65-d80ba13d4ce8.png)
 
-**ActiveRelay to** シリーズは、アタッチしたオブジェクトのアクティブが切り替わると、選んだコンポーネントに応じた効果が実行されます。  
-**ActiveRelay by** シリーズは、アタッチしたオブジェクトが選んだコンポーネントに応じた Unity/VRChat イベントを受け取ると、セットしたオブジェクトのアクティブを切り替えます。  
+### ActiveRelay with Delay
+
+[[ActiveRelay to GameObject|Active-Relay#activerelay-to-gameobject]] から機能を絞った簡易版です。最後にアクティブが切り替わってから指定秒数後にアクティブ状態を反転操作します。  
+オブジェクトを一定時間だけアクティブにしたい時や、定期的にアクティブをトグル切り替えしたい時に使えます。  
+
+- Delay Time To Inactive : オブジェクトが最後にアクティブになってから、ここで指定した時間後に非アクティブにします。0にすると無効になります。(単位 sec)  
+- Delay Time To Active : オブジェクトが最後に非アクティブになってから、ここで指定した時間後にアクティブにします。0にすると無効になります。(単位 sec)  
+
+### ActiveRelay with Return
+
+[[ActiveRelay to Transform|Active-Relay#activerelay-to-transform]] から機能を絞った簡易版です。オブジェクトのアクティブが切り替わった際、Transform の指定の項目を初期値に戻します。  
+VRCObjectPool の同期オブジェクトなど、リターン処理が上手くいかないオブジェクトへの補助として使えます。  
+
+- Event Type : 連動させたい条件
+  - Active And Inactive : オブジェクトがアクティブになった時と非アクティブになった時
+  - Active : オブジェクトがアクティブになった時のみ
+  - Inactive : オブジェクトが非アクティブになった時のみ
+- Change Property : Transform のどの項目を初期化させるか。デフォルトは Position と Rotation が有効
+- Position : 位置
+- Rotation : 向き
+- Scale : 大きさ
+- Relative To : 初期値をワールド座標で扱うかローカル座標で扱うか
 
 ### ActiveRelay to GameObject
+
+オブジェクトのアクティブを切り替えます。  
 
 - Event Type : 連動させたい条件
   - Active And Inactive : オブジェクトがアクティブになった時と非アクティブになった時
@@ -33,8 +56,11 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 - GameObjects : この配列にセットしたゲームオブジェクトは、このゲームオブジェクトがアクティブになった時にアクティブに、非アクティブになった時に非アクティブになります
 - Invert : 動作を反転します(このオブジェクトがアクティブになった時に配列のゲームオブジェクトを非アクティブに、非アクティブになった時にアクティブにします)
 - Delay Time : 動作を指定秒数だけ遅延させます。0なら無効(従来通り遅延無し動作)
+- Delay Latest Only : 遅延動作を有効にしている場合、最後にアクティブが切り替わってからのみ実行するようにします
 
 ### ActiveRelay to Transform
+
+オブジェクトの Transform を操作します。  
 
 - Event Type : 連動させたい条件
   - Active And Inactive : オブジェクトがアクティブになった時と非アクティブになった時
@@ -42,13 +68,15 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
   - Inactive : オブジェクトが非アクティブになった時のみ
 - Transforms : この配列にセットしたゲームオブジェクトの Transform は、このオブジェクトのアクティブ(activeInHierarchy)が反転した時に指定した値に移動・回転・拡縮します
 - Change Property : Transform のどの項目を連動させるか。デフォルトは Position と Rotation が有効
-- Position : 移動先になる位置
-- Rotation : 回転後の向き
-- Scale : 拡縮後の大きさ
+- Position : 位置
+- Rotation : 向き
+- Scale : 大きさ
 - Relative To : Position, Rotation, Scale の値をワールド座標で適用するかローカル座標で適用するか
-- Reference Transform : ここにオブジェクトがセットされている場合、 Position, Rotation, Scale の値はセットされたオブジェクト(Transform)の値が使われます
+- Reference Transform : ここにオブジェクトがセットされている場合、 Position, Rotation, Scale の値はセットされたオブジェクトの Transform の値が使われます
 
 ### ActiveRelay to Component
+
+コンポーネントの有効無効を切り替えます。一部コンポーネントは、そのコンポーネントが持つパラメーターのほうを操作します。  
 
 - Event Type : 連動させたい条件
   - Active And Inactive : オブジェクトがアクティブになった時と非アクティブになった時
@@ -81,7 +109,7 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 
 ### ActiveRelay to Effect
 
-指定した Audio Source の再生状態を変更し、指定したパーティクルシステムの放出状態を変更します。  
+指定した AudioSource の再生状態を変更し、指定した ParticleSystem の放出状態を変更します。  
 
 - Audio Source For Active : このオブジェクトがアクティブになった時の操作対象の AudioSource
 - Audio Source State For Active : このオブジェクトがアクティブになった時に実行する操作内容
@@ -112,6 +140,8 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 
 ### ActiveRelay to UdonBehaviour
 
+指定した UdonBehaviour へ指名したネットワークイベントを送信します。  
+
 - Network Target : ネットワークイベントとして実行する対象
   - All : 自分自身を含めた全員に *SendCustomNetworkEvent* として実行します
   - Owner : それぞれの UdonBehaviour のオーナーに向けて、 *SendCustomNetworkEvent* として実行します
@@ -125,6 +155,8 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 
 ### ActiveRelay to VRCComponent
 
+各種 VRChat 固有コンポーネントが持つパラメーターを操作します。  
+
 - Event Type : 連動させたい条件
   - Active And Inactive : オブジェクトがアクティブになった時と非アクティブになった時
   - Active : オブジェクトがアクティブになった時のみ
@@ -136,6 +168,8 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 - Invert : 動作を反転します
 
 ### ActiveRelay to ObjectSync
+
+`VRC Object Sync` と [[`Manual ObjectSync`|Manual-ObjectSync]] のパラメーターを操作したり、リスポーンを実行させられます。  
 
 - Event Type : 連動させたい条件
   - Active And Inactive : オブジェクトがアクティブになった時と非アクティブになった時
@@ -157,7 +191,7 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
   - Invert : 配列にある全てに対し、オブジェクトが非アクティブになった時に Respawn() を実行します。この動作は同期します
 
 > [!WARNING]
-> このコンポーネントは同期が絡むため、高頻度で切り替わらないよう、使い方に気を付けてください。  
+> このコンポーネントは同期が絡むため、高頻度で切り替わらないよう、使い方に気を付けてください。誰か一人が実行するだけで反映されます。  
 
 ### ActiveRelay to Player Teleport
 
@@ -204,7 +238,7 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 
 ### ActiveRelay to AvatarScaling
 
-ローカルプレイヤーの Avatar Eye Height を変更します。  
+ローカルプレイヤーのアバター身長(Avatar Eye Height)を変更します。  
 
 - Event Type : 連動させたい条件
   - Active And Inactive : オブジェクトがアクティブになった時と非アクティブになった時
@@ -269,7 +303,7 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
   - PickupUseDown : ピックアップ中に Use (マウスなら左クリック、VRコントローラーならトリガー)した時
   - PickupUseUp : ピックアップ中の Use (マウスなら左クリック、VRコントローラーならトリガー)をやめた時
   - Drop : ピックアップをやめた時
-- Local Only : チェックすると、Synchronization Method が同期モードでもアクティブ状態の同期を反映しなくなります
+- Local Only : チェックすると、Synchronization Method が同期モードでもアクティブ状態を同期しなくなります
 
 ### ActiveRelay by Station
 
