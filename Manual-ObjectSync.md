@@ -1,8 +1,12 @@
 # 概要
 
-`VRC Object Sync` コンポーネントはアタッチするだけでいい感じに同期してくれますが、 *ContinuousSync(連続同期)* のため、 *ManualSync(手動同期)* の Udon コンポーネントと相性が悪い事が知られています。  
-これは *ManualSync* な `VRC Object Sync` として置き換える事を目指したU#コンポーネントで、オブジェクトにアタッチするだけでTransformの位置、回転、スケールの変更が自動的に同期されるようになります。  
-Transformの変更はオブジェクトのオーナーの元でチェックされ、Transformに変更があった時だけ非オーナーに同期が走るようになっています。もちろんLater-joinerにも同期します。
+Manual ObjectSync は、より軽量な [`VRC Object Sync`](https://creators.vrchat.com/worlds/components/vrc_objectsync) として置き換える事を目指した U# コンポーネントです。  
+`VRC Object Sync` コンポーネントはアタッチするだけでいい感じに同期してくれますが、内部的に *ContinuousSync(連続同期)* で通信しているうえ、不動(Sleep)状態だと同期も同じオブジェクトにある Udon ごと停止します。  
+`Manual ObjectSync` は名前の由来にもなっている *ManualSync* モードで同期するため、*ManualSync* 同期の他の Udon コンポーネントと共存可能です。  
+オブジェクトにアタッチするだけで Transform の位置、回転、スケールの変更が自動的に同期されるようになります。Transform の変更はオブジェクトのオーナーの元でチェックされ、Transform に変更があった時だけ非オーナーに同期が走るようになっています。もちろん Later-joiner にも同期します。  
+ピックアップオブジェクトに付ける場合、ピックアップ中はピックアップしているプレイヤーの手ボーンに追従する仕組みのため、`VRC Object Sync` のような位置ズレも起きません。  
+
+Manual ObjectSync を補助するコンポーネントもいくつか用意しています。  
 
 ## 導入手順
 
@@ -60,7 +64,7 @@ Transformの変更はオブジェクトのオーナーの元でチェックさ�
 
 ### 音声の再生状態同期コンポーネント
 
-`Audio Play Sync` は Transform ではなく、音声の再生時間と状態を同期するものです。  
+`Audio Play Sync` は、Transform ではなく音声の再生時間と状態を同期するコンポーネントです。  
 `Audio Source` が付いているオブジェクトに「Add Comppnent」から`Audio Play Sync` を検索してアタッチしてください。このオブジェクトのオーナーが周期的に再生時間と状態を確認し、同期します。  
 仕様上、再生開始/終了 のタイミングを完全に同期するものではありません。主に Later-joiner に再生時間を同期するためのコンポーネントとなります。
 *Sync Volume* にチェックを入れると、音量も同期できるようになります。  
