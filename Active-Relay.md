@@ -82,7 +82,7 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
   - Active And Inactive : オブジェクトがアクティブになった時と非アクティブになった時
   - Active : オブジェクトがアクティブになった時のみ
   - Inactive : オブジェクトが非アクティブになった時のみ
-- Components : この配列にセットしたコンポーネントのうち下表にあるものは、このオブジェクトのアクティブ(activeInHierarchy)が反転した時に表記の動作をします。Udonの制約により汎用化が難しかったため需要の高そうなもののみ。表記にないコンポーネントは要望があれば追加実装します。  
+- Components : この配列にセットしたコンポーネントのうち下表にあるものは、このオブジェクトのアクティブ(activeInHierarchy)が反転した時に表記の動作をします。Udon の制約により汎用化が難しかったため需要の高そうなもののみ。表記にないコンポーネントは要望があれば追加実装します。  
   - *** Collider : オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
   - *** Renderer : オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
   - *** Constraint : オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
@@ -91,6 +91,11 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
   - Animator : オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
   - Occlusion Portal : オブジェクトがアクティブになった時に *Open* を**無効**に、非アクティブになった時に**有効**にします
   - CanvasGroup : オブジェクトがアクティブになった時に *interactable* を有効に、非アクティブになった時に無効にします
+  - UdonBehaviour : オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
+  - UdonSharpBehaviour : (UdonSharpBehaviour を継承しているコンポーネント、いわゆる U# スクリプトです)オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
+  - VRC *** Constraint : オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
+  - VRC Physbone : オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
+  - VRC Contact Sender/Receiver : オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
 - Invert : 動作を反転します(このオブジェクトがアクティブになった時に配列のコンポーネントを無効に、非アクティブになった時に有効にします)
 
 ### ActiveRelay to Animator
@@ -193,6 +198,18 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
 > [!WARNING]
 > このコンポーネントは同期が絡むため、高頻度で切り替わらないよう、使い方に気を付けてください。誰か一人が実行するだけで反映されます。  
 
+### ActiveRelay to Physbone
+
+ワールドに置いた `VRC Phys Bone` の Grab, Pose 状態を解除します。
+
+- Event Type : 連動させたい条件
+  - Active And Inactive : オブジェクトがアクティブになった時と非アクティブになった時
+  - Active : オブジェクトがアクティブになった時のみ
+  - Inactive : オブジェクトが非アクティブになった時のみ
+- Physbones : この配列にセットした `VRC Phys Bone` は、このオブジェクトのアクティブ(activeInHierarchy)が反転した時に以下の動作をします
+- Release Grab : 掴み状態を強制解除します。この動作はグローバルです
+- Release Pose : 固定状態を強制解除します。この動作はグローバルです
+
 ### ActiveRelay to Player Teleport
 
 ローカルプレイヤーを瞬間移動させます。  
@@ -276,14 +293,14 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
 - Allowed Player Name List : この配列にセットした displayName のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
 - Game Objects : この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
 - Action Type : オブジェクトのアクティブ操作の実行内容
-  - Toggle Active : そのオブジェクトのアクティブ状態を反転します
+  - Toggle Active : それぞれのオブジェクトのアクティブ状態を反転します
   - Activate : オブジェクトをアクティブにします
   - Deactivate : オブジェクトを非アクティブにします
 - Local Only : チェックすると、Synchronization Method が同期モードでもアクティブ状態の同期を反映しなくなります
 
 ### ActiveRelay by Pickup
 
-`VRCPickup` コンポーネントと共にアタッチすると、 *Event Type* で選択したピックアップ系イベントをトリガーに *Action Type* の内容を実行します。  
+`VRCPickup` コンポーネントと共にアタッチすると、*Event Type* で選択したピックアップ系イベントをトリガーに *Action Type* の内容を実行します。  
 
 > [!IMPORTANT]
 > アクティブ切り替え操作に同期が不要な場合(ローカルギミックとして使いたい場合)は、 **Synchronization Method** を *None* にしてください。  
@@ -295,7 +312,7 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
 - Allowed Player Name List : この配列にセットした displayName のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
 - Game Objects : この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
 - Action Type : オブジェクトのアクティブ操作の実行内容
-  - Toggle Active : そのオブジェクトのアクティブ状態を反転します
+  - Toggle Active : それぞれのオブジェクトのアクティブ状態を反転します
   - Activate : オブジェクトをアクティブにします
   - Deactivate : オブジェクトを非アクティブにします
 - Event Type : 実行条件
@@ -307,12 +324,12 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
 
 ### ActiveRelay by Station
 
-`VRCStation` コンポーネントと共にアタッチすると、 *Event Type* で選択した Station系(いわゆる Sit)イベントをトリガーに *Action Type* の内容を実行します。  
+`VRCStation` コンポーネントと共にアタッチすると、*Event Type* で選択した Station系(いわゆる Sit)イベントをトリガーに *Action Type* の内容を実行します。  
 
 - Allowed Player Name List : この配列にセットした displayName 名のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
 - Game Objects : この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
 - Action Type : オブジェクトのアクティブ操作の実行内容
-  - Toggle Active : そのオブジェクトのアクティブ状態を反転します
+  - Toggle Active : それぞれのオブジェクトのアクティブ状態を反転します
   - Activate : オブジェクトをアクティブにします
   - Deactivate : オブジェクトを非アクティブにします
 - Event Type : 実行対象にするイベントの種類
@@ -325,6 +342,55 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
   - Others : 自分以外の誰かの時
   - Self : 自分自身の時
 
+### ActiveRelay by Physbone
+
+`VRC Physbone` コンポーネントと共にアタッチすると、*Event Type* で選択したイベントをトリガーに *Action Type* の内容を実行します。  
+
+- Allowed Player Name List : この配列にセットした displayName 名のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
+- Game Objects : この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
+- Action Type : オブジェクトのアクティブ操作の実行内容
+  - Toggle Active : それぞれのオブジェクトのアクティブ状態を反転します
+  - Activate : オブジェクトをアクティブにします
+  - Deactivate : オブジェクトを非アクティブにします
+- Event Type : 実行対象にするイベントの種類
+  - Physbone Grab And Release : 誰かがこの Physbone を握ったか離した時
+  - Physbone Grab :  誰かがこの Physbone を握った時
+  - Physbone Release :  誰かがこの Physbone を離した時
+  - Physbone Pose And Unpose :  誰かがこの Physbone を固定したか固定解除した時
+  - Physbone Pose : 誰かがこの Physbone を固定した時
+  - Physbone Unpose : 誰かがこの Physbone を固定解除した時
+- Accept Player Type : 実行対象にするプレイヤーの種類
+  - All : 握った/固定したのが誰であっても実行する
+  - Owner : このオブジェクトのオーナーの時
+  - Others : 自分以外の誰かの時
+  - Self : 自分自身の時
+
+### ActiveRelay by Contact
+
+`VRC Contact Receiver` コンポーネントと共にアタッチすると、*Event Type* で選択したイベントをトリガーに *Action Type* の内容を実行します。  
+接触してきた `VRC Contact Sender` がアバターのものの場合は、そのアバターの操者プレイヤーを元に実行判断します。ワールドのものの場合はローカルプレイヤーとして実行判断します。  
+
+- Allowed Player Name List : 接触してきたコンタクトセンダーの持ち主が、この配列にセットした displayName 名のプレイヤーである場合のみ実行できるようになります。配列 Size が0の時は制限されません
+- Game Objects : この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
+- Action Type : オブジェクトのアクティブ操作の実行内容
+  - Toggle Active : それぞれのオブジェクトのアクティブ状態を反転します
+  - Activate : オブジェクトをアクティブにします
+  - Deactivate : オブジェクトを非アクティブにします
+- Event Type : 実行対象にするイベントの種類
+  - Enter And Exit : コンタクトセンダーと"接触"したか接触状態から離れた時
+  - Enter : コンタクトセンダーと"接触"した時
+  - Exit : コンタクトセンダーとの接触状態から離れた時
+- Accept Player Type : 実行対象にするプレイヤーの種類
+  - All : 接触してきたコンタクトセンダーが誰のものであっても実行する
+  - Owner : 接触してきたコンタクトセンダーがこのオブジェクトのオーナーのものの時 (この項目を使う機会は少ないと思います)
+  - Others : 接触してきたコンタクトセンダーが自分以外の誰かのものの時
+  - Self : 接触してきたコンタクトセンダーが自分のものの時
+- Min Velociry : この速度以上でコンタクトセンダーが"接触"した時のみ実行します。接触状態から離れる時には影響しません
+
+> [!IMPORTANT]
+> コンタクトレシーバーでできる制限はコンタクトレシーバーで設定してください。詳細は以下  
+> <https://vrc-beta-docs.netlify.app/common-components/contacts/>  
+
 ### ActiveRelay by Join Leave
 
 プレイヤーがインスタンスに参加または退室(*Event Type* で選択)した時に *Action Type* の内容を実行します。  
@@ -332,7 +398,7 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
 - Allowed Player Name List : この配列にセットした displayName 名のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
 - Game Objects : この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
 - Action Type : オブジェクトのアクティブ操作の実行内容
-  - Toggle Active : そのオブジェクトのアクティブ状態を反転します
+  - Toggle Active : それぞれのオブジェクトのアクティブ状態を反転します
   - Activate : オブジェクトをアクティブにします
   - Deactivate : オブジェクトを非アクティブにします
 - Event Type : 実行対象にするイベントの種類
@@ -352,7 +418,7 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
 - Allowed Player Name List : この配列にセットした displayName のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
 - Game Objects : この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
 - Action Type : オブジェクトのアクティブ操作の実行内容
-  - Toggle Active : そのオブジェクトのアクティブ状態を反転します
+  - Toggle Active : それぞれのオブジェクトのアクティブ状態を反転します
   - Activate : オブジェクトをアクティブにします
   - Deactivate : オブジェクトを非アクティブにします
 - Local Only : チェックすると、自分自身がリスポーンした時だけ実行します。デフォルト有効
@@ -365,7 +431,7 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
 - Allowed Player Name List : この配列にセットした displayName のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
 - Game Objects : この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
 - Action Type : オブジェクトのアクティブ操作の実行内容
-  - Toggle Active : そのオブジェクトのアクティブ状態を反転します
+  - Toggle Active : それぞれのオブジェクトのアクティブ状態を反転します
   - Activate : オブジェクトをアクティブにします
   - Deactivate : オブジェクトを非アクティブにします
 - Event Type : 実行対象にするイベントの種類
@@ -386,7 +452,7 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
 - Allowed Player Name List : この配列にセットした displayName のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
 - Game Objects : この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
 - Action Type : オブジェクトのアクティブ操作の実行内容
-  - Toggle Active : そのオブジェクトのアクティブ状態を反転します
+  - Toggle Active : それぞれのオブジェクトのアクティブ状態を反転します
   - Activate : オブジェクトをアクティブにします
   - Deactivate : オブジェクトを非アクティブにします
 - Event Type : 実行対象にするイベントの種類
@@ -407,7 +473,7 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
 - Allowed Player Name List : この配列にセットした displayName のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
 - Game Objects : この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
 - Action Type : オブジェクトのアクティブ操作の実行内容
-  - Toggle Active : そのオブジェクトのアクティブ状態を反転します
+  - Toggle Active : それぞれのオブジェクトのアクティブ状態を反転します
   - Activate : オブジェクトをアクティブにします
   - Deactivate : オブジェクトを非アクティブにします
 - Accept Player Type : 実行対象にするプレイヤーの種類
@@ -424,7 +490,7 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
 - Allowed Player Name List : この配列にセットした displayName のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
 - Game Objects : この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
 - Action Type : オブジェクトのアクティブ操作の実行内容
-  - Toggle Active : そのオブジェクトのアクティブ状態を反転します
+  - Toggle Active : それぞれのオブジェクトのアクティブ状態を反転します
   - Activate : オブジェクトをアクティブにします
   - Deactivate : オブジェクトを非アクティブにします
 - Event Type : 実行対象にするイベントの種類
@@ -445,7 +511,7 @@ Renderer系(`Mesh Renderer`, `SkinnedMesh Renderer`, `Sprite Renderer`, etc...)�
 - Allowed Player Name List : この配列にセットした displayName のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
 - Game Objects : この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
 - Action Type : オブジェクトのアクティブ操作の実行内容
-  - Toggle Active : そのオブジェクトのアクティブ状態を反転します
+  - Toggle Active : それぞれのオブジェクトのアクティブ状態を反転します
   - Activate : オブジェクトをアクティブにします
   - Deactivate : オブジェクトを非アクティブにします
 - Event Type : 実行条件
@@ -460,7 +526,7 @@ Renderer系(`Mesh Renderer`, `SkinnedMesh Renderer`, `Sprite Renderer`, etc...)�
 - Allowed Player Name List : この配列にセットした displayName のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
 - Game Objects : この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
 - Action Type : オブジェクトのアクティブ操作の実行内容
-  - Toggle Active : そのオブジェクトのアクティブ状態を反転します
+  - Toggle Active : それぞれのオブジェクトのアクティブ状態を反転します
   - Activate : オブジェクトをアクティブにします
   - Deactivate : オブジェクトを非アクティブにします
 - Event Type : 実行対象にするイベントの種類
@@ -480,7 +546,7 @@ Renderer系(`Mesh Renderer`, `SkinnedMesh Renderer`, `Sprite Renderer`, etc...)�
 - Allowed Player Name List : この配列にセットした displayName のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
 - Game Objects : この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
 - Action Type : オブジェクトのアクティブ操作の実行内容
-  - Toggle Active : そのオブジェクトのアクティブ状態を反転します
+  - Toggle Active : それぞれのオブジェクトのアクティブ状態を反転します
   - Activate : オブジェクトをアクティブにします
   - Deactivate : オブジェクトを非アクティブにします
 - Event Type : 実行対象にするイベントの種類
@@ -501,7 +567,7 @@ Renderer系(`Mesh Renderer`, `SkinnedMesh Renderer`, `Sprite Renderer`, etc...)�
 - Allowed Player Name List : この配列にセットした displayName のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
 - Game Objects : この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
 - Action Type : オブジェクトのアクティブ操作の実行内容
-  - Toggle Active : そのオブジェクトのアクティブ状態を反転します
+  - Toggle Active : それぞれのオブジェクトのアクティブ状態を反転します
   - Activate : オブジェクトをアクティブにします
   - Deactivate : オブジェクトを非アクティブにします
 - Event Type : 実行対象にするイベントの種類
