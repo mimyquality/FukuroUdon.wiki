@@ -27,18 +27,18 @@ ActiveRelay を付けたいオブジェクトを Hierarchy から選択し、「
 [[ActiveRelay to GameObject|Active-Relay#activerelay-to-gameobject]] から機能を絞った簡易版です。最後にアクティブが切り替わってから指定秒数後にアクティブ状態を反転操作します。  
 オブジェクトを一定時間だけアクティブにしたい時や、定期的にアクティブをトグル切り替えしたい時に使えます。  
 
-- Delay Time To Inactive : オブジェクトが最後にアクティブになってから、ここで指定した時間後に非アクティブにします。0にすると無効になります。(単位 sec)  
-- Delay Time To Active : オブジェクトが最後に非アクティブになってから、ここで指定した時間後にアクティブにします。0にすると無効になります。(単位 sec)  
+- Delay Time To Inactive : このオブジェクトが最後にアクティブになってから、ここで指定した時間後に非アクティブにします。0にすると無効になります。(単位 sec)  
+- Delay Time To Active : このオブジェクトが最後に非アクティブになってから、ここで指定した時間後にアクティブにします。0にすると無効になります。(単位 sec)  
 
 ### ActiveRelay with Return
 
-[[ActiveRelay to Transform|Active-Relay#activerelay-to-transform]] から機能を絞った簡易版です。オブジェクトのアクティブが切り替わった際、Transform の指定の項目を初期値に戻します。  
+[[ActiveRelay to Transform|Active-Relay#activerelay-to-transform]] から機能を絞った簡易版です。このオブジェクトのアクティブが切り替わった際、Transform の指定の項目を初期値に戻します。  
 VRCObjectPool の同期オブジェクトなど、リターン処理が上手くいかないオブジェクトへの補助として使えます。  
 
 - Event Type : 連動させたい条件
-  - Active And Inactive : オブジェクトがアクティブになった時と非アクティブになった時
-  - Active : オブジェクトがアクティブになった時のみ
-  - Inactive : オブジェクトが非アクティブになった時のみ
+  - Active And Inactive : このオブジェクトがアクティブになった時と非アクティブになった時
+  - Active : このオブジェクトがアクティブになった時のみ
+  - Inactive : このオブジェクトが非アクティブになった時のみ
 - Change Property : Transform のどの項目を初期化させるか。デフォルトは Position と Rotation が有効
 - Position : 位置
 - Rotation : 向き
@@ -50,9 +50,9 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
 オブジェクトのアクティブを切り替えます。  
 
 - Event Type : 連動させたい条件
-  - Active And Inactive : オブジェクトがアクティブになった時と非アクティブになった時
-  - Active : オブジェクトがアクティブになった時のみ
-  - Inactive : オブジェクトが非アクティブになった時のみ
+  - Active And Inactive : このオブジェクトがアクティブになった時と非アクティブになった時
+  - Active : このオブジェクトがアクティブになった時のみ
+  - Inactive : このオブジェクトが非アクティブになった時のみ
 - GameObjects : この配列にセットしたゲームオブジェクトは、このゲームオブジェクトがアクティブになった時にアクティブに、非アクティブになった時に非アクティブになります
 - Invert : 動作を反転します(このオブジェクトがアクティブになった時に配列のゲームオブジェクトを非アクティブに、非アクティブになった時にアクティブにします)
 - Delay Time : 動作を指定秒数だけ遅延させます。0なら無効(従来通り遅延無し動作)
@@ -63,9 +63,9 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
 オブジェクトの Transform を操作します。  
 
 - Event Type : 連動させたい条件
-  - Active And Inactive : オブジェクトがアクティブになった時と非アクティブになった時
-  - Active : オブジェクトがアクティブになった時のみ
-  - Inactive : オブジェクトが非アクティブになった時のみ
+  - Active And Inactive : このオブジェクトがアクティブになった時と非アクティブになった時
+  - Active : このオブジェクトがアクティブになった時のみ
+  - Inactive : このオブジェクトが非アクティブになった時のみ
 - Transforms : この配列にセットしたゲームオブジェクトの Transform は、このオブジェクトのアクティブ(activeInHierarchy)が反転した時に指定した値に移動・回転・拡縮します
 - Change Property : Transform のどの項目を連動させるか。デフォルトは Position と Rotation が有効
 - Position : 位置
@@ -79,23 +79,26 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
 コンポーネントの有効無効を切り替えます。一部コンポーネントは、そのコンポーネントが持つパラメーターのほうを操作します。  
 
 - Event Type : 連動させたい条件
-  - Active And Inactive : オブジェクトがアクティブになった時と非アクティブになった時
-  - Active : オブジェクトがアクティブになった時のみ
-  - Inactive : オブジェクトが非アクティブになった時のみ
+  - Active And Inactive : このオブジェクトがアクティブになった時と非アクティブになった時
+  - Active : このオブジェクトがアクティブになった時のみ
+  - Inactive : このオブジェクトが非アクティブになった時のみ
 - Components : この配列にセットしたコンポーネントのうち下表にあるものは、このオブジェクトのアクティブ(activeInHierarchy)が反転した時に表記の動作をします。Udon の制約により汎用化が難しかったため需要の高そうなもののみ。表記にないコンポーネントは要望があれば追加実装します。  
-  - *** Collider : オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
-  - *** Renderer : オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
-  - *** Constraint : オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
-  - Light : オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
-  - Camera : オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
-  - Animator : オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
-  - Occlusion Portal : オブジェクトがアクティブになった時に *Open* を**無効**に、非アクティブになった時に**有効**にします
-  - CanvasGroup : オブジェクトがアクティブになった時に *interactable* を有効に、非アクティブになった時に無効にします
-  - UdonBehaviour : オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
-  - UdonSharpBehaviour : (UdonSharpBehaviour を継承しているコンポーネント、いわゆる U# スクリプトです)オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
-  - VRC *** Constraint : オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
-  - VRC Physbone : オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
-  - VRC Contact Sender/Receiver : オブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
+  - *** Collider : このオブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
+  - *** Renderer : このオブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
+  - *** Constraint : このオブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
+  - Audio Source :  このオブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
+  - Audio *** Filter : このオブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
+  - Audio Reverb Zone : このオブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
+  - Light : このオブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
+  - Camera : このオブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
+  - Animator : このオブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
+  - Occlusion Portal : このオブジェクトがアクティブになった時に *Open* を**無効**に、非アクティブになった時に**有効**にします
+  - CanvasGroup : このオブジェクトがアクティブになった時に *interactable* を有効に、非アクティブになった時に無効にします
+  - UdonBehaviour : このオブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
+  - UdonSharpBehaviour : (UdonSharpBehaviour を継承しているコンポーネント、いわゆる U# スクリプトです)このオブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
+  - VRC *** Constraint : このオブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
+  - VRC Physbone : このオブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
+  - VRC Contact Sender/Receiver : このオブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
 - Invert : 動作を反転します(このオブジェクトがアクティブになった時に配列のコンポーネントを無効に、非アクティブになった時に有効にします)
 
 ### ActiveRelay to Animator
@@ -103,10 +106,10 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
 指定した Animator が持つパラメーターを書き換えます。  
 
 - Event Type : 連動させたい条件
-  - Active : オブジェクトがアクティブになった時のみ
-  - Inactive : オブジェクトが非アクティブになった時のみ
-  - Active And Inactive : オブジェクトがアクティブになった時と非アクティブになった時
-- Animator : パラメーターをセットする Animator
+  - Active : このオブジェクトがアクティブになった時のみ
+  - Inactive : このオブジェクトが非アクティブになった時のみ
+  - Active And Inactive : このオブジェクトがアクティブになった時と非アクティブになった時
+- Animator : パラメーターを書き換える Animator
 - Trigger Name : 指定した名前の Trigger型に true をセットします
 - Bool Name : 指定した名前の Bool型に *Bool Value* の値をセットします
 - Int Name : 指定した名前の Int型に *Int Value* の値をセットします
@@ -128,7 +131,7 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
   - No Change : 何もしません。Emit For Active だけ使いたい時用
   - Enable : Emission モジュールを有効にします
   - Disable : Emission モジュールを無効にします
-- Emit For Active : オブジェクトがアクティブになった時に放出するパーティクルの数
+- Emit For Active : このオブジェクトがアクティブになった時に放出するパーティクルの数
 - Audio Source For Inactive : このオブジェクトが非アクティブになった時の操作対象の AudioSource
 - Audio Source State For Inactive : このオブジェクトが非アクティブになった時に実行する操作内容
   - NoC hange : 何もしません。Sound For Inactive だけ使いたい時用
@@ -141,7 +144,7 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
   - No Change : 何もしません。Emit For Inactive だけ使いたい時用
   - Enable : Emission モジュールを有効にします
   - Disable : Emission モジュールを無効にします
-- Emit For Inactive : オブジェクトが非アクティブになった時に放出するパーティクルの数
+- Emit For Inactive : このオブジェクトが非アクティブになった時に放出するパーティクルの数
 
 ### ActiveRelay to UdonBehaviour
 
@@ -152,8 +155,8 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
   - Owner : それぞれの UdonBehaviour のオーナーに向けて、 *SendCustomNetworkEvent* として実行します
   - Others : 自分を除く全員に *SendCustomNetworkEvent* として実行します
   - Self : 自分自身に対してのみ、*SendCustomEvent* として実行します
-- Udon Behaviour For Active : オブジェクトがアクティブになった時に、配列にある UdonBehaviour 全てに対し *SendCustomEvent( Custom Event Name For Active )* を実行します
-- Udon Behaviour For Inactive : オブジェクトが非アクティブになった時に、配列にある UdonBehaviour 全てに対し *SendCustomEvent( Custom Event Name For Inactive )* を実行します
+- Udon Behaviour For Active : このオブジェクトがアクティブになった時に、配列にある UdonBehaviour 全てに対し *SendCustomEvent( Custom Event Name For Active )* を実行します
+- Udon Behaviour For Inactive : このオブジェクトが非アクティブになった時に、配列にある UdonBehaviour 全てに対し *SendCustomEvent( Custom Event Name For Inactive )* を実行します
 
 > [!WARNING]
 > このコンポーネントがグローバルにアクティブ操作される場合、NetworkTarget の設定は慎重にしてください。インスタンスにいる人数回分、一気に実行される可能性があります。  
@@ -163,13 +166,13 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
 各種 VRChat 固有コンポーネントが持つパラメーターを操作します。  
 
 - Event Type : 連動させたい条件
-  - Active And Inactive : オブジェクトがアクティブになった時と非アクティブになった時
-  - Active : オブジェクトがアクティブになった時のみ
-  - Inactive : オブジェクトが非アクティブになった時のみ
-- Avatar Pedestals : 配列にある `VRC Avatar Pedestal` 全てに対し、オブジェクトがアクティブになった時に *Change Avatar On Use* を有効に、非アクティブになった時に無効にします
-- Pickups : 配列にある `VRC Pickup` 全てに対し、オブジェクトがアクティブになった時に *pickupable* を有効に、非アクティブになった時に無効にします
-- Stations : 配列にある `VRC Station` 全てに対し、オブジェクトがアクティブになった時に *Disable Station Exit* を有効に、非アクティブになった時に無効にします
-- UdonBehaviour : 配列にある `Udon Behaviour` 全てに対し、オブジェクトがアクティブになった時に *Disable Interactive* を有効(つまりインタラクト不可)に、非アクティブになった時に無効(つまりインタラクト可能)にします
+  - Active And Inactive : このオブジェクトがアクティブになった時と非アクティブになった時
+  - Active : このオブジェクトがアクティブになった時のみ
+  - Inactive : このオブジェクトが非アクティブになった時のみ
+- Avatar Pedestals : 配列にある `VRC Avatar Pedestal` 全てに対し、このオブジェクトがアクティブになった時に *Change Avatar On Use* を有効に、非アクティブになった時に無効にします
+- Pickups : 配列にある `VRC Pickup` 全てに対し、このオブジェクトがアクティブになった時に *pickupable* を有効に、非アクティブになった時に無効にします
+- Stations : 配列にある `VRC Station` 全てに対し、このオブジェクトがアクティブになった時に *Disable Station Exit* を有効に、非アクティブになった時に無効にします
+- UdonBehaviour : 配列にある `Udon Behaviour` 全てに対し、このオブジェクトがアクティブになった時に *Disable Interactive* を有効(つまりインタラクト不可)に、非アクティブになった時に無効(つまりインタラクト可能)にします
 - Invert : 動作を反転します
 
 ### ActiveRelay to ObjectSync
@@ -177,23 +180,23 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
 `VRC Object Sync` と [[`Manual ObjectSync`|Manual-ObjectSync]] のパラメーターを操作したり、リスポーンを実行させられます。  
 
 - Event Type : 連動させたい条件
-  - Active And Inactive : オブジェクトがアクティブになった時と非アクティブになった時
-  - Active : オブジェクトがアクティブになった時のみ
-  - Inactive : オブジェクトが非アクティブになった時のみ
+  - Active And Inactive : このオブジェクトがアクティブになった時と非アクティブになった時
+  - Active : このオブジェクトがアクティブになった時のみ
+  - Inactive : このオブジェクトが非アクティブになった時のみ
 - VRC Object Syncs : この配列にセットした `VRC Object Sync` は、このオブジェクトのアクティブ(activeInHierarchy)が反転した時に以下の動作をします
 - Manual Object Syncs : この配列にセットした `Manual Object Sync` は、このオブジェクトのアクティブ(activeInHierarchy)が反転した時に以下の動作をします
 - Is Kinematic
   - NoChange : 何もしません
-  - Normal : 配列にある全てに対し、オブジェクトがアクティブになった時に *Is Kinematic* を有効に、非アクティブになった時に無効にします。この動作は同期します
-  - Invert : 配列にある全てに対し、オブジェクトがアクティブになった時に *Is Kinematic* を無効に、非アクティブになった時に有効にします。この動作は同期します
+  - Normal : 配列にある全てに対し、このオブジェクトがアクティブになった時に *Is Kinematic* を有効に、非アクティブになった時に無効にします。この動作は同期します
+  - Invert : 配列にある全てに対し、このオブジェクトがアクティブになった時に *Is Kinematic* を無効に、非アクティブになった時に有効にします。この動作は同期します
 - Use Gravity
   - NoChange : 何もしません
-  - Normal : 配列にある全てに対し、オブジェクトがアクティブになった時に *Use Gravity* を有効に、非アクティブになった時に無効にします。この動作は同期します
-  - Invert : 配列にある全てに対し、オブジェクトがアクティブになった時に *Use Gravity* を無効に、非アクティブになった時に有効にします。この動作は同期します
+  - Normal : 配列にある全てに対し、このオブジェクトがアクティブになった時に *Use Gravity* を有効に、非アクティブになった時に無効にします。この動作は同期します
+  - Invert : 配列にある全てに対し、このオブジェクトがアクティブになった時に *Use Gravity* を無効に、非アクティブになった時に有効にします。この動作は同期します
 - Respawn
   - NoChange : 何もしません
-  - Normal : 配列にある全てに対し、オブジェクトがアクティブになった時に Respawn() を実行します。この動作は同期します
-  - Invert : 配列にある全てに対し、オブジェクトが非アクティブになった時に Respawn() を実行します。この動作は同期します
+  - Normal : 配列にある全てに対し、このオブジェクトがアクティブになった時に Respawn() を実行します。この動作は同期します
+  - Invert : 配列にある全てに対し、このオブジェクトが非アクティブになった時に Respawn() を実行します。この動作は同期します
 
 > [!WARNING]
 > このコンポーネントは同期が絡むため、高頻度で切り替わらないよう、使い方に気を付けてください。誰か一人が実行するだけで反映されます。  
@@ -203,9 +206,9 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
 ワールドに置いた `VRC Phys Bone` の Grab, Pose 状態を解除します。
 
 - Event Type : 連動させたい条件
-  - Active And Inactive : オブジェクトがアクティブになった時と非アクティブになった時
-  - Active : オブジェクトがアクティブになった時のみ
-  - Inactive : オブジェクトが非アクティブになった時のみ
+  - Active And Inactive : このオブジェクトがアクティブになった時と非アクティブになった時
+  - Active : このオブジェクトがアクティブになった時のみ
+  - Inactive : このオブジェクトが非アクティブになった時のみ
 - Physbones : この配列にセットした `VRC Phys Bone` は、このオブジェクトのアクティブ(activeInHierarchy)が反転した時に以下の動作をします
 - Release Grab : 掴み状態を強制解除します。この動作はグローバルです
 - Release Pose : 固定状態を強制解除します。この動作はグローバルです
@@ -215,9 +218,9 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
 ローカルプレイヤーを瞬間移動させます。  
 
 - Event Type : 連動させたい条件
-  - Active And Inactive : オブジェクトがアクティブになった時と非アクティブになった時
-  - Active : オブジェクトがアクティブになった時のみ
-  - Inactive : オブジェクトが非アクティブになった時のみ
+  - Active And Inactive : このオブジェクトがアクティブになった時と非アクティブになった時
+  - Active : このオブジェクトがアクティブになった時のみ
+  - Inactive : このオブジェクトが非アクティブになった時のみ
 - Teleport Target : 瞬間移動先の座標
 - Spawn Orientation : 瞬間移動後の向きの基準
   - Default : VRChat のデフォルト設定(今のところ Align Player With Spawn Point と一緒です)
@@ -235,9 +238,9 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
 ローカルプレイヤーの移動関係の設定値を変更します。  
 
 - Event Type : 連動させたい条件
-  - Active And Inactive : オブジェクトがアクティブになった時と非アクティブになった時
-  - Active : オブジェクトがアクティブになった時のみ
-  - Inactive : オブジェクトが非アクティブになった時のみ
+  - Active And Inactive : このオブジェクトがアクティブになった時と非アクティブになった時
+  - Active : このオブジェクトがアクティブになった時のみ
+  - Inactive : このオブジェクトが非アクティブになった時のみ
 - Set Walk Speed : チェックすると *Walk Speed* の変更を実行対象に含めます
 - Walk Speed : プレイヤーの前後移動の早さ(VRモードでは Run Speed が優先)
 - Set Strafe Speed : チェックすると *Strafe Speed* の変更を実行対象に含めます
@@ -258,9 +261,9 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
 ローカルプレイヤーのアバター身長(Avatar Eye Height)を変更します。  
 
 - Event Type : 連動させたい条件
-  - Active And Inactive : オブジェクトがアクティブになった時と非アクティブになった時
-  - Active : オブジェクトがアクティブになった時のみ
-  - Inactive : オブジェクトが非アクティブになった時のみ
+  - Active And Inactive : このオブジェクトがアクティブになった時と非アクティブになった時
+  - Active : このオブジェクトがアクティブになった時のみ
+  - Inactive : このオブジェクトが非アクティブになった時のみ
 - Set Mode : Eye Height の変更方法
   - Meters : 直接この値に変更します。単位 [\m]
   - Multiply : アバターのデフォルトの Eye Height に倍率として掛けます
@@ -271,9 +274,9 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
 ローカルプレイヤーの VRC ドローンを瞬間移動させます。  
 
 - Event Type : 連動させたい条件
-  - Active And Inactive : オブジェクトがアクティブになった時と非アクティブになった時
-  - Active : オブジェクトがアクティブになった時のみ
-  - Inactive : オブジェクトが非アクティブになった時のみ
+  - Active And Inactive : このオブジェクトがアクティブになった時と非アクティブになった時
+  - Active : このオブジェクトがアクティブになった時のみ
+  - Inactive : このオブジェクトが非アクティブになった時のみ
 - Teleport Target : ここにオブジェクトがセットされている場合、ローカルプレイヤーのドローンがこの座標に瞬間移動します
 - Lerp On Remote : チェックすると、リモートプレイヤーから見た時に瞬間移動では無く高速移動になります
 - Enable Set Velocity : チェックすると、瞬間移動直後の速度を *Velocity* (ワールド座標)にします
