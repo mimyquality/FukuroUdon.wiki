@@ -17,7 +17,7 @@ Manual ObjectSync を補助するコンポーネントもいくつか用意し�
 - Manual ObjectSync ギミック
 - Manual ObjectSync 用または汎用補助ギミック
 
-## 使い方sais
+## 使い方
 
 `Manual ObjectSync` を付けたいオブジェクトを Hierarchy から選択し、「Add Comppnent」から `Manual Object Sync` を検索してアタッチしてください。  
 このコンポーネントを付けると、オブジェクトのオーナーが一定間隔で Transform に変動があるかをチェックし、変動があれば同期します。  
