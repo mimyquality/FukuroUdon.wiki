@@ -17,7 +17,7 @@ Manual ObjectSync を補助するコンポーネントもいくつか用意し�
 - Manual ObjectSync ギミック
 - Manual ObjectSync 用または汎用補助ギミック
 
-## 使い方sais
+## 使い方
 
 `Manual ObjectSync` を付けたいオブジェクトを Hierarchy から選択し、「Add Comppnent」から `Manual Object Sync` を検索してアタッチしてください。  
 このコンポーネントを付けると、オブジェクトのオーナーが一定間隔で Transform に変動があるかをチェックし、変動があれば同期します。  
@@ -145,7 +145,7 @@ Useすると `Target` に指定した `Manual Object Sync` に対してボーン
 ### Audio Play Sync
 
 `Audio Source` と一緒に付けることで、このオブジェクトのオーナーが周期的に再生時間と状態を確認し、同期します。  
-仕様上、再生開始/終了 のタイミングを完全に同期するものではありません。主に Later-joiner に再生時間を同期するためのコンポーネントとなります。  
+仕様上、再生開始/終了 のタイミングを完全に同期するものではありません。主に Later-joiner にループ再生音源の再生位置を同期するためのコンポーネントとなります。  
 以下のパラメーターがあります。  
 
 - Play Check Interval :  オーナーが再生状態の変動を確認する周期です。単位は(秒)。  
