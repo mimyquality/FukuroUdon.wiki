@@ -88,8 +88,8 @@
 | -------------------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | ContactSenderProxy[] | Senders                                | この Contact Receiver が接触中の Contact Sender の配列を取得します                                                      |
 | bool                 | Constant                               | この Contact Receiver に一つ以上の Contact Sender が接触中の場合 true                                                   |
-| bool                 | OnEnter                                | HasStayedSender() のプロパティ版です                                                                                   |
-| float                | Proximity                              | CalculateProximity() のプロパティ版です                                                                                |
+| bool                 | OnEnter                                | `HasStayedSender()` のプロパティ版です                                                                                 |
+| float                | Proximity                              | `CalculateProximity()` のプロパティ版です                                                                              |
 | bool                 | HasStayedSender()                      | この Contact Receiver に一つ以上の Contact Sender が接触中の場合 true                                                   |
 | float                | CalculateProximity()                   | この Contact Receiver に最接近している Contact Sender との近接度合い。Receiver の 半径表面 0.0～1.0 中心 として換算されます |
 | float                | CalculateProximity(VRCContactSender)   | 引数の Contact Sender との近接度合いを返します                                                                          |
