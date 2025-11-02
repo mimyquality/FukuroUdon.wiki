@@ -35,6 +35,7 @@
    > - モデルが `Mesh Renderer` である (`SkinnedMesh Renderer` でない)
    > - モデルの `Batching Static` がオフになっている
    >
+   > どうしてもボーンやブレンドシェイプアニメーションを入れたい場合、アウトラインはコライダー形状で妥協する事になります。  
    > 軽量化にもなるため、展示するモデルには以下のツールなどを使い、Mesh Renderer 化することをオススメします。  
    > <https://booth.pm/ja/items/1433818>  
 
@@ -47,3 +48,52 @@
 メニューは Prefab 内の **DialogBox** オブジェクトがそうなので、必要に応じていったんアクティブにして位置調整してから、また非アクティブにしておいてください。  
 
 ![image](https://github.com/user-attachments/assets/48c44340-ca14-4f8a-9d4e-76cc96aca004)
+
+## 高度な使い方
+
+制約上 `VRC Avatar Parameter Driver` 等の再現が困難なためシンプルな機構のものに限られますが、アバターギミックからワールドへの転用を少しでも楽にするための補助ギミックを用意しています。  
+
+### Dynamics Parameter Transfer
+
+`Animator` の付いたオブジェクトに付けると、子孫オブジェクトにある全ての Physbone と Contact Receiver を走査し、それぞれの状態をパラメーターとして `Animator` に渡します。Animator Controller とパラメーター名、型が一致するように名付けに注意してください。  
+アバターのものと違いパラメーター名を決める項目が無いため、オブジェクト名で代替しています。原則**1オブジェクト1コンポーネント**として名付けるようにしてください。  
+また、Contact Receiver は仕様上 [`Contact Receiver Infomation`](#contact-receiver-infomation) を追加で付ける必要があります。アバターのものと違い、Animator Controller にパラメーターを用意しておけば Constant, OnEnter, Proximity を一つの Contact Receiver で同時に取得できますが、Physbone のようにこれらの接尾辞を付ける必要があります。  
+
+- Physbone
+  - `{オブジェクト名}_IsGrabbed` [Bool] : この Physbone が掴まれている間 true
+  - `{オブジェクト名}_IsPosed` [Bool] : この Physbone が固定されている間 true
+  - `{オブジェクト名}_Angle` [Float] : この Physbone の曲げ角。0°～180° が 0.0～1.0 に換算されます
+  - `{オブジェクト名}_Stretch` [Float] : この Physbone の伸び量。最大値に対する割合として 0.0～1.0 に換算されます
+  - `{オブジェクト名}_Squish` [Float] : この Physbone の縮み量。最大値に対する割合として 0.0～1.0 に換算されます
+
+パラメーターの詳細は公式ドキュメントを参照ください。  
+<https://vrc-beta-docs.netlify.app/common-components/physbones/#options>  
+
+- Contact Receiver
+  - `{オブジェクト名}_Constant` [Bool] : この Contact Receiver に一つ以上の Contact Sender が接触中の場合 true
+  - `{オブジェクト名}_OnEnter` [Bool] : この Contact Receiver に Contact Sender が *Min Velocity* の速度以上で接触した時に1フレームだけ true
+  - `{オブジェクト名}_Proximity` [Float] : この Contact Receiver に最接近している Contact Sender との近接度合い。Radius 半径表面以遠を 0.0 ～ Receiver 中心を 1.0 として換算されます
+
+パラメーターの詳細は公式ドキュメントを参照ください。  
+<https://vrc-beta-docs.netlify.app/common-components/contacts/#receiver>  
+
+### Contact Receiver Infomation
+
+仕様上ワールドの Contact Receiver はパラメーターを直接持たないため、パラメーター化するための補助コンポーネントです。  
+[`Dynamics Parameter Transfer`](#dynamics-parameter-transfer) に Contact Receiver のパラメーターを拾わせるために必須です。  
+
+このコンポーネント単体でも他の Udon スクリプトから以下のメソッド・プロパティを呼び出して、Contact Receiver のパラメーターをシンプルに取り出す使い方ができます。  
+
+| 返り値                | 名前                                   | 説明                                                                                                                 |
+| -------------------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| ContactSenderProxy[] | Senders                                | この Contact Receiver が接触中の Contact Sender の配列を取得します                                                      |
+| bool                 | Constant                               | この Contact Receiver に一つ以上の Contact Sender が接触中の場合 true                                                   |
+| bool                 | OnEnter                                | HasStayedSender() のプロパティ版です                                                                                   |
+| float                | Proximity                              | CalculateProximity() のプロパティ版です                                                                                |
+| bool                 | HasStayedSender()                      | この Contact Receiver に一つ以上の Contact Sender が接触中の場合 true                                                   |
+| float                | CalculateProximity()                   | この Contact Receiver に最接近している Contact Sender との近接度合い。Receiver の 半径表面 0.0～1.0 中心 として換算されます |
+| float                | CalculateProximity(VRCContactSender)   | 引数の Contact Sender との近接度合いを返します                                                                          |
+| float                | CalculateProximity(ContactSenderProxy) | 引数の Contact Sender との近接度合いを返します                                                                          |
+
+型の詳細は公式ドキュメントを参照ください。  
+<https://vrc-beta-docs.netlify.app/common-components/contacts/#udon-access-in-worlds>  
