@@ -57,7 +57,7 @@
 
 `Animator` の付いたオブジェクトに付けると、子孫オブジェクトにある全ての Physbone と Contact Receiver を走査し、それぞれの状態をパラメーターとして `Animator` に渡します。Animator Controller とパラメーター名、型が一致するように名付けに注意してください。  
 アバターのものと違いパラメーター名を決める項目が無いため、オブジェクト名で代替しています。原則**1オブジェクト1コンポーネント**として名付けるようにしてください。  
-また、Contact Receiver は仕様上 [`Contact Receiver Infomation`](#contact-receiver-infomation) を追加で付ける必要があります。アバターのものと違い、Animator Controller にパラメーターを用意しておけば Constant, OnEnter, Proximity を一つの Contact Receiver で同時に取得できますが、Physbone のようにこれらの接尾辞を付ける必要があります。  
+また、Contact Receiver には仕様上 [`Contact Receiver Infomation`](#contact-receiver-infomation) を追加で付ける必要があります。このコンポーネントの [Setup Contacts in Children] ボタンを実行することで、子孫オブジェクトにある全ての Contact Receiver に `Contact Receiver Infomation` コンポーネントを追加してくれます。  
 
 - Physbone
   - `{オブジェクト名}_IsGrabbed` [Bool] : この Physbone が掴まれている間 true
@@ -73,6 +73,9 @@
   - `{オブジェクト名}_Constant` [Bool] : この Contact Receiver に一つ以上の Contact Sender が接触中の場合 true
   - `{オブジェクト名}_OnEnter` [Bool] : この Contact Receiver に Contact Sender が *Min Velocity* の速度以上で接触した時に1フレームだけ true
   - `{オブジェクト名}_Proximity` [Float] : この Contact Receiver に最接近している Contact Sender との近接度合い。Radius 半径表面以遠を 0.0 ～ Receiver 中心を 1.0 として換算されます
+
+> [!IMPORTANT]
+> アバターのものと違い、Animator Controller にパラメーターを用意しておけば Constant, OnEnter, Proximity を一つの Contact Receiver で同時に取得できますが、Physbone のようにこれらの接尾辞を付ける必要があります。  
 
 パラメーターの詳細は公式ドキュメントを参照ください。  
 <https://vrc-beta-docs.netlify.app/common-components/contacts/#receiver>  
