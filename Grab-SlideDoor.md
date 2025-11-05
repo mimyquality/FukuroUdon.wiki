@@ -9,7 +9,7 @@ VRChatのワールドに設置できるドアギミックです。スライド�
 
 ## 導入手順
 
-[[Installation|Installation]]
+[[導入手順|Installation]]
 
 ## パッケージ内容
 

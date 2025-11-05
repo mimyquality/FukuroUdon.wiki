@@ -23,7 +23,7 @@ Fukuro Udonはみみー作のU#ギミック群おまとめVPMパッケージで�
 
 ## 導入手順
 
-[[Installation|Installation]]
+[[導入手順|Installation]]
 
 使い方はギミック個別のページを参照してください。
 

@@ -17,7 +17,7 @@ VRChatのワールドに設置できる、uGUI を使ったスライドショー
 
 ## 導入手順
 
-[[Installation|Installation]]
+[[導入手順|Installation]]
 
 ## パッケージ内容
 

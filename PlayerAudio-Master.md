@@ -6,7 +6,7 @@ VRChat のワールドに設置して、インスタンス内の全てのプレ�
 
 ## 導入手順
 
-[[Installation|Installation]]
+[[導入手順|Installation]]
 
 ## パッケージ内容
 

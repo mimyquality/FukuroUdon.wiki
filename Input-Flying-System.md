@@ -8,7 +8,7 @@ VRChatのワールドに置くことで、コントローラー(キーボード)
 
 ## 導入手順
 
-[[Installation|Installation]]
+[[導入手順|Installation]]
 
 ## 使い方
 

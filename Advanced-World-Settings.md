@@ -6,7 +6,7 @@ VRCSDKのサンプルフォルダーに入っているVRCWorldプレハブでは
 
 ## 導入手順
 
-[[Installation|Installation]]
+[[導入手順|Installation]]
 
 ## パッケージ内容
 
@@ -96,7 +96,7 @@ VRCSDKのサンプルフォルダーに入っているVRCWorldプレハブでは
 - Screen Culling Mask : スクリーンカメラに表示するレイヤーを設定する(一部レイヤーは変更できません)
 - Screen Clear Flags : スクリーンカメラの clearflags 設定
 - Screen Background Color : Screen Clear Flags を Solid Color にしたときの指定色
-- Screen Layer Cull Spherical : スクリーンカメラの遠方カリングの形状を視錐台ではなく球にします
+- Screen Layer Cull Spherical : スクリーンカメラの遠方カリングの形状を視錐台ではなく球にします(この機能は現在、有効にしてあっても VRChat 内で無効です)
 - Screen Layer Cull Distances : スクリーンカメラの遠方カリングの距離をレイヤーごとに設定します。0ならスクリーンカメラ本来の farClipPlane 値が使われます
 
 > [!WARNING]
@@ -115,7 +115,7 @@ VRCSDKのサンプルフォルダーに入っているVRCWorldプレハブでは
 - Photo Allow MSAA : フォトカメラでMSAAを有効にする
 - Photo Clear Flags : フォトカメラの clearflags 設定
 - Photo Background Color : Photo Clear Flags を Solid Color にしたときの指定色
-- Photo Layer Cull Spherical : フォトカメラの遠方カリングの形状を視錐台ではなく球にします
+- Photo Layer Cull Spherical : フォトカメラの遠方カリングの形状を視錐台ではなく球にします(この機能は現在、有効にしてあっても VRChat 内で無効です)
 - Photo Layer Cull Distances : フォトカメラの遠方カリングの距離をレイヤーごとに設定します。0ならフォトカメラ本来の farClipPlane 値が使われます
 
 参考：  

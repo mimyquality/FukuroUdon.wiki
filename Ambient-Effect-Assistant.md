@@ -14,7 +14,7 @@ AudioSource や AudioReverbZone の距離減衰は通常、球状にしか設定
 
 ## 導入手順
 
-[[Installation|Installation]]
+[[導入手順|Installation]]
 
 ## 使い方
 
@@ -94,9 +94,6 @@ Unity には [Canvas Group](https://docs.unity3d.com/ja/2022.3/Manual/class-Canv
 
 > [!NOTE]
 > セットするプレハブは必ずしもシーンに置いてある必要はありません。Project タブの Prefab ファイルを直接コンポーネントにセットして使う事ができます。  
-
-> [!NOTE]
-> 仕様上、このコンポーネントにセットしたプレハブは大量に Instantiate(複製)されます。VRC Spatial AudioSource が過剰に多いと不具合があるようなので、AudioSource には VRC Spatial AudioSource を付けずに、Audio Source のパラメーターのみで調整する事をオススメします。  
 
 ## 高度な使い方
 
