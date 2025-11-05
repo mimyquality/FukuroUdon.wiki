@@ -4,6 +4,9 @@
 この Prefab を使うと、アバターサムネイルを表示させることなくアバターチェンジさせるスイッチが作れます。  
 あとはそのアバターの3Dモデルを追加してやれば、3Dモデルの見た目をしたアバターペデスタルが作れる、という寸法です。  
 
+> [!WARNING]
+> 他作アバターモデルを使用する場合は、ペデスタル化を含め、アバターの利用規約で許可された使い方か注意してください。  
+
 ## 導入手順
 
 [[導入手順|Installation]]
@@ -14,22 +17,19 @@
 
    ![image](https://github.com/user-attachments/assets/13706ef8-374f-4235-bce2-79fac43c26c7)
 
-2. Hierarchy に置いたプレハブの中にある **AvatarPedestal(scale0)** オブジェクトの `VRC Avatar Pedestal` の *Blueprint Id* に、着替えさせたいアバターの Blueprint ID を記入してください。アバターの公開設定が public である必要があります。  
+2. Hierarchy に置いたプレハブの中にある **AvatarPedestal(scale0)** オブジェクトの `VRC Avatar Pedestal` の *Blueprint Id* に、着替えさせたいアバターの Blueprint ID を記入してください。自身がアップロードしたアバターの Blueprint ID は、VRCSDK コントロールパネルの Content Manager タブからコピーできます。アバターの公開設定が public である必要があります。  
    このオブジェクトは**非アクティブのまま**にしておいてください。  
 
    ![image](https://github.com/user-attachments/assets/e5beac1f-b7be-4150-bc87-663d7aa17c16)
 
-> [!TIP]
-> 自身がアップロードしたアバターの Blueprint ID は、 VRCSDK コントロールパネルの Content Manager タブからコピーできます。  
-
 3. プレハブ内にある **AvatarModel** オブジェクトの子としてアバターのモデルを追加してください。  
-
-> [!WARNING]
-> 他作アバターモデルを使用する場合は、ペデスタル化を含め、アバターの利用規約で許可された使い方か注意してください。  
 
    ![image](https://github.com/user-attachments/assets/5c1a95c5-df79-473b-be8d-aa50bc6d7458)
 
    アバターとしてアップロード出来るようセットアップされたアバターは、そのままではワールドプロジェクトに持ち込むことができません。アバタープロジェクトの方で一度 Manual Bake したり、`VRC Avatar Descriptor` 始めとするワールドプロジェクトでは使えないコンポーネントを全てそぎ落としてから、ワールドプロジェクトに持ち込みましょう。  
+
+4. アバターモデルに合わせて、**BetterAvatarPedestal_sample** オブジェクトにある `Capsule Collider` の大きさを調整してください。  
+   不要であれば、台座モデル (**VRC_pedestal_udon** オブジェクト) は削除してアバターモデルだけにする事も出来ます。  
 
 > [!TIP]
 > ペデスタルのインタラクト判定のアウトライン(水色のアレ)をモデルの輪郭に合わせたい場合、以下を満たす必要があります。  
@@ -40,9 +40,6 @@
 >
 > 軽量化にもなるため、展示するモデルには以下のツールなどを使い、Mesh Renderer 化することをオススメします。  
 > <https://booth.pm/ja/items/1433818>  
-
-4. アバターモデルに合わせて、**BetterAvatarPedestal_sample** オブジェクトにある `Capsule Collider` の大きさを調整してください。  
-   不要であれば、台座モデル (**VRC_pedestal_udon** オブジェクト) は削除してアバターモデルだけにする事も出来ます。  
 
 ## VRChat 内の操作
 
