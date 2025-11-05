@@ -39,7 +39,7 @@ Manual ObjectSync を補助するコンポーネントもいくつか用意し�
 ### 更新管理オブジェクト
 
 シーン上に `Manual Object Sync` があると、**MOS Update Manager** と言う名前のオブジェクトがシーン上に一つ追加されます。 `Manual Object Sync` をシーン中に一つ以上使っている場合は、これを消さないでください。  
-誤って消してしまった場合は、どれでも良いので `Manual Object Sync` のパラメーターを変更してください。オブジェクトがシーン上に追加されます。(オブジェクト復旧後はパラメーターを戻して大丈夫です)。  
+誤って消してしまった場合は、どれでも良いので `Manual Object Sync` のプロパティ値を変更してください。オブジェクトがシーン上に追加されます。(オブジェクト復旧後はプロパティ値を戻して大丈夫です)。  
 `Manual Object Sync` の同期が動かないものが出た場合は、 `MOS Update Manager` コンポーネントのリセットを試してください。シーン中の全 `Manual Object Sync` を再設定します。  
 
 ![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/82c06d74-3658-42d8-9f6f-8145e7964832)
@@ -66,27 +66,33 @@ Manual ObjectSync を補助するコンポーネントもいくつか用意し�
 
 `Audio Play Sync` は、Transform ではなく音声の再生時間と状態を同期するコンポーネントです。  
 `Audio Source` が付いているオブジェクトに「Add Comppnent」から`Audio Play Sync` を検索してアタッチしてください。このオブジェクトのオーナーが周期的に再生時間と状態を確認し、同期します。  
-仕様上、再生開始/終了 のタイミングを完全に同期するものではありません。主に Later-joiner に再生時間を同期するためのコンポーネントとなります。
+仕様上、再生開始/終了 のタイミングを完全に同期するものではありません。主に Later-joiner に再生時間を同期するためのコンポーネントとなります。  
 *Sync Volume* にチェックを入れると、音量も同期できるようになります。  
+
+### Animator のパラメーター同期コンポーネント
+
+`Animator Parameter Sync` は、Transform ではなくアニメーターのパラメーター値を同期するコンポーネントです。要するにワールド版 ExpressionParameters です。  
+`Animator` が付いているオブジェクトに「Add Comppnent」から`Animator Parameter Sync` を検索してアタッチし、同期したいパラメーター名を *Parameter Names* に羅列してください。型は自動で判別しますが、プラットフォーム間で一致している必要があります。  
+float 型のパラメーターは設定することで、リモート視点で同期時の値の変化が滑らかになります。使い分けたい場合は `Animator Parameter Sync` を二つ付けて別々に設定してください。  
 
 ## 高度な使い方
 
 ### Manual ObjectSync
 
-以下の調節用パラメーターがあります。
+以下の調節用プロパティがあります。
 
 - Move Check Tick Rate ： オーナーが Transform の変動を確認する周期です。フレーム単位のため、オーナーのfpsに依存します。  
 - Move Check Space ：Transform の変動チェックを自身のローカル空間で評価するか、ワールド空間で評価するか選択します。  
 - Attach Point : アタッチモード中の追従先です。U#コンポーネントから動的に差し替える事は出来ますが、同期しないので、差し替えるコンポーネント側で同期を組んでください。  
 
 以下の public なメソッド・プロパティを持ちます。  オブジェクトのオーナーが実行してください。  
-一緒に付いている `Rigidbody` と `VRC Pickup` の一部パラメーターは `Manual Object Sync` から変更するようにしてください。変更は同期されます。  
+一緒に付いている `Rigidbody` と `VRC Pickup` の一部プロパティは `Manual Object Sync` から変更するようにしてください。変更は同期されます。  
 
 | 返り値 | 名前            | 説明                                                                             |
 | ------ | -------------- | -------------------------------------------------------------------------------- |
-| bool   | UseGravity     | `Ridigbody` が一緒に付いている場合、その *Use Gravity* パラメーターを変更します。     |
-| bool   | IsKinematic    | `RigidBody` が一緒に付いている場合、その *Is Kinematic* パラメーターを変更します。    |
-| bool   | Pickupable     | `VRC Pickup` が一緒に付いている場合、その *Pickupable* パラメーターを変更します。     |
+| bool   | UseGravity     | `Ridigbody` が一緒に付いている場合、その *Use Gravity* プロパティを変更します。     |
+| bool   | IsKinematic    | `RigidBody` が一緒に付いている場合、その *Is Kinematic* プロパティを変更します。    |
+| bool   | Pickupable     | `VRC Pickup` が一緒に付いている場合、その *Pickupable* プロパティを変更します。     |
 | bool   | IsHeld         | オブジェクトをピックアップ中か。他人がピックアップ中も true になります。(読み取り線用)  |
 | PickupHand | PickupHand | どちらの手でピックアップしているか。他人がピックアップ中も変化します。(読み取り線用)    |
 | bool   | IsEquiped      | オブジェクトがボーン装着モードか。(読み取り線用)                                     |
@@ -115,20 +121,20 @@ Manual ObjectSync を補助するコンポーネントもいくつか用意し�
 ### PickupEvent Transfer
 
 `VRC Pickup` と一緒に付けることで、ピックアップ系イベント(OnPickup, OnPickupUseDown, OnPickupUseUp, OnDrop)が呼ばれた時に *Target* にセットされた `Udon Behaviour` (または U# コンポーネント)に向けて同じイベントを実行します。  
-以下のパラメーターがあります。  
+以下のプロパティがあります。  
 
 - Target : ピックアップ系イベントを渡す先です。  
 
 ### ResetSwitch For ObjectSync
 
-以下のパラメーターがあります。
+以下のプロパティがあります。
 
 - Reset Objects : このスイッチをインタラクトした時に位置リセットするオブジェクト。対象オブジェクトに `VRC Object Sync` か、 `Respawn()` メソッドを持った Udon コンポーネントが必要です。  
 - Interval : 位置リセットを連打されないためのインターバル期間です。単位は(秒)。  
 
 ### MOS Attacher
 
-以下のパラメーターがあります。
+以下のプロパティがあります。
 
 - Target : このオブジェクトと衝突(コリジョンまたはトリガー)した時に、対象オブジェクトに `Manual Object Sync` が付いていたらアタッチモードにします。  
 
@@ -137,7 +143,7 @@ Manual ObjectSync を補助するコンポーネントもいくつか用意し�
 このコンポーネントは `VRC Pickup` と一緒に使う必要があります。  
 Useすると `Target` に指定した `Manual Object Sync` に対してボーン装着を実行します。対象は実行者です。  
 ピックアップすると `Target` に指定した `Manual Object Sync` に対してボーン装着を解除します。  
-以下のパラメーターがあります。  
+以下のプロパティがあります。  
 
 - Snap Point : ここにセットしたオブジェクトを基準に、もよりボーンをサーチします。  
 - Target : 操作対象の `Manual Object Sync` です。  
@@ -146,10 +152,21 @@ Useすると `Target` に指定した `Manual Object Sync` に対してボーン
 
 `Audio Source` と一緒に付けることで、このオブジェクトのオーナーが周期的に再生時間と状態を確認し、同期します。  
 仕様上、再生開始/終了 のタイミングを完全に同期するものではありません。主に Later-joiner にループ再生音源の再生位置を同期するためのコンポーネントとなります。  
-以下のパラメーターがあります。  
+以下のプロパティがあります。  
 
 - Play Check Interval :  オーナーが再生状態の変動を確認する周期です。単位は(秒)。  
 - Sync Volume : チェックを付けると、`Audio Source` の *Volume* パラメーターも同期するようになります。  
+
+### Animator Parameter Sync
+
+一言で言うとワールド版 ExpressionParameters です。`Animator` と一緒に付けることで、*Parameter Names* 配列にある名前のパラメーターが同期するようになります。  
+以下のプロパティがあります。  
+
+- Parameter Names : 同期させるパラメーター名の配列。型は自動で判別しますが、プラットフォーム間で一致している必要があります
+- Smoothing Mode : float 型のパラメーターを同期時にリモート視点で補間させるか
+  - None : 補間処理をせず、同期された値を即時反映します
+  - Linear : 時間比例で補間処理をします
+  - Smooth : いわゆるイージングで補間処理をします
 
 ## サンプル
 

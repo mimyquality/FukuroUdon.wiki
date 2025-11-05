@@ -57,6 +57,8 @@ Prefab 内の **DialogBox** オブジェクトがメニュー本体なので、�
 アバターギミックからワールドへの転用を少しでも楽にするための補助ギミックを用意しています。  
 制約上 `VRC Avatar Parameter Driver` 等の再現が困難なため、シンプルな機構のものに限られます。  
 
+[[Animator Parameter Sync|Manual-ObjectSync#animator-parameter-sync]] もあります。  
+
 ### Dynamics Parameter Transfer
 
 `Animator` の付いたオブジェクトに付けると、子孫オブジェクトにある全ての Physbone と Contact Receiver を走査し、それぞれの状態をパラメーターとして `Animator` に渡します。Animator Controller とパラメーター名、型が一致するように名付けに注意してください。  
