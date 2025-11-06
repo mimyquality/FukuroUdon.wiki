@@ -77,6 +77,10 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
 ### ActiveRelay to Component
 
 コンポーネントの有効無効を切り替えます。一部コンポーネントは、そのコンポーネントが持つパラメーターのほうを操作します。  
+Hierarchy からオブジェクトを D&D してもセットすることはできないので、ActiveRelay to Component を付けたオブジェクトの右クリックメニューから[Propeties]
+<img width="460" height="300" alt="image" src="https://github.com/user-attachments/assets/bdb8700c-6a81-4841-8a7e-d60062132868" />
+
+<img width="1415" height="646" alt="image" src="https://github.com/user-attachments/assets/6a8cf48e-8215-486b-803d-f49c80806782" />
 
 - Event Type : 連動させたい条件
   - Active And Inactive : このオブジェクトがアクティブになった時と非アクティブになった時
