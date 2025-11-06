@@ -77,34 +77,38 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
 ### ActiveRelay to Component
 
 コンポーネントの有効無効を切り替えます。一部コンポーネントは、そのコンポーネントが持つパラメーターのほうを操作します。  
-Hierarchy からオブジェクトを D&D してもセットすることはできないので、ActiveRelay to Component を付けたオブジェクトの右クリックメニューから[Propeties]
 
-<img width="460" height="300" alt="image" src="https://github.com/user-attachments/assets/ed47a35f-9731-4b6a-931f-83a94420dfe6" />
+Hierarchy からオブジェクトを直接 D&D してもセットすることはできません。  
 
+1. ActiveRelay to Component を付けたオブジェクトの右クリックメニューから「Properties...」コマンドでプロパティ窓(一時表示用のロックの掛かった Inspector 窓みたいなもの)を出し
 
-<img width="1415" height="646" alt="image" src="https://github.com/user-attachments/assets/6a8cf48e-8215-486b-803d-f49c80806782" />
+   ![Properties...の出し方](https://github.com/user-attachments/assets/ed47a35f-9731-4b6a-931f-83a94420dfe6)
+
+2. Inspector からセットしたいコンポーネントのコンポーネント名のところを掴んで ActiveRelay to Component の配列に D&D することで追加できます。  
+
+   ![ActiveRelay to Component へコンポーネントを追加](https://github.com/user-attachments/assets/6a8cf48e-8215-486b-803d-f49c80806782)
 
 - Event Type : 連動させたい条件
   - Active And Inactive : このオブジェクトがアクティブになった時と非アクティブになった時
   - Active : このオブジェクトがアクティブになった時のみ
   - Inactive : このオブジェクトが非アクティブになった時のみ
-- Components : この配列にセットしたコンポーネントのうち下表にあるものは、このオブジェクトのアクティブ(activeInHierarchy)が反転した時に表記の動作をします。Udon の制約により汎用化が難しかったため需要の高そうなもののみ。表記にないコンポーネントは要望があれば追加実装します。  
-  - *** Collider : このオブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
-  - *** Renderer : このオブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
-  - *** Constraint : このオブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
-  - Audio Source :  このオブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
-  - Audio *** Filter : このオブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
-  - Audio Reverb Zone : このオブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
-  - Light : このオブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
-  - Camera : このオブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
-  - Animator : このオブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
+- Components : この配列にセットしたコンポーネントは、このオブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします。Udon の制約により汎用化が難しかったため需要の高そうな以下のもののみ。表記にないコンポーネントは要望があれば追加実装します。  
+  - *** Collider
+  - *** Renderer
+  - *** Constraint
+  - Audio Source
+  - Audio *** Filter
+  - Audio Reverb Zone
+  - Light
+  - Camera
+  - Animator
   - Occlusion Portal : このオブジェクトがアクティブになった時に *Open* を**無効**に、非アクティブになった時に**有効**にします
   - CanvasGroup : このオブジェクトがアクティブになった時に *interactable* を有効に、非アクティブになった時に無効にします
-  - UdonBehaviour : このオブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
-  - UdonSharpBehaviour : (UdonSharpBehaviour を継承しているコンポーネント、いわゆる U# スクリプトです)このオブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
-  - VRC *** Constraint : このオブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
-  - VRC Physbone : このオブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
-  - VRC Contact Sender/Receiver : このオブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします
+  - UdonBehaviour
+  - UdonSharpBehaviour(UdonSharpBehaviour を継承しているコンポーネント、いわゆる U# スクリプトです)
+  - VRC *** Constraint
+  - VRC Physbone
+  - VRC Contact Sender/Receiver
 - Invert : 動作を反転します(このオブジェクトがアクティブになった時に配列のコンポーネントを無効に、非アクティブになった時に有効にします)
 
 ### ActiveRelay to Animator
