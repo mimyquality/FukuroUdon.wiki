@@ -78,7 +78,9 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
 
 コンポーネントの有効無効を切り替えます。一部コンポーネントは、そのコンポーネントが持つパラメーターのほうを操作します。  
 Hierarchy からオブジェクトを D&D してもセットすることはできないので、ActiveRelay to Component を付けたオブジェクトの右クリックメニューから[Propeties]
-<img width="460" height="300" alt="image" src="https://github.com/user-attachments/assets/bdb8700c-6a81-4841-8a7e-d60062132868" />
+
+<img width="460" height="300" alt="image" src="https://github.com/user-attachments/assets/ed47a35f-9731-4b6a-931f-83a94420dfe6" />
+
 
 <img width="1415" height="646" alt="image" src="https://github.com/user-attachments/assets/6a8cf48e-8215-486b-803d-f49c80806782" />
 
