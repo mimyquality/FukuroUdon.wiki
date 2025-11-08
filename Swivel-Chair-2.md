@@ -60,7 +60,7 @@ Input Mode : CasterMove の時、W Sキーでキャスター前後移動、A D�
 ジャンプボタンを押す度にInput Mode切り替え  
 Input Mode : Vertical の時、バーチャルスティック上下で座高調整、左右でスイベル回転  
 Input Mode : Horizontal の時、バーチャルスティック上下で座深調整、左右で横に座位置調整  
-Input Mode : CasterMove の時、バーチャルスティック上下でキャスター前後移動、旋回  
+Input Mode : CasterMove の時、バーチャルスティック上下でキャスター前後移動、左右で旋回  
 
 ## 座位置保存機能 (ver3.0.0 以降)
 
