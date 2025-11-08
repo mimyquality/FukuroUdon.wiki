@@ -44,7 +44,7 @@ Prefab を Hierarchy に置けば、椅子ギミックとして動きます。
 ジャンプボタンを押す度に Input Mode 切り替え  
 Input Mode : Vertical の時、左サムスティック上下で座高調整、左右で横に座位置調整、右サムスティック左右でスイベル回転  
 Input Mode : Horizontal の時、左サムスティック上下で座深調整、左右で横に座位置調整  
-Input Mode : CasterMove の時、左サムスティック上下左右でキャスター水平移動、右サムスティック左右で椅子ごと左右回転  
+Input Mode : CasterMove の時、左サムスティック上下左右でキャスター水平移動、右サムスティック左右で旋回  
 
 ### 操作方法 (PCデスクトップ)
 
@@ -52,7 +52,7 @@ Input Mode : CasterMove の時、左サムスティック上下左右でキャ�
 ジャンプボタンを押す度に Input Mode 切り替え  
 Input Mode : Vertical の時、W Sキー上下で座高調整、A Dキーでスイベル回転  
 Input Mode : Horizontal の時、W Sキーで座深調整、A Dキーで横に座位置調整  
-Input Mode : CasterMove の時、W Sキーでキャスター前後移動、A Dキーで椅子ごと左右回転  
+Input Mode : CasterMove の時、W Sキーでキャスター前後移動、A Dキーで旋回  
 
 ### 操作方法 (スマホアプリ)
 
@@ -60,7 +60,7 @@ Input Mode : CasterMove の時、W Sキーでキャスター前後移動、A D�
 ジャンプボタンを押す度にInput Mode切り替え  
 Input Mode : Vertical の時、バーチャルスティック上下で座高調整、左右でスイベル回転  
 Input Mode : Horizontal の時、バーチャルスティック上下で座深調整、左右で横に座位置調整  
-Input Mode : CasterMove の時、バーチャルスティック上下でキャスター前後移動、左右で椅子ごと左右回転  
+Input Mode : CasterMove の時、バーチャルスティック上下でキャスター前後移動、旋回  
 
 ## 座位置保存機能 (ver3.0.0 以降)
 
