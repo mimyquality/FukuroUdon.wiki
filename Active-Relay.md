@@ -45,6 +45,15 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
 - Scale : 大きさ
 - Relative To : 初期値をワールド座標で扱うかローカル座標で扱うか
 
+### ActiveRelay with Drop
+
+`VRC Pickup` と一緒に付けて使います。このオブジェクトのアクティブが切り替わった際、ピックアップを Drop() させます。  
+
+- Event Type : 連動させたい条件
+  - Active And Inactive : このオブジェクトがアクティブになった時と非アクティブになった時
+  - Active : このオブジェクトがアクティブになった時のみ
+  - Inactive : このオブジェクトが非アクティブになった時のみ
+
 ### ActiveRelay to GameObject
 
 オブジェクトのアクティブを切り替えます。  
