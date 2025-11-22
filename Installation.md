@@ -26,7 +26,7 @@ VCC から任意のプロジェクトを選択し、「Manage Project」から M
 このとき一覧に出てこない場合は、右上の [Selected Repos] から MimyLab リポジトリーのチェックが外れていないか確認してください。  
 ![vcc_userpackages_add](https://github.com/mimyquality/FukuroUdon/assets/86596687/6411972a-9805-4e4a-8042-5ab9e7e58a63)
 
-リポジトリーを使わずに導入したい場合は、[Release](https://github.com/mimyquality/FukuroUdon/releases)から unitypackage ファイルをダウンロードして、プロジェクトにインポートしてください。  
+リポジトリーを使わずに導入したい場合は、[Release](https://github.com/mimyquality/FukuroUdon/releases) から unitypackage ファイルをダウンロードして、プロジェクトにインポートしてください。  
 
 > [!WARNING]
 > VPM 版 Fukuro Udon パッケージをインポートする前に、[BOOTH 版アセット](https://mimyquality.booth.pm/item_lists/rdaT1p1m)からインポートしたものは予め削除しておいてください。
