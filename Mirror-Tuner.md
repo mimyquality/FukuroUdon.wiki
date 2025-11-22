@@ -41,7 +41,7 @@
 | MirrorClearFlags | CameraClearFlags | `VRCMirrorReflection.cameraClearFlags` のエイリアスです。 |
 | Material | CustomSkybox | `VRCMirrorReflection.customSkybox` のエイリアスです。 |
 | Color | CustomClearColor | `VRCMirrorReflection.customClearColor` のエイリアスです。 |
-| Material | CustomMaterial | ミラーメッシュ( `VRC Mirror Reflection` に一緒に付いている `Mesh Renderer` )のマテリアルへのエイリアスです。 |
+| Material | CustomMaterial | ミラーメッシュ( `VRC Mirror Reflection` に一緒に付いている `Mesh Renderer` )のマテリアルを差し替えます。 |
 | void | SetProfile(int) | *Profile List* の指定番号のプロファイルを読み込み、ミラーに反映します。 |
 | void | SetProfile0～9 | メソッド名の数字と一致する *Profile List* 番号のプロファイルを読み込み、ミラーに反映します。仕様上0から9までの10個までが操作可能です。uGUI からの操作用。 |
 
@@ -62,7 +62,7 @@ Custom Shader は代わりとして、ミラーメッシュのマテリアルを
 - Disable Pixel Lights : これが有効だと、リアルタイム設定のポイントライト/スポットライトが強制的に頂点ライティングとして扱われます。
 - Turn Off Mirror Occlusion : ミラー上のオクルージョンカリングを無効にします。鏡の中でオブジェクトがちらつくのが見える場合は、これを有効にします。
 - Reflect Layers : 選択したレイヤー上のオブジェクトのみがミラーに映ります。
-- Custom Material : ミラーメッシュに割り当てられるマテリアルです。ここにマテリアルが割り当てられていない場合は無視されます。
+- Custom Material : ミラーメッシュに割り当てられるマテリアルです。ここにマテリアルが割り当てられていない場合はデフォルトのマテリアルに差し戻されます。
 - Camera Clear Flags : レンダリング前に背景をクリアするためにミラーが使用する Clear Flags を指定します。デフォルトの *From Reference Camera* では、ミラー面をレンダリングするカメラと同じフラグが使用されます。
 - Custom Skybox : *Camera Crear Flags* が Custom Skybox に設定されている場合、このマテリアルが背景として使用されます。マテリアルが割り当てられていない場合、背景は黒になります。
 - Custom Clear Color : *Camera Crear Flags* が Solid Color に設定されている場合、この色が背景として使用されます。Aチャンネルの透過が有効なため、PlayerOnlyMirror シェーダー等のくり抜きシェーダーと組み合わせて使う事ができます。
@@ -73,6 +73,12 @@ Custom Shader は代わりとして、ミラーメッシュのマテリアルを
 
 - Mirror Tuner : 操作対象の `Mirror Tuner` です。
 - Target Number : `Mirror Tuner` に対し、この番号で SetProfile() を実行します。
+
+以下の public メソッドがあります。  
+
+| 返り値 | 名前          | 説明                                       |
+| ------ | ------------ | ------------------------------------------ |
+| void   | SetProfile() | 実行するとインタラクトと同じ処理を実行します。 |
 
 ### Mirror Toggle Switch
 

@@ -67,6 +67,28 @@ VRCObjectPool の同期オブジェクトなど、リターン処理が上手く
 - Delay Time : 動作を指定秒数だけ遅延させます。0なら無効(従来通り遅延無し動作)
 - Delay Latest Only : 遅延動作を有効にしている場合、最後にアクティブが切り替わってからのみ実行するようにします
 
+### ActiveRelay to GameObject in PlayerObject
+
+オブジェクトのアクティブを切り替えます。ただし、このコンポーネントが PlayerObject 外かつ、対象が PlayerObject 配下のオブジェクトに限られます。  
+現状 Udon 側から PlayerObject であるかを判別する手段が無いため、専用コンポーネントとして用意しています。将来的に to GameObject に統合される可能性があります。  
+
+PlayerObject の詳細は以下  
+<https://creators.vrchat.com/worlds/udon/persistence/player-object/>
+
+- Event Type : 連動させたい条件
+  - Active And Inactive : このオブジェクトがアクティブになった時と非アクティブになった時
+  - Active : このオブジェクトがアクティブになった時のみ
+  - Inactive : このオブジェクトが非アクティブになった時のみ
+- Accept Player Type : 実行対象にする PlayerObject のオーナープレイヤーの種類
+  - All : 実行時にインスタンスにいる全プレイヤーの PlayerObject
+  - Owner : このオブジェクトのオーナーの PlayerObject
+  - Others : 自分自身を除く、実行時にインスタンスにいる全プレイヤーの PlayerObject
+  - Self : 自分自身の PlayerObject
+- GameObjects : この配列にセットしたゲームオブジェクトは、このゲームオブジェクトがアクティブになった時にアクティブに、非アクティブになった時に非アクティブになります
+- Invert : 動作を反転します(このオブジェクトがアクティブになった時に配列のゲームオブジェクトを非アクティブに、非アクティブになった時にアクティブにします)
+- Delay Time : 動作を指定秒数だけ遅延させます。0なら無効(従来通り遅延無し動作)
+- Delay Latest Only : 遅延動作を有効にしている場合、最後にアクティブが切り替わってからのみ実行するようにします
+
 ### ActiveRelay to Transform
 
 オブジェクトの Transform を操作します。  

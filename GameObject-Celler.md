@@ -98,6 +98,12 @@ ObjectPool の *Pool* 配列に登録されたオブジェクトが Dust Box と
   - ReturnFirst ： *Tatget* のオーナーに CallReturnFirst() を実行させます　※引数無し
   - ReturnAll ： *Tatget* のオーナーに CallReturnAll() を実行させます
 
+以下の public メソッドがあります。  
+
+| 返り値 | 名前       | 説明                                       |
+| ------ | --------- | ------------------------------------------ |
+| void   | Execute() | 実行するとインタラクトと同じ処理を実行します。 |
+
 ## サンプル
 
 以下のワールドにサンプルを設置しています。  
