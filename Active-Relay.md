@@ -218,7 +218,7 @@ Hierarchy からオブジェクトを直接 D&D してもセットすること�
 
 ### ActiveRelay to ObjectSync
 
-`VRC Object Sync` と [[`Manual ObjectSync`|Manual-ObjectSync]] のパラメーターを操作したり、リスポーンを実行させられます。  
+`VRC Object Sync` と [[Manual ObjectSync|Manual-ObjectSync]] のパラメーターを操作したり、リスポーンを実行させられます。  
 
 - Event Type : 連動させたい条件
   - Active And Inactive : このオブジェクトがアクティブになった時と非アクティブになった時
