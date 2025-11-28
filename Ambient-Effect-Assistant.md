@@ -62,7 +62,7 @@ GameObjects 配列にはゲームオブジェクトならなんでもセット�
 囲う必要がなく特定の境界面の片側全てでのみ有効になれば良いメッシュに対しては、 `Boundary Culling` が使えます。  
 境界面は、Point にセットしたオブジェクトの座標を基点として、Normal で Point オブジェクト基準の法面を決める形で指定します。例えば(0, 1, 0)では、Y軸が垂線となる平面を境界面として、Y+側が内側となります。  
 
-![image](https://github.com/user-attachments/assets/e7aff8af-df91-4c26-93e5-861408458a3e)
+![image](https://github.com/user-attachments/assets/2ed24ef2-fd83-400c-8b8c-e50e7329eb74)
 
 このギミックは `ViewPoint Tracker` と連携して使用する前提です。設置した `Area Culling` や `Boundary Culling` は全て `ViewPoint Tracker` の *View Point Reveiver* 配列に追加してください。(上記の距離減衰ギミックと併用する場合、同じ一つの `ViewPoint Tracker` を共用できます。)  
 
