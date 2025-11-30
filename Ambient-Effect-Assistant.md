@@ -10,7 +10,7 @@ AudioSource や AudioReverbZone の距離減衰は通常、球状にしか設定
 
 また、プレイヤーが衝突した時に、衝突したコライダーとの接触点から音やパーティクルを出せるようにするギミックが入っています。  
 
-![image](https://github.com/user-attachments/assets/833e6417-7b4e-40aa-97e8-aa7ca98d6c3f)
+![image](https://github.com/user-attachments/assets/d7f40925-b2af-48e4-badc-3ca0263a655f)
 
 ## 導入手順
 
