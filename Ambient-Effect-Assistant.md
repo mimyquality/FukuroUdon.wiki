@@ -59,7 +59,7 @@ GameObjects 配列にはゲームオブジェクトならなんでもセット�
 囲う必要がなく特定の境界面の片側全てでのみ有効になれば良いメッシュに対しては、 `Boundary Culling` が使えます。  
 境界面は、Point にセットしたオブジェクトの座標を基点として、Normal で Point オブジェクト基準の法面を決める形で指定します。例えば(0, 1, 0)では、Y軸が垂線となる平面を境界面として、Y+側が内側となります。  
 
-![image](https://github.com/user-attachments/assets/2ed24ef2-fd83-400c-8b8c-e50e7329eb74)
+![image](https://github.com/user-attachments/assets/16833082-5394-44b6-81af-7ab6b7fe57a6)
 
 ### UI の距離フェードギミック
 
