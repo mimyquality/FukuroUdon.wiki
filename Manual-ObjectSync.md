@@ -7,6 +7,7 @@ Manual ObjectSync は、より軽量な [`VRC Object Sync`](https://creators.vrc
 ピックアップオブジェクトに付ける場合、ピックアップ中はピックアップしているプレイヤーの手ボーンに追従する仕組みのため、`VRC Object Sync` のような位置ズレも起きません。  
 
 Manual ObjectSync を補助するコンポーネントもいくつか用意しています。  
+アタッチするだけで AudioSource の再生位置や Animator パラメーターをいい感じに同期してくれるコンポーネントもあります。  
 
 ## 導入手順
 
@@ -15,7 +16,8 @@ Manual ObjectSync を補助するコンポーネントもいくつか用意し�
 ## パッケージ内容
 
 - Manual ObjectSync ギミック
-- Manual ObjectSync 用または汎用補助ギミック
+- Manual ObjectSync 用または汎用補助コンポーネント
+- AudioSource や Animator パラメーターの同期コンポーネント
 
 ## 使い方
 
@@ -64,16 +66,16 @@ Manual ObjectSync を補助するコンポーネントもいくつか用意し�
 
 ### 音声の再生状態同期コンポーネント
 
-`Audio Play Sync` は、Transform ではなく音声の再生時間と状態を同期するコンポーネントです。  
+`Audio Play Sync` は音声の再生時間と状態を同期するコンポーネントです。  
 `Audio Source` が付いているオブジェクトに「Add Comppnent」から`Audio Play Sync` を検索してアタッチしてください。このオブジェクトのオーナーが周期的に再生時間と状態を確認し、同期します。  
 仕様上、再生開始/終了 のタイミングを完全に同期するものではありません。主に Later-joiner に再生時間を同期するためのコンポーネントとなります。  
 *Sync Volume* にチェックを入れると、音量も同期できるようになります。  
 
 ### Animator のパラメーター同期コンポーネント
 
-`Animator Parameter Sync` は、Transform ではなくアニメーターのパラメーター値を同期するコンポーネントです。要するにワールド版 ExpressionParameters です。  
+`Animator Parameter Sync` は(アニメーションの結果ではなく)アニメーターのパラメーター値を同期するコンポーネントです。要するにワールド版 ExpressionParameters です。  
 `Animator` が付いているオブジェクトに「Add Comppnent」から`Animator Parameter Sync` を検索してアタッチし、同期したいパラメーター名を *Parameter Names* に羅列してください。型は自動で判別しますが、プラットフォーム間で一致している必要があります。  
-float 型のパラメーターは設定することで、リモート視点で同期時の値の変化が滑らかになります。使い分けたい場合は `Animator Parameter Sync` を二つ付けて別々に設定してください。  
+float 型のパラメーターはリモート視点で値の変化をなだらかにする補間機能があります。使い分けたい場合は `Animator Parameter Sync` を二つ付けて別々に設定してください。  
 
 ## 高度な使い方
 

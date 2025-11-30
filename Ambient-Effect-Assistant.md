@@ -1,12 +1,12 @@
 # 概要
 
-ワールドの環境音や演出を更にいい感じにするために、AudioSource の再生位置・MeshRenderer の表示位置を可変にするギミック群です。  
+ワールドの環境音や演出を更にいい感じにするために、主に主観視点を基準に音源の再生位置やメッシュのカリング状態を可変にするギミック群です。  
 
 AudioSource や AudioReverbZone の距離減衰は通常、球状にしか設定できません。そのため、細長かったり複雑な形状をした音の発生源を表現しようとすると、大量の AudioSource を置く必要がありました。  
 このギミックは、距離減衰開始範囲の形状を、指定したコライダーの形に拡張できます。これにより、AudioSource の設置数を節約する事ができます。  
 
-一部の視界オーバーライド系シェーダー同士は干渉する事があるため、部分的にだけ表示したい場合があります。  
-このギミックで、指定した境界面やコライダーの範囲内にプレイヤーのビューポイント(メインカメラ)がある間だけメッシュオブジェクトを表示させられるため、同時に一つの視界オーバーライド系シェーダーだけを適用する、といった運用ができます。  
+一部の視界オーバーライド系シェーダー同士は干渉する事があるため、エリアごとに別々の表示をしたい場合があります。  
+このギミックで、指定した境界面やコライダーの範囲内にプレイヤーの主観視点(ビューポイント)がある間だけメッシュオブジェクトを表示させられるため、同時に一つの視界オーバーライド系シェーダーだけを適用する、といった運用ができます。  
 
 また、プレイヤーが衝突した時に、衝突したコライダーとの接触点から音やパーティクルを出せるようにするギミックが入っています。  
 
@@ -22,29 +22,25 @@ AudioSource や AudioReverbZone の距離減衰は通常、球状にしか設定
 
 ![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/01f34ecc-81db-4880-a0df-c6b2d60063dc)
 
-このギミックは、指定したコライダーの範囲内で、指定した `Audio Source` コンポーネントのオブジェクトを受け取った座標に動かす `Flexible Spatial Audio` コンポーネントと、 `Flexible Spatial Audio` にローカルプレイヤーのビューポイント座標を渡す `ViewPoint Tracker` コンポーネントで構成されています。  
-`ViewPoint Tracker` は複数設置しても動きますが、基本的にシーン中に1個だけ置いて使い回してください。  
+このギミックは、指定したコライダーの範囲内で指定した `Audio Source` コンポーネントのオブジェクトを受け取った座標に動かす `Flexible Spatial Audio` コンポーネントです。  
 `Flexible Spatial Audio` は音を設置したいエリアの数だけシーンに追加してください。  
-リバーブ効果エリアを設置したい場合は、同様に `Flexible Revetb Zone` を設置したいエリアの数だけシーンに追加してください。  
 
-> [!NOTE]
-> *Packages > Fukuro Udon > Samples > AmbientSoundAssistant* にサンプルプレハブが入っています。構成の参考にしてください。  
-> **Flexible Spatial Audio**, **Flexible ReverbZone** を追加したい時は、 *Packages > Fukuro Udon > Runtime > AmbientSoundAssistant > Prefabs* に入っています。
+*Packages > Fukuro Udon > Runtime > AmbientSoundAssistant > Prefabs* に **Flexible Spatial Audio**, **Flexible ReverbZone** が入っています。  　
 
-設置した `Flexible Spatial Audio` は全て `ViewPoint Tracker` の *View Point Reveiver* 配列に追加してください。  
-`Flexible Spatial Audio` の *Decay Sound* に鳴らしたい `Audio Source` をセットしてください。
-ローカルプレイヤーがコライダー範囲 ＋ *Decay Sound* の *Max Distance* ＋ *Effective Range Offset* の範囲内にいる間、 `Audio Source` コンポーネントが有効になります。再生管理はしませんので、 *Play on Awake* にチェックを入れておいてください。  
+`Flexible Spatial Audio` の *Decay Sound* に鳴らしたい `Audio Source` をセットしてください。  
+ローカルプレイヤーがコライダー範囲 ＋ *Decay Sound* の *Max Distance* ＋ *Effective Range Offset* の範囲内にいる間、 `Audio Source` コンポーネントが再生されます。  
 
 > [!NOTE]
 > ローカルプレイヤーがコライダーより内側に居る間は、常にビューポイントにピッタリ重なった状態になります。Volumetric Radius を0.2～0.5くらい入れておくのを推奨します。  
-> *Innner Sound* にも `Audio Source` をセットしている場合は、ローカルプレイヤーがコライダーの内側にいる間、 *Innner Sound* が有効になり、 *Decay Sound* が無効になります。そのため、 *Innner Sound* は **2Dオーディオ設定** にしておくことを推奨します。
+> *Innner Sound* にも `Audio Source` をセットしている場合は、ローカルプレイヤーがコライダーの内側にいる間、 *Innner Sound* が再生され、 *Decay Sound* が停止します。そのため、 *Innner Sound* は **2Dオーディオ設定** にしておくことを推奨します。  
+
+リバーブ効果エリアを設置したい場合は、同様に `Flexible Revetb Zone` を設置したいエリアの数だけシーンに追加してください。  
 
 *Area* 配列には `Sphere Collider`, `Capsule Collider`, `Box Collider`, Convex をオンにした`Mesh Collider` がセット可能です。一つ以上セットしてください。複数セットすると一つの複合コライダーとして計算します。  
 
 > [!NOTE]
 > コライダーは範囲内かの計算にのみ使っているため、有効である必要はありますが衝突判定は不要です。そのため、「**UI**」レイヤーに設定することを推奨します。  
-
-`Flexible RevetbZone` も同様に、設置したものを全て `ViewPoint Tracker` の *View Point Reveiver* 配列に追加してください。*Reverb Zone* にセットした `Audio Revetb Zone` が、コライダーの範囲内でローカルプレイヤーのビューポイントに追従します。  
+> 動的に Area 対象のコライダーを無効にしたり動かした後は RecalculateAreaBounds() を実行しないと正しく判定が取れません。  
 
 ### メッシュ表示切り替えギミック
 
@@ -58,13 +54,12 @@ GameObjects 配列にはゲームオブジェクトならなんでもセット�
 
 > [!NOTE]
 > コライダーは範囲内かの計算にのみ使っているため、有効である必要はありますが衝突判定は不要です。そのため、「**UI**」レイヤーに設定することを推奨します。  
+> 動的に Area 対象のコライダーを無効にしたり動かした後は RecalculateAreaBounds() を実行しないと正しく判定が取れません。  
 
 囲う必要がなく特定の境界面の片側全てでのみ有効になれば良いメッシュに対しては、 `Boundary Culling` が使えます。  
 境界面は、Point にセットしたオブジェクトの座標を基点として、Normal で Point オブジェクト基準の法面を決める形で指定します。例えば(0, 1, 0)では、Y軸が垂線となる平面を境界面として、Y+側が内側となります。  
 
 ![image](https://github.com/user-attachments/assets/2ed24ef2-fd83-400c-8b8c-e50e7329eb74)
-
-このギミックは `ViewPoint Tracker` と連携して使用する前提です。設置した `Area Culling` や `Boundary Culling` は全て `ViewPoint Tracker` の *View Point Reveiver* 配列に追加してください。(上記の距離減衰ギミックと併用する場合、同じ一つの `ViewPoint Tracker` を共用できます。)  
 
 ### UI の距離フェードギミック
 
@@ -78,8 +73,6 @@ Unity には [Canvas Group](https://docs.unity3d.com/ja/2022.3/Manual/class-Canv
 *Fade Start* より近いと Aplha = 1、*Fade End* より遠いと Aplha = 0、*Fade Start* ～ *Fade End* 間にいる間はその位置に応じて Aplha値が線形比例します。  
 なお、*Fade Start* > *Fade End* に値を設定すると、*Fade Start* より遠いと Aplha = 1、*Fade End* より近いと Aplha = 0 に反転します。  
 また、Alpha値が 0 になっている間は *Interactable* も無効になります。  
-
-このギミックは `ViewPoint Tracker` と連携して使用する前提です。設置した `Canvas Distance Fade` は全て `ViewPoint Tracker` の *View Point Reveiver* 配列に追加してください。(他のギミックと同じく、一つの `ViewPoint Tracker` を共用できます。)  
 
 ### プレイヤー衝突エフェクト発生ギミック
 
@@ -97,26 +90,14 @@ Unity には [Canvas Group](https://docs.unity3d.com/ja/2022.3/Manual/class-Canv
 
 ## 高度な使い方
 
-### ViewPoint Tracker
-
-PostLateUpdate() を分散したくなかった副産物として用意した、ローカルプレイヤーのビューポイントが更新される度にその座標を渡してくれる一元管理ギミックです。  
-*View Point Receiver* 配列には `IViewPointReceiver` を継承したU#コンポーネントをセットすることができ、下記メソッドに、ローカルプレイヤーのビューポイント座標を毎フレーム送信します。  
-
-```csharp
-public override void ReceiveViewPoint(Vector3 position, Quaternion rotation) { }
-```
-
-publicな *viewPointPosition* 変数(Vector3型)を持つ *UdonBehaviour* コンポーネントを *Position Receiver* 配列にセットすると、ビューポイント座標に変化があったフレーム毎に、その変数にビューポイント座標を書き込みます。  
-同様に、public な *viewPointRotation* 変数(Quaternion)を持つ *UdonBehaviour* コンポーネントを *Rotation Receiver* 配列にセットすると、ビューポイントの向きに変化があったフレーム毎に、その変数にビューポイント回転を書き込みます。  
-
 ### Flexible Spatial Audio
 
 以下のパラメーターがあります。  
 
 - Decay Sound ： ここにセットした `Audio Source` が Area にセットしたコライダーの範囲で、ローカルプレイヤーのビューポイントに最接近します。  
-- Inner Sound ： (オプション) Area にセットしたコライダーの範囲にローカルプレイヤーのビューポイントがある間、ここにセットした `Audio Source` が有効になり、Decay Sound の `Audio Source` が無効になります。また、Innner Sound もローカルプレイヤーのビューポイントに最接近します。  
-- Effective Range Offset ： 負荷対策のため、ローカルプレイヤーのビューポイントが最寄り Area コライダー接面から「Decay Sound の Max Distance ＋ Effective Range Offset」距離以上離れている間、Decay Sound の `Audio Source` を無効にします。  
-- Area ： `Sphere Collider`, `Capsule Collider`, `Box Collider`, Convex をオンにした `Mesh Collider` がセット可能です。一つ以上セットしてください。複数セットすると一つの複合コライダーとして計算します。
+- Inner Sound ： (オプション) Area にセットしたコライダーの範囲にローカルプレイヤーのビューポイントがある間、ここにセットした `Audio Source` が再生され、Decay Sound の `Audio Source` が停止します。また、Innner Sound もローカルプレイヤーのビューポイントに最接近します。  
+- Effective Range Offset ： 負荷対策のため、ローカルプレイヤーのビューポイントが最寄り Area コライダー接面から「Decay Sound の Max Distance ＋ Effective Range Offset」距離以上離れている間、Decay Sound の `Audio Source` を停止します。  
+- Area ： `Sphere Collider`, `Capsule Collider`, `Box Collider`, Convex をオンにした `Mesh Collider` がセット可能です。一つ以上セットしてください。複数セットすると一つの複合コライダーとして計算します。  
 
 ### Flexible Reverb Zone
 
@@ -150,8 +131,8 @@ publicな *viewPointPosition* 変数(Vector3型)を持つ *UdonBehaviour* コン
 
 - Renderers ： ローカルプレイヤーのビューポイントが指定した境界面内にある間、ここにセットした `Renderer` 系コンポーネントが有効になります。逆に境界面外にある間は無効になります。  
 - Game Objects ： ローカルプレイヤーのビューポイントが Area にセットしたコライダーの範囲内にある間、ここにセットしたゲームオブジェクトがアクティブになります。逆にコライダーの範囲外にある間は非アクティブになります。  
-- Point ： 境界面の基準点となるオブジェクト。(ワールド空間)  
-- Normal ： Point オブジェクトのどの法面を境界面とするか指定します。例えば(0, 1, 0)では、Y軸が垂線となる平面を境界面として、Y+側が内側となります。
+- Point ： 境界面の基準点となるオブジェクト。未設定の場合はこのオブジェクト自身の座標となります。  
+- Normal ： Point オブジェクトを基準に境界面を指定します。例えば(0, 1, 0)にすると、Y軸が垂線となる平面すなわちXZ平面を境界面になり、Y+側が内側となります。  
 
 ### Canvas Distance Fade
 
@@ -174,3 +155,15 @@ publicな *viewPointPosition* 変数(Vector3型)を持つ *UdonBehaviour* コン
 - Pool Size ： プレハブを Instantiate(複製)する個数。この数まで同時にアクティブ化可能になります。ワールド読み込みの負荷が高い場合は値を下げてください。最大32。
 - Normal ： 衝突を受け付ける”法面”を規定します。(0, 0, 0)以外に設定すると、反対方向からの衝突を無視するようになります。ローカル座標系です。デフォルトは(0, 1, 0)、つまりこのコライダーに上から衝突した時だけ反応します。
 - Effect Time ： アクティブになったプレハブは、この時間が経過後に非アクティブに戻ります。単位：秒
+
+### ViewPoint Tracker (Obsolete)
+
+ローカルプレイヤーのビューポイントが更新される度にその座標を渡してくれる一元管理ギミックです。  
+*View Point Receiver* 配列には `IViewPointReceiver` を継承したU#コンポーネントをセットすることができ、下記メソッドに、ローカルプレイヤーのビューポイント座標を毎フレーム送信します。  
+
+```csharp
+public override void ReceiveViewPoint(Vector3 position, Quaternion rotation) { }
+```
+
+publicな *viewPointPosition* 変数(Vector3型)を持つ *UdonBehaviour* コンポーネントを *Position Receiver* 配列にセットすると、ビューポイント座標に変化があったフレーム毎に、その変数にビューポイント座標を書き込みます。  
+同様に、public な *viewPointRotation* 変数(Quaternion)を持つ *UdonBehaviour* コンポーネントを *Rotation Receiver* 配列にセットすると、ビューポイントの向きに変化があったフレーム毎に、その変数にビューポイント回転を書き込みます。  

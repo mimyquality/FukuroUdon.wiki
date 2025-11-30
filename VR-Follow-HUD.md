@@ -1,12 +1,12 @@
 # 概要
 
-VR において、視界にピッタリ張り付く HUD(Head Up Display、いわゆるオーバーレイ表示)は VR 酔いに繋がると言われています。  
-このギミックは、VR 酔い対策として、HUD をビューポイントの移動に遅延して追従させる UDON ギミックです。  
-パラメーターで位置と回転を別々に設定でき、遅延させずに同期させる事も可能です。
+VR において、視界にピッタリ張り付く HUD(Head Up Display、いわゆるオーバーレイ表示)は VR 酔いに繋がると言われていました。  
+このギミックはその理論を元に、HUD をビューポイントの移動に遅延して追従させる UDON ギミックです。  
+パラメーターで位置と回転を別々に設定でき、遅延させずに同期させる事も可能です。  
 また、追従箇所を指定する事ができるので、HUD 以外の用途にも応用できます。  
 
-昨今の HMD は焦点距離がビューポイントから前方に2m程度で設定してあるそうです。  
-本ギミックに添付のサンプルは、ビューポイントから2m前方に *Render Mode* が *World Space* のuGUIキャンバスが表示されるよう調整してあります。
+一般的な HMD は焦点距離がビューポイントから前方に2m程度で設定してあるそうです。  
+本ギミックに添付のサンプル Prefab は、ビューポイントから2m前方に *Render Mode* が *World Space* の Canvas が表示されるよう調整してあります。  
 なお、そのままだと2m以内にあるオブジェクトにUIが隠れてしまうので、必要な人は別途対策してください。  
 参考リンク ：  
 [TextMeshPro を常に最前面に表示させる](https://xrdnk.hateblo.jp/entry/textmeshpro_overlay)  
@@ -18,19 +18,25 @@ VR において、視界にピッタリ張り付く HUD(Head Up Display、いわ
 
 ## パッケージ内容
 
-- VR Fllow HUD ギミック
+- 主観視点または VRCカメラに遅延追従するギミック
+- トラッキング部位に遅延追従するギミック
 
 ## 使い方
 
-*Packages > Fukuro Udon > Samples > VRFollowHUD* にサンプルプレハブが入っています。  
-プレハブを Hierarchy に置くだけで、 `VR Follow HUD` がアタッチさているオブジェクトがローカルプレイヤーに追従するようになっています。  
-追従させたいオブジェクトにこのコンポーネントを「Add Component」から直接アタッチしてもOKです。
+*Packages > Fukuro Udon > Samples > VRFollowHUD* にサンプル Prefab が入っています。  
+**CameraFollowTracker_sample** はプレイヤーの主観視点(または VRCカメラ)に遅延追従する Canvas が組み込まれています。通常はこちらをお使いください。  
+**TrackingFollowTracker_sample** はプレイヤーの指定したトラッキング部位(初期値は頭)に遅延追従する旧式です。  
+プレハブを Hierarchy に置くだけで、このプレハブがプレイヤーの主観視点に遅延追従するようになっています。  
+
+遅延追従が不要な場合は、ピッタリ追従する *LocalPlayerCameraTracker*, *LocalPlayerTrackingTracker* もあります。遅延処理が無い分軽量です。  
+このコンポーネントを「Add Component」から直接アタッチしてください。  
 
 > [!IMPORTANT]
 > 表示したい内容は各自で用意してください。
 
 ### パラメーターについて
 
+- Tracking Point ： 追従箇所を指定します。ScreenCamera(主観視点)/PhotoCamera(VRCカメラ) から選択できます
 - Tracking Point ： 追従箇所を指定します。Head/Right Hand/Left Hand/Origin(ルームスケールの原点)/AvatarRoot から選択できます
 - Enable Position : 有効にすると、位置がTracking Pointに向かって追従するようになります。
 - Enable Rotation : 有効にすると、向きがTracking Pointに向かって追従するようになります。
@@ -46,10 +52,6 @@ VR において、視界にピッタリ張り付く HUD(Head Up Display、いわ
 - Lock Roll ： 有効にすると、Z軸回転のみ遅延せずに同期します
 - Lock Pitch ： 有効にすると、X軸回転のみ遅延せずに同期します
 - Lock Yaw ： 有効にすると、Y軸回転のみ遅延せずに同期します
-
-> [!NOTE]
-> このギミック自体はパラメーターの *Tracking Point* で指定した部位に追従するだけのギミックです。そのため、色々応用が利くと思います。また、一部のパラメーターは他の Udon Graph、U#から操作可能です。  
-> 遅延追従が不要の場合は、余分なパラメーターや処理を省いた、 `LocalPlayer Tracking Tracker` コンポーネントを使えます。
 
 ## サンプル
 
