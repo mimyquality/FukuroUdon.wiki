@@ -27,7 +27,7 @@ AudioSource や AudioReverbZone の距離減衰は通常、球状にしか設定
 
 空のゲームオブジェクトに `Flexible Spatial Audio` コンポーネントをアタッチして、*Decay Sound* に制御したい `Audio Source` をセットしてください。  
 ローカルプレイヤーの頭トラッキング座標が Area で指定したコライダー範囲 ＋ *Decay Sound* の *Max Distance* ＋ *Effective Range Offset* の範囲内にいる間、 `Audio Source` コンポーネントが再生され、コライダーの範囲内でローカルプレイヤーの頭トラッキング座標に最接近します。  
-ローカルプレイヤーの頭トラッキング座標が Area コライダーの内側に居る間は、常に頭トラッキング座標にピッタリ重なった状態になります。よって、Volumetric Radius を0.2～0.5くらい入れておくのを推奨します。  
+ローカルプレイヤーの頭トラッキング座標が Area コライダーの内側に居る間、音量を *Inside Volume Multiplier* の倍率で変更する事が出来ます。Area コライダーの内側に居る間は常に頭トラッキング座標にピッタリ重なった状態になります。よって、Volumetric Radius を0.2～0.5くらい入れておくのを推奨します。  
 *Innner Sound* にも `Audio Source` をセットしている場合は、ローカルプレイヤーの頭トラッキング座標がコライダーの内側にいる間、 *Decay Sound* が停止され、代わりに *Innner Sound* が再生されます。そのため、*Innner Sound* は **2Dオーディオ設定** にしておくことを推奨します。  
 
 リバーブ効果範囲を拡張したい場合は、同様に `Flexible Revetb Zone` を設定してください。Area に指定するコライダーは被ってても大丈夫です。  
@@ -84,17 +84,19 @@ Unity には [Canvas Group](https://docs.unity3d.com/ja/2022.3/Manual/class-Canv
 
 > [!NOTE]
 > Area 配列で範囲指定するコンポーネントにおいて、Area 対象コライダーは範囲内かの計算にのみ使っているため、有効である必要はありますが衝突判定は不要です。そのため、「**UI**」レイヤーに設定することを推奨します。  
-> Area 対象のコライダーは静置されている前提で判定します。対象コライダーを動的に無効にしたり移動させる場合、移動後に RecalculateAreaBounds() を実行してください。  
-> なお、RecalculateAreaBounds() を毎フレーム実行するような使い方は推奨されません。  
+> *Area is Static* にチェックが入っていると、Area 対象のコライダーが動かない前提で計算するため低負荷になります。この状態で対象コライダーを動的に無効にしたり移動させた場合、移動後に RecalculateAreaBounds() を実行してください。毎フレーム移動するような使い方なら *Area is Static* のチェックは外してください。  
 
 ### Flexible Spatial Audio
 
 以下のパラメーターがあります。  
 
 - Decay Sound ： ここにセットした `Audio Source` が Area にセットしたコライダーの範囲で、ローカルプレイヤーの頭トラッキング座標に最接近します。  
-- Inner Sound ： (オプション) Area にセットしたコライダーの範囲にローカルプレイヤーの頭トラッキング座標がある間、ここにセットした `Audio Source` が再生され、Decay Sound の `Audio Source` が停止します。また、Innner Sound もローカルプレイヤーの頭トラッキング座標に最接近します。  
 - Effective Range Offset ： 負荷対策のため、ローカルプレイヤーの頭トラッキング座標が最寄り Area コライダー接面から「Decay Sound の Max Distance ＋ Effective Range Offset」距離以上離れている間、Decay Sound の `Audio Source` を停止します。  
+- Inside Volume Multiplier : ローカルプレイヤーの頭トラッキング座標が Area コライダーの内側にある間、Decay Sound の音量にこの倍率を掛けます。  
+- Inside Volume Duration : Area コライダーに侵入した/から出た時の音量の変化を、この時間だけかけてスムージングします。  
+- Inner Sound ： (オプション) ローカルプレイヤーの頭トラッキング座標が Area コライダーの内側にある間、ここにセットした `Audio Source` が再生され、Decay Sound の `Audio Source` が停止します。また、Innner Sound もローカルプレイヤーの頭トラッキング座標に最接近します。  
 - Area ： `Sphere Collider`, `Capsule Collider`, `Box Collider`, Convex をオンにした `Mesh Collider` がセット可能です。一つ以上セットしてください。複数セットすると一つの複合コライダーとして計算します。  
+- Area is Static : チェックすると、Area 配列にセットしたコライダーは動かないものとして扱います。  
 
 ### Flexible Reverb Zone
 
@@ -102,6 +104,7 @@ Unity には [Canvas Group](https://docs.unity3d.com/ja/2022.3/Manual/class-Canv
 
 - Reverb Zone ： ここにセットした `Audio Reverb Zone` が Area にセットしたコライダーの範囲で、ローカルプレイヤーの頭トラッキング座標に最接近します。  
 - Area ： `Sphere Collider`, `Capsule Collider`, `Box Collider`, Convex をオンにした `Mesh Collider` がセット可能です。一つ以上セットしてください。複数セットすると一つの複合コライダーとして計算します。  
+- Area is Static : チェックすると、Area 配列にセットしたコライダーは動かないものとして扱います。  
 
 ### Flexible Transform
 
@@ -112,6 +115,7 @@ Unity には [Canvas Group](https://docs.unity3d.com/ja/2022.3/Manual/class-Canv
 - Position Only ： チェックすると、Transform の位置(Position)のみを制御し、回転方向(Rotation)は動かしません。  
 - Inactive Out Of Range ： チェックすると、ローカルプレイヤーの頭トラッキング座標が Active Range で指定した距離以上 Target から離れた時、Target オブジェクトを非アクティブにします。最接近するとアクティブになります。  
 - Area ： `Sphere Collider`, `Capsule Collider`, `Box Collider`, Convex をオンにした `Mesh Collider` がセット可能です。一つ以上セットしてください。複数セットすると一つの複合コライダーとして計算します。  
+- Area is Static : チェックすると、Area 配列にセットしたコライダーは動かないものとして扱います。  
 
 ### Area Culling
 
@@ -121,6 +125,7 @@ Unity には [Canvas Group](https://docs.unity3d.com/ja/2022.3/Manual/class-Canv
 - Game Objects ： ローカルプレイヤーのビューポイントが Area にセットしたコライダーの範囲内にある間、ここにセットしたゲームオブジェクトがアクティブになります。逆にコライダーの範囲外にある間は非アクティブになります。  
 - Invert ： 上記の有効・無効を反転します。つまり、ローカルプレイヤーのビューポイントが Area にセットしたコライダーの範囲内だと無効/非アクティブに、範囲外だと有効/アクティブになります。  
 - Area ： `Sphere Collider`, `Capsule Collider`, `Box Collider`, Convex をオンにした `Mesh Collider` がセット可能です。一つ以上セットしてください。複数セットすると一つの複合コライダーとして計算します。  
+- Area is Static : チェックすると、Area 配列にセットしたコライダーは動かないものとして扱います。  
 
 ### Boundary Culling
 
