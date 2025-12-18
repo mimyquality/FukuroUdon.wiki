@@ -35,7 +35,7 @@ VRChat のワールドに設置して、インスタンス内の全てのプレ�
 `PA Regulator` にはチャンネル機能があり、個別に有効無効を選べます。  
 有効にすると、条件に適合したプレイヤーにはまずチャンネル番号が割り振られるようになり、自身(ローカルプレイヤー)とチャンネル番号が一致した時のみ、その `PlayerAudio Regulator` の設定を適用するようになります。チャンネル番号が不一致の時の動作は *Channel Unmatch Mode* で選べます。  
 
-![image](https://github.com/user-attachments/assets/04f06d30-ab27-4c9e-87a8-51fa43f02c2f)
+![image](https://github.com/user-attachments/assets/1a0215f6-d386-4fc4-b3e2-8ea536d1fcdf)
 
 > [!TIP]
 > プライベートルーム的な設定にしたい場合、デフォルト(`PA Spervisor`)の音量をミュートに設定しておき、プライベートルームにチャンネル別にした `PA Regulator Area` を(優先度高めで)割り当て、通常会話ゾーンとして `PA Regulator Base` を(優先度最低で)割り当てる運用がオススメです。  
@@ -46,7 +46,7 @@ VRChat のワールドに設置して、インスタンス内の全てのプレ�
 `PA Regulator` には許可リスト機能があり、*Allowed Player Name List* 配列にプレイヤーの名前(Display Name)をセットすることで、その名前と一致するプレイヤーのみが条件にマッチするようになります。  
 主にイベントスタッフ専用の音量設定をしたい場合などに使う事を想定しています。  
 
-<img alt="image" src="https://github.com/user-attachments/assets/70801b47-2954-4cb3-b87b-c0ac27d241c6" />
+![image](https://github.com/user-attachments/assets/70801b47-2954-4cb3-b87b-c0ac27d241c6)
 
 > [!TIP]
 > 距離減衰を無効にするには、Udon からプレイヤーの声とアバターの音を2D音源化する事ができないため、Distance Near と Distance Far を両方最大値の999,999(m)に設定して疑似的に再現します。距離減衰せずに元の音量で聞こえるようになるため、Gain(ゲイン、増幅値)は0～5くらいの小さめの値にする事をオススメします。  
