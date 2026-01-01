@@ -3,14 +3,13 @@
 従来のミラースイッチは、複数の設定済みミラープレハブを切り替えて使うものが殆どでした。  
 このギミックでは、単一のミラープレハブに対して、その設定値を Udon から直接書き換え操作する事で、柔軟に切り替える事が出来るようにしたものです。  
 
-有り体に言うと、 `VRC Mirror Reflection` を操作するU#スクリプトセットです。
+有り体に言うと、 `VRC Mirror Reflection` を操作するU#スクリプトセットです。  
 
 ## 導入手順
 
 [[導入手順|Installation]]
 
-プレイヤーオンリーミラーには [VRCPlayersOnlyMirror (背景なし No background)](https://booth.pm/ja/items/2685621) のシェーダーを使用しています。
-このギミックをそのまま使う場合は、こちらも追加でインポートしてください。
+プレイヤーオンリーミラーには [VRCPlayersOnlyMirror (背景なし No background)](https://booth.pm/ja/items/2685621) のシェーダーを使用しています。このギミックをそのまま使う場合は、こちらも追加でインポートしてください。  
 
 ## パッケージ内容
 
@@ -20,11 +19,17 @@
 
 ## 使い方
 
-*Packages > Fukuro Udon > Samples > MirrorTuner* フォルダー内にあるプレハブをHierarchyに置いて、良い感じに位置調整してください。また、ワールドの雰囲気に合わせてスイッチのテキストやメッシュはお好みで改変してください。  
+*Packages > Fukuro Udon > Samples > MirrorTuner* フォルダー内にあるプレハブを Hierarchy に置いて、良い感じに位置調整してください。また、ワールドの雰囲気に合わせてスイッチのテキストやメッシュはお好みで改変してください。  
 *Profile* オブジェクト内の各ミラープロファイルの設定を調節する事で、そのプロファイルに切り替えた時に、その内容がミラーに反映されます。  
 プロファイルオブジェクトを増減させた場合は、 *Mirror* オブジェクトの `Mirror Tuner` コンポーネントの配列も増減させてください。なお、 `Mirror Profile Change Switch`  のターゲット番号が指定するものは、この配列番号です。  
 
 ![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/a645c9db-bd2e-49b5-8577-f13da9be9a65)
+
+ミラーから一定距離以上離れると、スイッチをオンにしていてもミラーを非表示にする機能付きのサンプル Prefab もあります。  
+これは [[AmbientEffect Assistant の Area Culling|Ambient-Effect-Assistant#メッシュ表示切り替えギミック]] を採用して実現していて、ミラースイッチをオフにし忘れたまま離れても無駄な負荷にならないよう自動的にミラーを非表示にしておく事ができます。  
+ミラーが見える範囲は **VisibleArea** オブジェクトの Box Collider の大きさで調整してください。一時的にアクティブにしてギズモを見ながら調整するとやりやすいです。  
+
+![image](https://github.com/user-attachments/assets/5459f62c-46d3-4252-a5d7-1b6ebf09db5b)
 
 ## 高度な使い方
 
@@ -33,10 +38,10 @@
 `VRC Mirror Reflection` を前提としたスクリプトです。  
 `VRC Mirror Reflection` のエイリアスとなるプロパティと、以下の追加メソッドとプロパティが扱えます。
 
-| 型・返り値 | 名前         | 説明                                                                        |
+| 型・返り値 | 名前 | 説明 |
 | ------ | ------------ | --------------------------------------------------------------------------- |
-| bool   | DisablePixelLights | `VRCMirrorReflection.m_DisablePixelLights` のエイリアスです。  |
-| bool   | TurnOffMirrorOcclusion | `VRCMirrorReflection.TurnOffMirrorOcclusion` のエイリアスです。 |
+| bool | DisablePixelLights | `VRCMirrorReflection.m_DisablePixelLights` のエイリアスです。 |
+| bool | TurnOffMirrorOcclusion | `VRCMirrorReflection.TurnOffMirrorOcclusion` のエイリアスです。 |
 | LayerMask | ReflectLayers | `VRCMirrorReflection.m_ReflectLayers` のエイリアスです。 |
 | MirrorClearFlags | CameraClearFlags | `VRCMirrorReflection.cameraClearFlags` のエイリアスです。 |
 | Material | CustomSkybox | `VRCMirrorReflection.customSkybox` のエイリアスです。 |
@@ -76,14 +81,15 @@ Custom Shader は代わりとして、ミラーメッシュのマテリアルを
 
 以下の public メソッドがあります。  
 
-| 返り値 | 名前          | 説明                                       |
+| 返り値 | 名前 | 説明 |
 | ------ | ------------ | ------------------------------------------ |
-| void   | SetProfile() | 実行するとインタラクトと同じ処理を実行します。 |
+| void | SetProfile() | 実行するとインタラクトと同じ処理を実行します。 |
 
-### Mirror Toggle Switch
+### Mirror Toggle Switch (Obsolete)
 
 インタラクトする度に、 *Target List* にセットした全オブジェクトのアクティブ状態を反転するスクリプトです。  
-ミラー専用のような名前になっていますが，汎用的に使えます。
+ミラー専用のような名前になっていますが，汎用的に使えます。  
+サンプルプレハブのこのコンポーネントは [[ActiveRelay by Interact|Active-Relay#activerelay-by-interact]] に置き換えられました。  
 
 ## サンプル
 
