@@ -65,7 +65,7 @@ VRChatのワールドに設置できる、uGUI を使ったスライドショー
 ### Literature
 
 スライドセットの1単位にあたり、ここにテクスチャーをセットします。  
-`Image` コンポーネントの *Source Image* にセットしたものはVRC上では無視されます。
+`Image` コンポーネントの *Source Image* にセットしたものは VRChat 上では無視されます。
 
 ![SSs_literature](https://user-images.githubusercontent.com/86596687/194871367-210c77b6-d9e1-44d2-958c-ff688ce50fbc.png)
 
@@ -87,7 +87,20 @@ VRChatのワールドに設置できる、uGUI を使ったスライドショー
 
 1. 登録したい機能に合わせた uGUI コンポーネントを `SSs_Controller` にセットする。
 2. uGUIコンポーネントの *OnValueChanged()* または *OnClick()* イベントに `SSs_Controller` コンポーネントをセットし、実行するイベントに *UdonBehaviour.SendCustomEvent(string)* を選択、引数に対応するイベント名を入力します。  
-   (SSs_Controllerの下段にイベント名の一覧があります。コピペ用にお使いください)  
+   イベントとして、以下のメソッドがあります。  
+
+| 返り値 | 名前 | 説明 |
+| ------ | --- | ---- |
+| void | OnPageNext() | Literature が表示するスライドを次送りします。 |
+| void | OnPagePrev() | Literature が表示するスライドを前戻しします。 |
+| void | OnPageSlide() | Literature が表示するスライドを `Page Slider` で指定されたページ番号に移動します。 |
+| void | OnIndexNext() | 次のスライドセットに切り替えます。 |
+| void | OnIndexPrev() | 前のスライドセットに切り替えます。 |
+| void | OnIndexSlide() | `Index Slider` で指定された番号のスライドセットに切り替えます。 |
+| void | OnIsGlobal() | 実行すると `Is Global` の *IsOn* 状態を SmartSlideshow の Is Global 設定に反映します。 |
+| void | OnPageLink() | 実行すると `Page Link` の *IsOn* 状態を SmartSlideshow の Page Link 設定に反映します。 |
+| void | OnPageLoop() | 実行すると `Page Loop` の *IsOn* 状態を SmartSlideshow の Page Loop 設定に反映します。 |
+| void | OnAutoSlide() | 実行すると `Auto Slide Slider` の *Value* 状態を SmartSlideshow の Auto Slide 設定に反映します。 |
 
 以下は PageNext ボタンを登録する場合の例です。
 
