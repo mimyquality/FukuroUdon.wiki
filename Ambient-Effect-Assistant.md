@@ -20,7 +20,7 @@ AudioSource や AudioReverbZone の距離減衰は通常、球状にしか設定
 
 ### 距離減衰拡張ギミック
 
-![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/01f34ecc-81db-4880-a0df-c6b2d60063dc)
+![image](https://github.com/user-attachments/assets/d47fc4f0-8816-4379-8738-ab78e3c01253)
 
 通常球状にしか設定できない AudioSource や AudioReverbZone の距離減衰範囲設定を、コライダーを組み合わせて拡張する目的のギミックです。  
 *Packages > Fukuro Udon > Samples > AmbientSoundAssistant* に **Flexible Spatial Audio**, **Flexible ReverbZone** の設定例 Prefab が入っています。  
@@ -39,7 +39,7 @@ AudioSource や AudioReverbZone の距離減衰は通常、球状にしか設定
 Unity において、カメラの視界外かを判定しメッシュの描写をスキップする手段としては Occlusion Culling と LOD Group (機能の応用)があります。しかしこれらにはそれぞれ一長一短があります。  
 そこで第三の選択肢として、ビューポイントの位置のみを元にメッシュを非表示にするのが、本ギミックの本懐です。例えば、プレイヤーが隔離された部屋から部屋へ移動するのに合わせて表示する物をパッと切り替えたい用途に向きます。  
 
-![image](https://github.com/user-attachments/assets/26208849-683b-4d00-ae3b-2690c7048ca4)
+![image](https://github.com/user-attachments/assets/fceafc1f-8783-4491-9cba-a0b184062ade)
 
 空のゲームオブジェクトに `Area Culling` コンポーネントをアタッチして、表示切り替えをしたいメッシュをセットしてください。  
 Renderers 配列には Renderer型(`Mesh Renderer`, `SkinnedMesh Renderer`, `Sprite Renderer`, etc...)がセット可能です。  
