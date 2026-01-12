@@ -63,28 +63,28 @@ ObjectPool の *Pool* 配列に登録されたオブジェクトが Dust Box と
 `VRC Object Pool` を前提としたスクリプトです。  
 `VRC Object Pool` のエイリアスとなるメソッド・プロパティを含む、以下の追加メソッドとプロパティが扱えます。
 
-| 返り値       | 名前               | 説明                                                                                                                    |
-| ------------ | ------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| GameObject[] | Pool               | `VRCObjectPool.Pool` のエイリアスです                                                                                   |
-| Vector3[]    | StartPositions     | `VRCObjectPool.Pool` の各オブジェクトの初期位置                                                                          |
-| Quaternion[] | StartRotations     | `VRCObjectPool.Pool` の各オブジェクトの初期回転                                                                          |
-| GameObject   | LastSpawnedObject  | 最後にスポーンしたオブジェクト。一度も TryToSpawn に成功していない場合はnull                                                |
-| int          | CountAll           | 有効なプールオブジェクトの総数                                                                                            |
-| int          | CountActive        | アクティブになっているオブジェクトの数                                                                                    |
-| int          | CountInactive      | 非アクティブになっているオブジェクトの数                                                                                  |
-| void         | Shuffle()          | `VRCObjectPool.Shuffle()` のエイリアスです                                                                              |
-| GameObject   | TryToSpawn()       | `VRCObjectPool.TryToSpawn()` のエイリアスです。返り値：スポーンに成功した時はその GameObject、それ以外は null               |
-| GameObject[] | SpawnAll()         | プール内の全てのオブジェクトが出るまで TryToSpawn します。返り値：スポーンに成功した GameObject が含まれた GameObject[] 配列  |
-| void         | Return(GameObject) | `VRCObjectPool.Return(GameObject)` のエイリアスです                                                                     |
-| void         | Return()           | プールの要素番号が最も若いアクティブオブジェクトを Return します                                                            |
-| void         | Return(int)        | Return するオブジェクトをプールの要素番号で指定して Return します                                                          |
-| void         | ReturnAll()        | 全てのプールオブジェクトを Return します                                                                                  |
-| void         | CallShuffle()      | `SendCustomNetworkEvent()` から呼び出す用の `Shuffle()` です                                                             |
-| void         | CallTryToSpawn()   | `SendCustomNetworkEvent()` から呼び出す用の `TryToSpawn()` です                                                          |
-| void         | CallSpawnAll()     | `SendCustomNetworkEvent()` から呼び出す用の `SpawnAll()` です                                                            |
-| void         | CallReturnFirst()  | `SendCustomNetworkEvent()` から呼び出す用の `Return()` です                                                              |
-| void         | CallReturn(int)    | `SendCustomNetworkEvent()` から呼び出す用の `Return(int)` です                                                           |
-| void         | CallReturnAll()    | `SendCustomNetworkEvent()` から呼び出す用の `ReturnAll()` です                                                           |
+| 返り値 | 名前 | 説明 |
+| ----- | ---- | ---- |
+| GameObject[] | Pool | `VRCObjectPool.Pool` のエイリアスです |
+| Vector3[] | StartPositions | `VRCObjectPool.Pool` の各オブジェクトの初期位置 |
+| Quaternion[] | StartRotations | `VRCObjectPool.Pool` の各オブジェクトの初期回転 |
+| GameObject | LastSpawnedObject | 最後にスポーンしたオブジェクト。一度も TryToSpawn に成功していない場合はnull |
+| int | CountAll | 有効なプールオブジェクトの総数 |
+| int | CountActive | アクティブになっているオブジェクトの数 |
+| int | CountInactive | 非アクティブになっているオブジェクトの数 |
+| void | Shuffle() | `VRCObjectPool.Shuffle()` のエイリアスです |
+| GameObject | TryToSpawn() | `VRCObjectPool.TryToSpawn()` のエイリアスです。返り値：スポーンに成功した時はその GameObject、それ以外は null |
+| GameObject[] | SpawnAll() | プール内の全てのオブジェクトが出るまで TryToSpawn します。返り値：スポーンに成功した GameObject が含まれた GameObject[] 配列 |
+| void | Return(GameObject) | `VRCObjectPool.Return(GameObject)` のエイリアスです |
+| void | Return() | プールの要素番号が最も若いアクティブオブジェクトを Return します |
+| void | Return(int) | Return するオブジェクトをプールの要素番号で指定して Return します |
+| void | ReturnAll() | 全てのプールオブジェクトを Return します |
+| void | CallShuffle() | `SendCustomNetworkEvent()` から呼び出す用の `Shuffle()` です |
+| void | CallTryToSpawn() | `SendCustomNetworkEvent()` から呼び出す用の `TryToSpawn()` です |
+| void | CallSpawnAll() | `SendCustomNetworkEvent()` から呼び出す用の `SpawnAll()` です |
+| void | CallReturnFirst() | `SendCustomNetworkEvent()` から呼び出す用の `Return()` です |
+| void | CallReturn(int) | `SendCustomNetworkEvent()` から呼び出す用の `Return(int)` です |
+| void | CallReturnAll() | `SendCustomNetworkEvent()` から呼び出す用の `ReturnAll()` です |
 
 ### ObjectPool Controller
 
@@ -101,11 +101,11 @@ ObjectPool の *Pool* 配列に登録されたオブジェクトが Dust Box と
 
 以下の public メソッドがあります。  
 
-| 返り値 | 名前       | 説明                                       |
-| ------ | --------- | ------------------------------------------ |
-| void   | Execute() | 実行するとインタラクトと同じ処理を実行します。 |
+| 返り値 | 名前 | 説明 |
+| ----- | ---- | ---- |
+| void | Execute() | 実行するとインタラクトと同じ処理を実行します。 |
 
 ## サンプル
 
 以下のワールドにサンプルを設置しています。  
-<https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b>
+<https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b>  
