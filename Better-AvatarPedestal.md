@@ -20,7 +20,7 @@
 2. Hierarchy に置いたプレハブの中にある **AvatarPedestal(scale0)** オブジェクトの `VRC Avatar Pedestal` の *Blueprint Id* に、着替えさせたいアバターの Blueprint ID を記入してください。自身がアップロードしたアバターの Blueprint ID は、VRCSDK コントロールパネルの Content Manager タブからコピーできます。アバターの公開設定が public である必要があります。  
    このオブジェクトは**非アクティブのまま**にしておいてください。  
 
-   ![image](https://github.com/user-attachments/assets/e5beac1f-b7be-4150-bc87-663d7aa17c16)
+   ![image](https://github.com/user-attachments/assets/53b1486b-8afe-4a51-968f-d75e8e7810c8)
 
 3. プレハブ内にある **AvatarModel** オブジェクトの子としてアバターのモデルを追加してください。  
 
