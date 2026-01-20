@@ -24,7 +24,7 @@
 
 3. プレハブ内にある **AvatarModel** オブジェクトの子としてアバターのモデルを追加してください。  
 
-   ![image](https://github.com/user-attachments/assets/5c1a95c5-df79-473b-be8d-aa50bc6d7458)
+   ![image](https://github.com/user-attachments/assets/205ab7f5-0189-49b8-859a-b25c05aa1eb8)
 
    アバターとしてアップロード出来るようセットアップされたアバターは、そのままではワールドプロジェクトに持ち込むことができません。アバタープロジェクトの方で一度 Manual Bake したり、`VRC Avatar Descriptor` 始めとするワールドプロジェクトでは使えないコンポーネントを全てそぎ落としてから、ワールドプロジェクトに持ち込みましょう。  
 
