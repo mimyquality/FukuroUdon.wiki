@@ -235,9 +235,10 @@ Hierarchy からオブジェクトを直接 D&D してもセットすること�
   - Normal : 配列にある全てに対し、このオブジェクトがアクティブになった時に *Use Gravity* を有効に、非アクティブになった時に無効にします。この動作は同期します
   - Invert : 配列にある全てに対し、このオブジェクトがアクティブになった時に *Use Gravity* を無効に、非アクティブになった時に有効にします。この動作は同期します
 - Respawn
-  - NoChange : 何もしません
-  - Normal : 配列にある全てに対し、このオブジェクトがアクティブになった時に Respawn() を実行します。この動作は同期します
-  - Invert : 配列にある全てに対し、このオブジェクトが非アクティブになった時に Respawn() を実行します。この動作は同期します
+  - Active And Inactive : 配列にある全てに対し、このオブジェクトがアクティブになった時と非アクティブになった時に Respawn() を実行します。この動作は同期します
+  - Active : 配列にある全てに対し、このオブジェクトがアクティブになった時に Respawn() を実行します。この動作は同期します
+  - Inactive : 配列にある全てに対し、このオブジェクトが非アクティブになった時に Respawn() を実行します。この動作は同期します
+  - Ignore : 何もしません(デフォルト値)
 
 > [!WARNING]
 > このコンポーネントは同期が絡むため、高頻度で切り替わらないよう、使い方に気を付けてください。誰か一人が実行するだけで反映されます。  
@@ -397,12 +398,12 @@ Hierarchy からオブジェクトを直接 D&D してもセットすること�
   - Activate : オブジェクトをアクティブにします
   - Deactivate : オブジェクトを非アクティブにします
 - Event Type : 実行対象にするイベントの種類
-  - Physbone Grab And Release : 誰かがこの Physbone を握ったか離した時
-  - Physbone Grab :  誰かがこの Physbone を握った時
-  - Physbone Release :  誰かがこの Physbone を離した時
-  - Physbone Pose And Unpose :  誰かがこの Physbone を固定したか固定解除した時
-  - Physbone Pose : 誰かがこの Physbone を固定した時
-  - Physbone Unpose : 誰かがこの Physbone を固定解除した時
+  - Grab And Release : 誰かがこの Physbone を握ったか離した時
+  - Grab :  誰かがこの Physbone を握った時
+  - Release :  誰かがこの Physbone を離した時
+  - Pose And Unpose :  誰かがこの Physbone を固定したか固定解除した時
+  - Pose : 誰かがこの Physbone を固定した時
+  - Unpose : 誰かがこの Physbone を固定解除した時
 - Accept Player Type : 実行対象にするプレイヤーの種類
   - All : 握った/固定したのが誰であっても実行する
   - Owner : このオブジェクトのオーナーの時
@@ -619,3 +620,25 @@ Renderer系(`Mesh Renderer`, `SkinnedMesh Renderer`, `Sprite Renderer`, etc...)�
   - Enter : 反応対象のコライダーと"衝突"した時
   - Exit : 反応対象のコライダーとの衝突状態から離れた時
 - Reactive Colliders : この配列にセットしたコライダーが反応対象となります
+
+### ActiveRelay by Video
+
+動画プレイヤー(`VRC Unity Video Player` または `VRC AVPro Video Player`)と共にアタッチすると、動画プレイヤーの状態が変化した時に *Action Type* の内容を実行します。  
+
+- Allowed Player Name List : この配列にセットした displayName のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
+- Game Objects : この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
+- Action Type : オブジェクトのアクティブ操作の実行内容
+  - Toggle Active : それぞれのオブジェクトのアクティブ状態を反転します
+  - Activate : オブジェクトをアクティブにします
+  - Deactivate : オブジェクトを非アクティブにします
+- Event Type : 実行対象にするイベントの種類、複数選択可
+  - Ready : 動画が読み込まれ、再生可能になった時
+  - Start : 動画の再生が始まった時
+  - Play : 動画が再生開始または一時停止から再開した時
+  - Pause : 動画が一時停止した時
+  - End : 動画の再生が完了した時
+  - Loop : ループ再生する設定になっていて、動画が1巡した時
+  - Error : 動画プレイヤーがエラーを吐いた時
+
+> [!WARNING]
+> 現在、既知の不具合として Play と Pause イベントが呼ばれません。  
