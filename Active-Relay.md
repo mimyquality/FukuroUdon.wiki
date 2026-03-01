@@ -112,6 +112,10 @@ PlayerObject の詳細は以下
 ### ActiveRelay to Component
 
 コンポーネントの有効無効を切り替えます。一部コンポーネントは、そのコンポーネントが持つパラメーターのほうを操作します。  
+U# スクリプトに対しても汎用に使えます。  
+
+最終的に VRChat が許可しているコンポーネントのみがワールドに含まれる点は忘れないよう気を付けてください。  
+参考： <https://creators.vrchat.com/worlds/whitelisted-world-components>  
 
 Hierarchy からオブジェクトを直接 D&D してもセットすることはできません。  
 
@@ -127,23 +131,9 @@ Hierarchy からオブジェクトを直接 D&D してもセットすること�
   - Active And Inactive : このオブジェクトがアクティブになった時と非アクティブになった時
   - Active : このオブジェクトがアクティブになった時のみ
   - Inactive : このオブジェクトが非アクティブになった時のみ
-- Components : この配列にセットしたコンポーネントは、このオブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします。Udon の制約により汎用化が難しかったため需要の高そうな以下のもののみ。表記にないコンポーネントは要望があれば追加実装します。  
-  - *** Collider
-  - *** Renderer
-  - *** Constraint
-  - Audio Source
-  - Audio *** Filter
-  - Audio Reverb Zone
-  - Light
-  - Camera
-  - Animator
+- Components : この配列にセットしたコンポーネントは、このオブジェクトがアクティブになった時にコンポーネントを有効に、非アクティブになった時に無効にします。以下に示す一部コンポーネントは、この有効無効切り替えの代わりに、そのコンポーネントが持つパラメーターのほうを切り替えます。  
   - Occlusion Portal : このオブジェクトがアクティブになった時に *Open* を**無効**に、非アクティブになった時に**有効**にします
   - CanvasGroup : このオブジェクトがアクティブになった時に *interactable* を有効に、非アクティブになった時に無効にします
-  - UdonBehaviour
-  - UdonSharpBehaviour(UdonSharpBehaviour を継承しているコンポーネント、いわゆる U# スクリプトです)
-  - VRC *** Constraint
-  - VRC Physbone
-  - VRC Contact Sender/Receiver
 - Invert : 動作を反転します(このオブジェクトがアクティブになった時に配列のコンポーネントを無効に、非アクティブになった時に有効にします)
 
 ### ActiveRelay to Animator
