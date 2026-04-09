@@ -64,6 +64,7 @@ VRCSDKのサンプルフォルダーに入っているVRCWorldプレハブでは
 - Avatar Audio Volumetric Radius : アバター音量の音源サイズ半径 (単位meter)、アバターの設定値と小さい方が採用されます
 - Avatar Audio Force Spatial : アバター音源の Spatialize 設定、オフの場合アバターの設定値が採用されます
 - Avatar Audio Custom Curve : アバター音源の設定済みカスタムカーブを使うかどうかの設定、オフの場合アバターの設定値が採用されます
+  - 現在、VRChat のバグ回避として無効にしています。 [#41](https://github.com/mimyquality/FukuroUdon/issues/41)
 
 参考： <https://creators.vrchat.com/worlds/udon/players/player-audio#avatar>  
 

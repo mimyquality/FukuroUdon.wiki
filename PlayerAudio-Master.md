@@ -97,52 +97,69 @@ VRChat のワールドに設置して、インスタンス内の全てのプレ�
 このコンポーネントでインスタンス内の全てのプレイヤーを走査し、*Player Audio Regulators* 配列の中から条件に適合した `PA Regulator` コンポーネントの設定値で、プレイヤーの声量とアバター音量を上書きします。また、配列の全ての条件に適合しなかった際に書き戻されるデフォルト値を設定します。  
 負荷対策のため、プレイヤーの走査は1フレームにつき一人ずつ実行されます。そのためインスタンス人数が多かったりfpsが低下していると、条件判定とその反映が1秒前後遅延します。  
 
+**参照設定 (Reference Settings)**  
+
 - Player Audio Regulators :ここにセットした `PA Regulator` 系コンポーネントが条件判定対象になります。同時に複数の条件に適合した場合は、配列の上にあるものが優先されます。
+
+**プレイヤー声量設定**  
+
+- Enable Player Voice Control : PlayerAudio Master としてプレイヤー声量を制御するかどうか
 - Default Voice Gain : デフォルトにするプレイヤー声量のゲイン(増幅値)
 - Default Voice Distance Near : デフォルトにするプレイヤー声量の距離減衰開始距離 (単位meter)
 - Default Voice Distance Far : デフォルトにするプレイヤー声量の発音限界距離 (単位meter)
 - Default Voice Volumetric Radius : デフォルトにするプレイヤー声量の音源サイズ半径 (単位meter)　※基本的に0のままにしてください
 - Default Voice Lowpass : デフォルトにするプレイヤー音声のローパスフィルター設定
+
+**アバター音量設定**  
+
+- Enable Avatar Audio Control : PlayerAudio Master としてアバター音量を制御するかどうか
 - Default AvatarAudio Gain : デフォルトにするアバター音量のゲイン(増幅値)
 - Default AvatarAudio Distance Near : デフォルトにするアバター音量の距離減衰開始距離 (単位meter)、アバターの設定値と小さい方が採用されます
 - Default AvatarAudio Distance Far : デフォルトにするアバター音量の発音限界距離 (単位meter)、アバターの設定値と小さい方が採用されます
 - Default AvatarAudio Volumetric Radius : デフォルトにするアバター音量の音源サイズ半径 (単位meter)、アバターの設定値と小さい方が採用されます
 - Default AvatarAudio Force Spatial : デフォルトにするアバター音源の Spatialize 設定、オフの場合アバターの設定値が採用されます
 - Default AvatarAudio Custom Curve : デフォルトにするアバター音源の設定済みカスタムカーブを使うかどうかの設定、オフの場合アバターの設定値が採用されます
+  - 現在、VRChat のバグ回避として無効にしています。 [#41](https://github.com/mimyquality/FukuroUdon/issues/41)
 
 ### PA Regulator (共通項)
 
 全ての PA Regulator 系コンポーネントが持つ設定です。  
 
-#### 適合条件 (Filter Settings)
+**適合条件 (Filter Settings)**  
 
 - Others Only : チェックすると、自分自身(ローカルプレイヤー)には適合されなくなります
 - Allowed Player Name List : この配列に登録された名前のプレイヤーのみが条件に適合するようになります。配列 Size が0ならこの機能は使われません
 
-#### チャンネル設定
+**チャンネル設定**  
 
 - Enable Channel Mode : チャンネル機能を有効にします
 - Channel : チャンネル番号
-- Channel Unmatch Mode : 自身(ローカルプレイヤー)と適合したプレイヤーのチャンネル番号が不一致だった時の動作
+- Channel Unmatch Mode : 条件に適合したプレイヤーのチャンネル番号が自身(ローカルプレイヤー)と不一致だった時の動作
   - Default : `PA Supervisor` のデフォルト値を適用します
   - Fallback : *Unmatch Fallback* にセットされた `PA Regulator` の値を適用します
   - Passthrough : この条件に適合しなかったことにして、次の条件判断に移ります。言い換えると、適合条件判断にチャンネルの一致も含むようになります
   - Pretend : この `PA Regulator` 自身の値を適用します。つまり、チャンネルにマッチしているかのように振る舞います
 - Unmatch Fallback : *Channel Unmatch Mode* が Fallback の時に、フォールバック先として参照される `PA Regulator` 。ここにセットしたものが `PA Supervisor` にセットされている必要はありません
 
-#### 設定値
+**プレイヤー声量設定**  
 
+- Enable Player Voice Override : 条件適合時にプレイヤー声量をこの設定で反映するか。無効の場合 `PA Supervisor` のデフォルト値になります。
 - Voice Gain : プレイヤー声量のゲイン(増幅値)
 - Voice Distance Near : プレイヤー声量の距離減衰開始距離 (単位meter)
 - Voice Distance Far : プレイヤー声量の発音限界距離 (単位meter)
 - Voice Volumetric Radius : プレイヤー声量の音源サイズ半径 (単位meter)　※基本的に0のままにしてください
 - Voice Lowpass : プレイヤー音声のローパスフィルター設定
+
+**アバター音量設定**  
+
+- Enable Avatar Audio Override : 条件適合時にアバター音量をこの設定で反映するか。無効の場合 `PA Supervisor` のデフォルト値になります。
 - Avatar Audio Gain : アバター音量のゲイン(増幅値)
 - Avatar Audio Distance Near : アバター音量の距離減衰開始距離 (単位meter)、アバターの設定値と小さい方が採用されます
 - Avatar Audio Distance Far : アバター音量の発音限界距離 (単位meter)、アバターの設定値と小さい方が採用されます
 - Avatar Audio Volumetric Radius : アバター音量の音源サイズ半径 (単位meter)、アバターの設定値と小さい方が採用されます
 - Avatar Audio Force Spatial : アバター音源のSpatialize設定、オフの場合アバターの設定値が採用されます
 - Avatar Audio Custom Curve : アバター音源の設定済みカスタムカーブを使うかどうかの設定、オフの場合アバターの設定値が採用されます
+  - 現在、VRChat のバグ回避として無効にしています。 [#41](https://github.com/mimyquality/FukuroUdon/issues/41)
 
 ### PA Regulator Base
 
@@ -150,14 +167,20 @@ VRChat のワールドに設置して、インスタンス内の全てのプレ�
 
 ### PA Regulator Area
 
-このコンポーネントと一緒に付いたコライダーの範囲に居るプレイヤーとマッチするようになります。  
-使えるコライダーの種類は `Box Collider`, `Sphere Collider`, `Capsule Collider`, **Convexにチェックを入れた** `Mesh Collider` の4つです。
+このコンポーネントの *Area* 配列にセットしたコライダーの範囲に居るプレイヤーが適合するようになります。  
+*Area* 配列には `Sphere Collider`, `Capsule Collider`, `Box Collider`, Convex をオンにした`Mesh Collider` がセット可能です。一つ以上セットしてください。複数セットすると一つの複合コライダーとして計算します。  
 
-範囲の指定にはコライダーを使用しますが、プレイヤー側の判定はカプセル形状ではなく、プレイヤーの原点(概ねアバターの足元)、つまり"点"で見ます。  
-そのため、床に多少埋まってるくらいの範囲で指定すると丁度良くなります。  
-![image](https://user-images.githubusercontent.com/86596687/232227012-264e4839-77c4-4e2c-9425-077c885a3e48.png)
+> [!NOTE]
+> Area 対象コライダーは範囲内かの計算にのみ使っているため、有効である必要はありますが衝突判定は不要です。そのため、「**UI**」レイヤーにするか Is Trigger にチェックする事を推奨します。  
+> *Area is Static* にチェックが入っていると、Area 対象のコライダーが動かない前提で計算するため低負荷になります。この状態で対象コライダーを動的に無効にしたり移動させた場合、移動後に RecalculateAreaBounds() を実行してください。毎フレーム移動するような使い方なら *Area is Static* のチェックは外してください。  
 
-コライダーが他のピックアップオブジェクトや uGUI 操作を阻害しないように、このオブジェクトはUIレイヤーにする事を推奨します。
+- Area ： `Sphere Collider`, `Capsule Collider`, `Box Collider`, Convex をオンにした `Mesh Collider` がセット可能です。一つ以上セットしてください。複数セットすると一つの複合コライダーとして計算します。  
+- Area is Static : チェックすると、Area 配列にセットしたコライダーは動かないものとして扱います。  
+
+> [!IMPORTANT]
+> 範囲の指定にはコライダーを使用しますが、プレイヤー側の判定はカプセル形状ではなく、プレイヤーの原点(概ねアバターの足元)、つまり"点"で見ます。  
+> そのため、床に多少埋まってるくらいの範囲で指定すると丁度良くなります。  
+> ![image](https://user-images.githubusercontent.com/86596687/232227012-264e4839-77c4-4e2c-9425-077c885a3e48.png)
 
 ### PA Regulator Switch
 
