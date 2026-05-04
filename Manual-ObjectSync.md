@@ -167,7 +167,7 @@ Useすると `Target` に指定した `Manual Object Sync` に対してボーン
 
 ### Animator Parameter Sync
 
-一言で言うとワールド版 ExpressionParameters です。`Animator` と一緒に付けることで、*Parameter Names* 配列にある名前のパラメーターが同期するようになります。  
+一言で言うとワールド版 ExpressionParameters です。`Animator` と一緒に付けることで、*Parameter Names* 配列にある名前のパラメーターがこのオブジェクトのオーナーと同期するようになります。  
 以下のプロパティがあります。  
 
 - Parameter Names : 同期させるパラメーター名の配列。型は自動で判別しますが、プラットフォーム間で一致している必要があります
