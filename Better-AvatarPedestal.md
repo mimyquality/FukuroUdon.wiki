@@ -1,8 +1,9 @@
 # 概要
 
-通常アバターペデスタルはアバターサムネイルの板ポリが追加表示されます。  
-この Prefab を使うと、アバターサムネイルを表示させることなくアバターチェンジさせるスイッチが作れます。  
-あとはそのアバターの3Dモデルを追加してやれば、3Dモデルの見た目をしたアバターペデスタルが作れる、という寸法です。  
+通常、アバターペデスタルはアバターサムネイルの板ポリが追加表示されます。  
+この Prefab を使うと、アバターサムネイルを表示させることなくアバターチェンジさせるスイッチが作れます。あとはそのアバターの3Dモデルを追加してやれば、3Dモデルの見た目をしたアバターペデスタルが作れる、という寸法です。  
+
+高度な使い方として、少しでもアバターギミックをワールド移植し易くなるよう、Animator と連携できるコンポーネントも幾つか用意しています。  
 
 > [!WARNING]
 > 他作アバターモデルを使用する場合は、ペデスタル化を含め、アバターの利用規約で許可された使い方か注意してください。  
@@ -58,7 +59,7 @@ Prefab 内の **DialogBox** オブジェクトがメニュー本体なので、�
 
 ### Dynamics Parameter Transfer
 
-`Animator` の付いたオブジェクトに付けると、子孫オブジェクトにある全ての Physbone と Contact Receiver を走査し、それぞれの状態をパラメーターとして `Animator` に渡します。Animator Controller とパラメーター名、型が一致するように名付けに注意してください。  
+`Animator` の付いたオブジェクトに付けると、子孫オブジェクトにある全ての Physbone, Contact Receiver, Udon Raycast を走査し、それぞれの状態をパラメーターとして `Animator` に渡します。Animator Controller とパラメーター名、型が一致するように名付けに注意してください。  
 アバターのものと違いパラメーター名を決める項目が無いため、オブジェクト名で代替しています。原則**1オブジェクト1コンポーネント**として名付けるようにしてください。  
 また、Contact Receiver には仕様上 [`Contact Receiver Infomation`](#contact-receiver-infomation) を追加で付ける必要があります。このコンポーネントの [Setup Contacts in Children] ボタンを実行することで、子孫オブジェクトにある全ての Contact Receiver に `Contact Receiver Infomation` コンポーネントを追加してくれます。  
 
@@ -83,6 +84,20 @@ Prefab 内の **DialogBox** オブジェクトがメニュー本体なので、�
 パラメーターの詳細は公式ドキュメントを参照ください。  
 <https://creators.vrchat.com/common-components/contacts/#receiver>  
 
+- Udon Raycast
+  - `{オブジェクト名}_Hit` [Bool] : レイが何かに当たっていれば true
+  - `{オブジェクト名}_Ratio` [Float] : レイの衝突した位置までの距離を最大距離で割った割合。 0.0～1.0 の範囲
+  - `{オブジェクト名}_Distance` [Float] : レイの衝突した位置までの距離。単位 [m]
+
+レイが何にも当たらなかった場合、`{オブジェクト名}_Ratio` および `{オブジェクト名}_Distance` パラメータは次のように動作します。  
+
+- Behaviour On Miss が [Do Nothing] に設定されている場合、レイが最後に何かに当たった時の値を保持します。レイが一度も何かに当たっていない場合は、どちらも0に設定されます。
+- Behaviour On Miss が [Snap To Start] に設定されている場合、これらのパラメータはどちらも0に設定されます。
+- Behaviour On Miss が [Snap To End] に設定されている場合、Ratio は1に設定され、Distance はこのコンポーネントで許可されているレイキャストの最大移動距離に設定されます。
+
+パラメーターの詳細は公式ドキュメントも参考にしてください。  
+<https://creators.vrchat.com/avatars/avatar-components/raycast#raycast-parameters>  
+
 ### Contact Receiver Infomation
 
 仕様上ワールドの Contact Receiver はパラメーターを直接持たないため、パラメーター化するための補助コンポーネントです。  
@@ -103,3 +118,29 @@ Prefab 内の **DialogBox** オブジェクトがメニュー本体なので、�
 
 型の詳細は公式ドキュメントを参照ください。  
 <https://creators.vrchat.com/common-components/contacts/#udon-access-in-worlds>  
+
+### Udon Raycast
+
+アバター用に VRCRaycast が実装されたので、それを Udon で再現したものです。  
+以下のパラメーターがあります。  
+
+- Raycast Direction : レイを飛ばす方向。このオブジェクトのローカル空間で設定されます。
+- Distance : レイを飛ばす最大距離。
+- Apply Transform Scale : レイを飛ばす距離にこのオブジェクトのスケールを適用するか。(Z軸のスケールを適用します)
+- Collision Layers : レイが衝突するレイヤー。VRCRaycast とは異なり、カスタム指定のみとなります。
+
+- Result Transform : レイの衝突位置に移動させたいオブジェクトを設定します。
+- Apply Rotation : Result Transform の向きを衝突面に沿わせて回転させるか。
+- Alignment Axis : 衝突面に対し、この軸が垂直に立つ方向に回転します。Apply Rotation が有効な時のみ機能します。
+- Behaviour On Miss : レイが何もヒットしなかった時の Result Transform の挙動。
+  - Do Nothing : 何もしません。最後に衝突した位置から動かない事を意味します。
+  - Snap to Start : レイの射出位置(このオブジェクトの原点)に移動させます。Apply Rotation が有効な時は回転も合わせます。
+  - Snap to Ent : レイが最大距離まで飛んだものとして、その座標まで移動させます。Apply Rotation が有効な時は回転も合わせます。
+
+このコンポーネント単体でも他の Udon スクリプトから以下のメソッド・プロパティを呼び出して、Udon Raycast のパラメーターをシンプルに取り出す使い方ができます。  
+
+| 返り値 | 名前 | 説明 |
+| ----- | ---- | ---- |
+| bool | Hit | レイが何かに当たっていれば true |
+| float | Ratio | レイの衝突した位置までの距離を最大距離で割った割合。 0.0～1.0 の範囲 |
+| float | Distance | レイの衝突した位置までの距離。単位 [m] |
