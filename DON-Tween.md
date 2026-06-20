@@ -62,6 +62,8 @@ DON Tween は遷移アニメーションを司るコンポーネントのため�
 | void | PlayBackwards() | 遷移アニメーションを順再生にして再生します。 |
 | void | PlayForwards() | 遷移アニメーションを逆再生にして再生します。 |
 
+Udon の制限により、UI のクリックイベント等から Udon スクリプトに対しては `SendCustomEvent(string eventName)` としてメソッドを実行させる必要があります。  
+
 ### DON Tween Transform
 
 ### DON Tween UI Rect
@@ -79,5 +81,7 @@ DON Tween は遷移アニメーションを司るコンポーネントのため�
 ### DON Tween Audio
 
 ### DON Tween Delayed Active
+
+WIP...  
 
 ### DON Tween Path
