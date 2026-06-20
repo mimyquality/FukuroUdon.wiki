@@ -101,33 +101,63 @@ Fade は Canvas Group に対しても有効です。
 
 対象オブジェクトの Slider コンポーネントの Value に対して遷移アニメーションします。  
 
-- Tween Value : 狙い値。
+- Tween Value : Value の狙い値。
 - Reference Slider : 上記の値を無視して、ここにセットした Slider の Value 値を狙い値として参照します。
 
 ### DON Tween Renderer
-<img width="672" height="137" alt="image" src="https://github.com/user-attachments/assets/2e47ad84-93c6-4efb-b5e5-8a4cb8d93fbe" />
 
 対象オブジェクトの Renderer 系コンポーネントのマテリアルプロパティに対して遷移アニメーションします。  
-Material Property Block を使用しており、GPU Instancing にも対応しています。  
+Material Property Block を使用しているため、GPU Instancing にも対応しています。  
 
 - Change Property : どの項目を遷移アニメーションさせるか。
 - Color Name : Color 型のシェーダープロパティ名。
 - Color : Color 型の狙い値。
-- Float Name : Float 型のシェーダープロパティ名。
+- Float Name : Float 型(Range 型も含む)のシェーダープロパティ名。
 - Float Value : Float 型の狙い値。
 
 > [!TIP]
 > シェーダーによって採用しているシェーダープロパティ名は異なります。マテリアルインスペクターで変更したいシェーダープロパティ名を確認してください。  
-> 一般的なプロパティ名は、メインカラーの_Color、発光の_EmissionColor、_Metallic、_Glossiness、_Cutoffなどです。  
+> 一般的なプロパティ名は、メインカラーの `_Color`, 発光の `_EmissionColor`, `_Metallic`, `_Glossiness`, `_Cutoff` などです。  
+> ![ShaderPropertyList](https://github.com/user-attachments/assets/2e47ad84-93c6-4efb-b5e5-8a4cb8d93fbe)  
 
 ### DON Tween Sprite
 
+対象オブジェクトの Sprite Renderer の Color プロパティ(RGB, A)に対して遷移アニメーションします。  
+
+- Change Property : Color のどの項目を遷移アニメーションさせるか。
+- Color : RGB チャンネルの狙い値。
+- Fade : A チャンネルの狙い値。
+
 ### DON Tween Light
 
+対象オブジェクトの Light コンポーネントのプロパティに対して遷移アニメーションします。  
+
+- Change Property : どの項目を遷移アニメーションさせるか。
+- Intensity : Intensity の狙い値。
+- Color : RGB チャンネルの狙い値。
+
 ### DON Tween Audio
+
+対象オブジェクトの Audio Source コンポーネントのプロパティに対して遷移アニメーションします。  
+
+- Change Property : どの項目を遷移アニメーションさせるか。
+- Volume : 音量の狙い値。
+- Pitch : ピッチの狙い値。
 
 ### DON Tween Delayed Active
 
 WIP...  
 
 ### DON Tween Path
+
+道標(ウェイポイント)としてオブジェクトの配列を設定しておき、対象オブジェクトを一連の道標に沿って移動させます。  
+
+- Waypoints : この配列にセットしたオブジェクトの順に、その位置に向かって順々に移動していきます。
+- Path Type : Waypoints オブジェクト間の道筋の補間方法。
+  - Linear : Waypoints オブジェクト同士を直線で結んだ道筋にします。
+  - Catmull Rom : オブジェクトを通るようにしつつ滑らかに結んだ道筋にします。
+- Path Resolution : Path Type が Catmull Rom の時の滑らかさ。
+- Close Path : チェックすると Waypoints 配列の最後と最初を繋ぎ、ループ形状にします。
+- Relative To : 対象オブジェクトと Waypoints の座標の扱い。
+  - Self : ローカル空間として扱います。
+  - World : ワールド空間として扱います。
