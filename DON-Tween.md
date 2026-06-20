@@ -23,8 +23,8 @@ DON Tween を付けたいオブジェクトを Hierarchy から選択し、「Ad
 
 ### DON Tween 共通事項
 
-DON Tween は遷移アニメーションを司るコンポーネントのため、Animator Controller の Transition めいた設定項目を Tween Settings 項として共通で持っています。  
-ここの設定値で、どう動かすかを設定します。  
+DON Tween は遷移アニメーションを司るコンポーネントのため、(Animator Controller の Transition めいた)設定項目を Tween Settings 項として共通で持っています。この設定値で、どう動かすかを設定します。  
+そして Value Settings 項として、コンポーネントの種類ごとにアニメーションの狙い値を持っています。  
 ランタイム上で設定値を変更する場合、設定変更後に `Reconfigure()` を実行して反映する必要があります。  
 
 - Target : 操作対象のオブジェクト。空ならこのコンポーネントが付いたオブジェクト自身を操作対象にします。
@@ -62,19 +62,62 @@ DON Tween は遷移アニメーションを司るコンポーネントのため�
 | void | PlayBackwards() | 再生方向を順再生にして遷移アニメーションを再生します。 |
 | void | PlayForwards() | 再生方向を逆再生にして遷移アニメーションを再生します。 |
 
-Udon の制限により、UI のクリックイベント等から Udon スクリプトに対しては `SendCustomEvent(string eventName)` としてメソッドを実行させる必要があります。  
+Udon の制限により、Udon スクリプトに対して UI のクリックイベント等からは `SendCustomEvent(string eventName)` としてメソッドを実行させる必要があります。  
 
-<img width="677" height="480" alt="image" src="https://github.com/user-attachments/assets/91754faa-ce29-4381-b6f3-8fc29abbb606" />
+![UIEventToUdon](https://github.com/user-attachments/assets/91754faa-ce29-4381-b6f3-8fc29abbb606)
 
 ### DON Tween Transform
 
+対象オブジェクトの Transform のプロパティ(Position, Rotation, Scale)に対して遷移アニメーションします。  
+
+- Change Property : Transform のどの項目を遷移アニメーションさせるか。
+- Position : 位置の狙い値。
+- Rotation : 回転の狙い値。
+- Scale : スケールの狙い値。
+- Relative To : 狙い値の扱い。スケールは Unity の制約により、この設定に依らずローカル空間として扱われます。
+  - Self : ローカル空間として扱います。
+  - World : ワールド空間として扱います。
+- Reference Transform : 上記の値を無視して、ここにセットした Transform のプロパティ値を狙い値として参照します。Relative To の影響を受けます。
+
 ### DON Tween UI Rect
+
+対象オブジェクトの Rect Transform のプロパティ(Pos X, Pos Y, Width, Height)に対して遷移アニメーションします。  
+
+- Change Property : Rect Transform のどの項目を遷移アニメーションさせるか。
+- Anchor Pos : Pos X と Pos Y の狙い値。
+- Size Delta : Width と Height の狙い値。
+- Reference Transform : 上記の値を無視して、ここにセットした Rect Transform のプロパティ値を狙い値として参照します。
 
 ### DON Tween UI Graphic
 
+対象オブジェクトの UI 系コンポーネント(主に Image)の Color プロパティ(RGB, A)に対して遷移アニメーションします。  
+Fade は Canvas Group に対しても有効です。  
+
+- Change Property : Color のどの項目を遷移アニメーションさせるか。
+- Color : RGB チャンネルの狙い値。
+- Fade : A チャンネルの狙い値。
+
 ### DON Tween UI Slider
 
+対象オブジェクトの Slider コンポーネントの Value に対して遷移アニメーションします。  
+
+- Tween Value : 狙い値。
+- Reference Slider : 上記の値を無視して、ここにセットした Slider の Value 値を狙い値として参照します。
+
 ### DON Tween Renderer
+
+対象オブジェクトの Renderer 系コンポーネントのマテリアルプロパティに対して遷移アニメーションします。  
+Material Property Block を使用しており、GPU Instancing にも対応しています。  
+
+- Change Property : どの項目を遷移アニメーションさせるか。
+- Color Name : Color 型のシェーダープロパティ名。
+- Color : Color 型の狙い値。
+- Float Name : Float 型のシェーダープロパティ名。
+- Float Value : Float 型の狙い値。
+
+> [!TIP]
+> シェーダーによって採用しているシェーダープロパティ名は異なります。マテリアルインスペクターで変更したいシェーダープロパティ名を確認してください。  
+> 一般的なプロパティ名は、メインカラーの_Color、発光の_EmissionColor、_Metallic、_Glossiness、_Cutoffなどです。  
 
 ### DON Tween Sprite
 

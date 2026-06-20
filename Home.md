@@ -10,6 +10,7 @@ Fukuro Udonはみみー作のU#ギミック群おまとめVPMパッケージで�
 - [[Advanced World Settings|Advanced-World-Settings]]
 - [[AmbientEffect Assistant|Ambient-Effect-Assistant]]
 - [[Better AvatarPedestal|Better-AvatarPedestal]]
+- [[DON Tween|DON-Tween]]
 - [[Fix Pickup Up|Fix-Pickup-Up]]
 - [[GameObject Celler|GameObject-Celler]]
 - [[Grab SlideDoor|Grab-SlideDoor]]
