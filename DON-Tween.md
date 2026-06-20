@@ -105,6 +105,7 @@ Fade は Canvas Group に対しても有効です。
 - Reference Slider : 上記の値を無視して、ここにセットした Slider の Value 値を狙い値として参照します。
 
 ### DON Tween Renderer
+<img width="672" height="137" alt="image" src="https://github.com/user-attachments/assets/2e47ad84-93c6-4efb-b5e5-8a4cb8d93fbe" />
 
 対象オブジェクトの Renderer 系コンポーネントのマテリアルプロパティに対して遷移アニメーションします。  
 Material Property Block を使用しており、GPU Instancing にも対応しています。  
