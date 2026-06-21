@@ -146,7 +146,10 @@ Material Property Block を使用しているため、GPU Instancing にも対�
 
 ### DON Tween Delayed Active
 
-WIP...  
+対象オブジェクトのアクティブ状態を一定時間経過後に狙い値に切り替えます。  
+特性上中間状態というものが存在しないため、幾つかのパラメーターは設定しても無意味です。  
+
+- Object Active : オブジェクトのアクティブ状態の狙い値。
 
 ### DON Tween Path
 
