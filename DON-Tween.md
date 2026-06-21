@@ -19,7 +19,7 @@
 
 DON Tween を付けたいオブジェクトを Hierarchy から選択し、「Add Comppnent」から `DONTween` と検索して、使いたいコンポーネントを選んでアタッチしてください。  
 
-![dontweenaddcomponent](https://user-images.githubusercontent.com/86596687/196491486-3720587a-243e-4e73-8d65-d80ba13d4ce8.png)
+![dontweenaddcomponent](https://github.com/user-attachments/assets/77298909-babd-401a-bf33-6ae0b380556e)
 
 ### DON Tween 共通事項
 
