@@ -2,9 +2,8 @@
 
 ## 概要
 
-Fukuro Udonはみみー作のU#ギミック群おまとめVPMパッケージです。  
-[BOOTHで展開](https://mimyquality.booth.pm/item_lists/rdaT1p1m)していたU#ギミック達もこちらに移行しています。  
-以下の機能を含みます。
+Fukuro Udon はみみー作の U# ギミック群おまとめ VPM パッケージです。  
+以下のギミックが含まれます。  
 
 - [[Active Relay|Active-Relay]]
 - [[Advanced World Settings|Advanced-World-Settings]]
@@ -25,9 +24,9 @@ Fukuro Udonはみみー作のU#ギミック群おまとめVPMパッケージで�
 
 ## 導入手順
 
-[[導入手順|Installation]]
+[[導入手順|Installation]]  
 
-使い方はギミック個別のページを参照してください。
+使い方はギミック個別のページを参照してください。  
 
 ## ライセンス
 
