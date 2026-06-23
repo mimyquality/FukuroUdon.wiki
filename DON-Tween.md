@@ -154,13 +154,14 @@ Material Property Block を使用しているため、GPU Instancing にも対�
 ### DON Tween Path
 
 道標(ウェイポイント)としてオブジェクトの配列を設定しておき、対象オブジェクトを一連の道標に沿って移動させます。  
+対象オブジェクトの初期位置がスタート地点として含まれる事に注意してください。  
 
 - Waypoints : この配列にセットしたオブジェクトの順に、その位置に向かって順々に移動していきます。
 - Path Type : Waypoints オブジェクト間の道筋の補間方法。
   - Linear : Waypoints オブジェクト同士を直線で結んだ道筋にします。
   - Catmull Rom : オブジェクトを通るようにしつつ滑らかに結んだ道筋にします。
 - Path Resolution : Path Type が Catmull Rom の時の滑らかさ。
-- Close Path : チェックすると Waypoints 配列の最後と最初を繋ぎ、ループ形状にします。
+- Close Path : チェックすると Waypoints 配列の最後とスタート地点を繋ぎ、ループ形状にします。
 - Relative To : 対象オブジェクトと Waypoints の座標の扱い。
   - Self : ローカル空間として扱います。
   - World : ワールド空間として扱います。
