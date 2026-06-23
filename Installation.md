@@ -28,9 +28,6 @@ VCC から任意のプロジェクトを選択し、「Manage Project」から M
 
 リポジトリーを使わずに導入したい場合は、[Release](https://github.com/mimyquality/FukuroUdon/releases) から unitypackage ファイルをダウンロードして、プロジェクトにインポートしてください。  
 
-> [!WARNING]
-> VPM 版 Fukuro Udon パッケージをインポートする前に、[BOOTH 版アセット](https://mimyquality.booth.pm/item_lists/rdaT1p1m)からインポートしたものは予め削除しておいてください。
-
 ## 利用方法
 
 パッケージは *Assets* フォルダーではなく *Packages* フォルダーに展開されるようになります。サンプル Prefab もここに含まれています。  
