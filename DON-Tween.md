@@ -77,7 +77,17 @@ Udon の制限により、Udon スクリプトに対して UI のクリックイ
 - Relative To : 狙い値の扱い。スケールは Unity の制約により、この設定に依らずローカル空間として扱われます。
   - Self : ローカル空間として扱います。
   - World : ワールド空間として扱います。
+- Update Mode : 遷移アニメーションの適用タイミングです。
+  - Update : ループの最初の方で実行されます。
+  - LateUpdate : Update や Animator の処理の後で実行されます。
+  - FixedUpdate : 他の Update 系とは独立した周期で実行されます。物理演算用。
+  - PostLateUpdate : LateUpdate 処理の後で実行されます。カメラ、IK、またはその他の LateUpdate 処理の挙動をオーバーライドする場合に便利です。
 - Reference Transform : 上記の値を無視して、ここにセットした Transform のプロパティ値を狙い値として参照します。Relative To の影響を受けます。
+
+Update 実行時。
+ VRCTweenUpdateType.LateUpdate (1): LateUpdate 実行時。
+  VRCTweenUpdateType.FixedUpdate (2): FixedUpdate 実行時。
+   VRCTweenUpdateType.PostLateUpdate (3): 
 
 ### DON Tween UI Rect
 
@@ -165,3 +175,8 @@ Material Property Block を使用しているため、GPU Instancing にも対�
 - Relative To : 対象オブジェクトと Waypoints の座標の扱い。
   - Self : ローカル空間として扱います。
   - World : ワールド空間として扱います。
+- Update Mode : 遷移アニメーションの適用タイミングです。
+  - Update : ループの最初の方で実行されます。
+  - LateUpdate : Update や Animator の処理の後で実行されます。
+  - FixedUpdate : 他の Update 系とは独立した周期で実行されます。物理演算用。
+  - PostLateUpdate : LateUpdate 処理の後で実行されます。カメラ、IK、またはその他の LateUpdate 処理の挙動をオーバーライドする場合に便利です。
