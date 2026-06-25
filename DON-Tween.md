@@ -28,7 +28,7 @@ DON Tween は遷移アニメーションを司るコンポーネントのため�
 ランタイム上で設定値を変更する場合、設定変更後に `Reconfigure()` を実行して反映する必要があります。  
 
 - Target : 操作対象のオブジェクト。空ならこのコンポーネントが付いたオブジェクト自身を操作対象にします。
-- Fixed Duration : Duration の扱い方。チェックすると単純な遷移時間(秒)として扱います。チェックを外すと移動速度、つまり unit / Duration(秒) として扱います。
+- Fixed Duration : Duration の扱い方。チェックすると単純な遷移時間(秒)として扱います。チェックを外すと単位時間(1秒)当たりの unit 量、つまり移動速度として扱います。
 - Duration : 遷移にかける時間。単位[秒]
 - Delay : 遷移アニメーションの開始を遅らせる時間。単位[秒]
 - Ease Type : 遷移アニメーションの挙動。None を選ぶと Custom Ease の挙動になります。
@@ -69,6 +69,7 @@ Udon の制限により、Udon スクリプトに対して UI のクリックイ
 ### DON Tween Transform
 
 対象オブジェクトの Transform のプロパティ(Position, Rotation, Scale)に対して遷移アニメーションします。  
+Fixed Duration をオフにした時の Rotation の移動速度は角度(度/sec)として扱います。  
 
 - Change Property : Transform のどの項目を遷移アニメーションさせるか。
 - Position : 位置の狙い値。
@@ -78,16 +79,11 @@ Udon の制限により、Udon スクリプトに対して UI のクリックイ
   - Self : ローカル空間として扱います。
   - World : ワールド空間として扱います。
 - Update Mode : 遷移アニメーションの適用タイミングです。
-  - Update : ループの最初の方で実行されます。
+  - Update : フレームの最初の方で実行されます。
   - LateUpdate : Update や Animator の処理の後で実行されます。
   - FixedUpdate : 他の Update 系とは独立した周期で実行されます。物理演算用。
   - PostLateUpdate : LateUpdate 処理の後で実行されます。カメラ、IK、またはその他の LateUpdate 処理の挙動をオーバーライドする場合に便利です。
 - Reference Transform : 上記の値を無視して、ここにセットした Transform のプロパティ値を狙い値として参照します。Relative To の影響を受けます。
-
-Update 実行時。
- VRCTweenUpdateType.LateUpdate (1): LateUpdate 実行時。
-  VRCTweenUpdateType.FixedUpdate (2): FixedUpdate 実行時。
-   VRCTweenUpdateType.PostLateUpdate (3): 
 
 ### DON Tween UI Rect
 
