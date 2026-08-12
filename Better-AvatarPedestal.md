@@ -98,7 +98,7 @@ Prefab 内の **DialogBox** オブジェクトがメニュー本体なので、�
 パラメーターの詳細は公式ドキュメントも参考にしてください。  
 <https://creators.vrchat.com/avatars/avatar-components/raycast#raycast-parameters>  
 
-### Contact Receiver Infomation
+### Contact Receiver Information
 
 仕様上ワールドの Contact Receiver はパラメーターを直接持たないため、パラメーター化するための補助コンポーネントです。  
 [`Dynamics Parameter Transfer`](#dynamics-parameter-transfer) に Contact Receiver のパラメーターを拾わせるために必須です。  
