@@ -19,24 +19,38 @@ VCC(VRChat Creator Companion)または [ALCOM](https://vrc-get.anatawa12.com/ja/
 vpm add repo https://vpm.mimylab.com/index.json
 ```
 
-## VPMパッケージのインポート
+## VPM パッケージのインストール
 
 VCC から任意のプロジェクトを選択し、「Manage Project」から Manage Packages 画面に移動します。  
-読み込んだパッケージが一覧に出てくるので、 **Fukuro Udon** の右にある「＋」ボタンを押すか「Installed Version」から直接バージョンを選ぶことで、プロジェクトにインポートします。  
+読み込んだパッケージが一覧に出てくるので、 **Fukuro Udon** の右にある「＋」ボタンを押すか「Installed Version」から直接バージョンを選ぶことで、プロジェクトにインストールします。  
 このとき一覧に出てこない場合は、右上の [Selected Repos] から MimyLab リポジトリーのチェックが外れていないか確認してください。  
 ![vcc_userpackages_add](https://github.com/mimyquality/FukuroUdon/assets/86596687/6411972a-9805-4e4a-8042-5ab9e7e58a63)
 
 リポジトリーを使わずに導入したい場合は、[Release](https://github.com/mimyquality/FukuroUdon/releases) から unitypackage ファイルをダウンロードして、プロジェクトにインポートしてください。  
 
+## 前提 VPM パッケージのインストールと設定
+
+Fukuro Udon は以下のパッケージに依存しています。Fukuro Udon インストール時に一緒にインストールされるはずですが、インストールされていない場合はインストールし、Fukuro Udon 利用前に初期設定を行ってください。  
+
+### TextMesh Pro
+
+VRChat ワールド前提パッケージのためインストール済みのはずです。  
+初期設定として、メニューバーの Edit > Project Settings から Project Settings ウィンドウを開き、TextMesh Pro タブから「Import TMP Essentials」を実行してください。グレーアウトしている場合は設定済みです。  
+
+### TextMesh Pro VRC Fallback Font JP
+
+Fukuro Udon の一部 uGUI プレハブには [TextMesh Pro VRC Fallback Font JP](https://github.com/Narazaka/tmp-fallback-fonts-jp) の空フォントを採用しています。  
+[こちらの使い方](https://github.com/Narazaka/tmp-fallback-fonts-jp#%E4%BD%BF%E3%81%84%E6%96%B9)を参考に、TextMesh Pro とこの VPM の初期設定をしてください。  
+
 ## 利用方法
 
-パッケージは *Assets* フォルダーではなく *Packages* フォルダーに展開されるようになります。サンプル Prefab もここに含まれています。  
+パッケージは *Assets* フォルダーではなく *Packages* フォルダーに展開されます。サンプル Prefab もここに含まれています。  
 また、特定の U# スクリプトを決め打ちで使いたい場合は、付けたいオブジェクトの「Add Component」ボタンからスクリプト名で検索してアタッチするのでもOKです。  
 ![fukuroudon_location](https://github.com/mimyquality/FukuroUdon/assets/86596687/01bc447e-8757-4040-b1b0-687bebe86427)
 
 ## FukuroUdonスクリプトへの参照方法
 
-本 VPM はモジュール構造を尊重したいのと、最適化の観点から、 Auto Referenced オフにしています。
+本 VPM はモジュール構造を尊重したいのと、最適化の観点から、`Auto Referenced` をオフにしています。  
 
 参考： [Assembly Definitionを利用するべきシチュエーション](https://qiita.com/toRisouP/items/d206af3029c7d80326ed#assembly-definition%E3%82%92%E5%88%A9%E7%94%A8%E3%81%99%E3%82%8B%E3%81%B9%E3%81%8D%E3%82%B7%E3%83%81%E3%83%A5%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3)
 
@@ -59,6 +73,6 @@ VCC から任意のプロジェクトを選択し、「Manage Project」から M
 参考： <https://vrclibrary.com/wiki/books/varneons-udonsharp-development-practices/page/assembly-definitions>
 
 > [!NOTE]
-> この Assembly Definition ファイルの Auto Referenced は有効にしても大丈夫です。  
+> この Assembly Definition ファイルの `Auto Referenced` は有効にしても大丈夫です。  
 
 ![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/a1ec2d3b-9caf-4e6d-a0a1-54104edb6f22)
