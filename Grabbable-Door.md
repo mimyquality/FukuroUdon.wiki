@@ -62,6 +62,23 @@ Limited Constraint ファミリーはこのギミックで使用しているも�
   - World : ワールド空間
   - Self : 操作対象オブジェクトのローカル空間
 
+このコンポーネントと同じオブジェクトに以下のパブリックメソッドを持つ U# または publc なカスタムイベントを持つ Udon Graph をアタッチすると、その制限端に達した時・制限端から離れた時に呼び出されます。
+
+| スコープ | 返り値 | 名前             | 説明                                  |
+|----------|--------|------------------|---------------------------------------|
+| public   | void   | OnReachedMinX()  | X軸の下限端に達した時に呼ばれます。   |
+| public   | void   | OnDepartedMinX() | X軸の下限端から離れた時に呼ばれます。 |
+| public   | void   | OnReachedMaxX()  | X軸の上限端に達した時に呼ばれます。   |
+| public   | void   | OnDepartedMaxX() | X軸の上限端から離れた時に呼ばれます。 |
+| public   | void   | OnReachedMinY()  | Y軸の下限端に達した時に呼ばれます。   |
+| public   | void   | OnDepartedMinY() | Y軸の下限端から離れた時に呼ばれます。 |
+| public   | void   | OnReachedMaxY()  | Y軸の上限端に達した時に呼ばれます。   |
+| public   | void   | OnDepartedMaxY() | Y軸の上限端から離れた時に呼ばれます。 |
+| public   | void   | OnReachedMinZ()  | Z軸の下限端に達した時に呼ばれます。   |
+| public   | void   | OnDepartedMinZ() | Z軸の下限端から離れた時に呼ばれます。 |
+| public   | void   | OnReachedMaxZ()  | Z軸の上限端に達した時に呼ばれます。   |
+| public   | void   | OnDepartedMaxZ() | Z軸の上限端から離れた時に呼ばれます。 |
+
 ### Limited Rotation Constraint
 
 オブジェクトの"回転"を操作します。  
@@ -89,6 +106,25 @@ Limited Constraint ファミリーはこのギミックで使用しているも�
     - World : ワールド空間
     - Self : 操作対象オブジェクトのローカル空間
 
+このコンポーネントと同じオブジェクトに以下のパブリックメソッドを持つ U# または publc なカスタムイベントを持つ Udon Graph をアタッチすると、その制限端に達した時・制限端から離れた時に呼び出されます。
+
+| スコープ | 返り値 | 名前                 | 説明                                       |
+|----------|--------|----------------------|--------------------------------------------|
+| public   | void   | OnReachedMaxAngle()  | 制限角度の上限端に達した時に呼ばれます。   |
+| public   | void   | OnDepartedMaxAngle() | 制限角度の上限端から離れた時に呼ばれます。 |
+| public   | void   | OnReachedMinX()      | X軸回転の下限端に達した時に呼ばれます。    |
+| public   | void   | OnDepartedMinX()     | X軸回転の下限端から離れた時に呼ばれます。  |
+| public   | void   | OnReachedMaxX()      | X軸回転の上限端に達した時に呼ばれます。    |
+| public   | void   | OnDepartedMaxX()     | X軸回転の上限端から離れた時に呼ばれます。  |
+| public   | void   | OnReachedMinY()      | Y軸回転の下限端に達した時に呼ばれます。    |
+| public   | void   | OnDepartedMinY()     | Y軸回転の下限端から離れた時に呼ばれます。  |
+| public   | void   | OnReachedMaxY()      | Y軸回転の上限端に達した時に呼ばれます。    |
+| public   | void   | OnDepartedMaxY()     | Y軸回転の上限端から離れた時に呼ばれます。  |
+| public   | void   | OnReachedMinZ()      | Z軸回転の下限端に達した時に呼ばれます。    |
+| public   | void   | OnDepartedMinZ()     | Z軸回転の下限端から離れた時に呼ばれます。  |
+| public   | void   | OnReachedMaxZ()      | Z軸回転の上限端に達した時に呼ばれます。    |
+| public   | void   | OnDepartedMaxZ()     | Z軸回転の上限端から離れた時に呼ばれます。  |
+
 ### Limited Scale Constraint
 
 オブジェクトの"スケール"を操作します。Unity の制限に基づき、ローカル空間 to ローカル空間での追従となります。  
@@ -106,6 +142,23 @@ Limited Constraint ファミリーはこのギミックで使用しているも�
 
 - Min Scale : 各軸の下限値
 - Max Scale : 各軸の上限値
+
+このコンポーネントと同じオブジェクトに以下のパブリックメソッドを持つ U# または publc なカスタムイベントを持つ Udon Graph をアタッチすると、その制限端に達した時・制限端から離れた時に呼び出されます。
+
+| スコープ | 返り値 | 名前             | 説明                                  |
+|----------|--------|------------------|---------------------------------------|
+| public   | void   | OnReachedMinX()  | X軸の下限端に達した時に呼ばれます。   |
+| public   | void   | OnDepartedMinX() | X軸の下限端から離れた時に呼ばれます。 |
+| public   | void   | OnReachedMaxX()  | X軸の上限端に達した時に呼ばれます。   |
+| public   | void   | OnDepartedMaxX() | X軸の上限端から離れた時に呼ばれます。 |
+| public   | void   | OnReachedMinY()  | Y軸の下限端に達した時に呼ばれます。   |
+| public   | void   | OnDepartedMinY() | Y軸の下限端から離れた時に呼ばれます。 |
+| public   | void   | OnReachedMaxY()  | Y軸の上限端に達した時に呼ばれます。   |
+| public   | void   | OnDepartedMaxY() | Y軸の上限端から離れた時に呼ばれます。 |
+| public   | void   | OnReachedMinZ()  | Z軸の下限端に達した時に呼ばれます。   |
+| public   | void   | OnDepartedMinZ() | Z軸の下限端から離れた時に呼ばれます。 |
+| public   | void   | OnReachedMaxZ()  | Z軸の上限端に達した時に呼ばれます。   |
+| public   | void   | OnDepartedMaxZ() | Z軸の上限端から離れた時に呼ばれます。 |
 
 ### Limited Aim Constraint
 
@@ -144,6 +197,21 @@ Limited Constraint ファミリーはこのギミックで使用しているも�
 - Yaw Range : いわゆる左右の回転角度の下限値と上限値。Polar でのみ機能します。
 - Pitch Range : いわゆる上下の回転角度の下限値と上限値。Polar でのみ機能します。
 
+このコンポーネントと同じオブジェクトに以下のパブリックメソッドを持つ U# または publc なカスタムイベントを持つ Udon Graph をアタッチすると、その制限端に達した時・制限端から離れた時に呼び出されます。
+
+| スコープ | 返り値 | 名前                 | 説明                                       |
+|----------|--------|----------------------|--------------------------------------------|
+| public   | void   | OnReachedMaxAngle()  | 制限角度の上限端に達した時に呼ばれます。   |
+| public   | void   | OnDepartedMaxAngle() | 制限角度の上限端から離れた時に呼ばれます。 |
+| public   | void   | OnReachedMinYaw()    | 左右回転の左端に達した時に呼ばれます。     |
+| public   | void   | OnDepartedMinYaw()   | 左右回転の左端から離れた時に呼ばれます。   |
+| public   | void   | OnReachedMaxYaw()    | 左右回転の右端に達した時に呼ばれます。     |
+| public   | void   | OnDepartedMaxYaw()   | 左右回転の右端から離れた時に呼ばれます。   |
+| public   | void   | OnReachedMinPitch()  | 上下回転の上端に達した時に呼ばれます。     |
+| public   | void   | OnDepartedMinPitch() | 上下回転の上端から離れた時に呼ばれます。   |
+| public   | void   | OnReachedMaxPitch()  | 上下回転の下端に達した時に呼ばれます。     |
+| public   | void   | OnDepartedMaxPitch() | 上下回転の下端から離れた時に呼ばれます。   |
+
 ### Limited Twist Constraint
 
 オブジェクトの"回転"を"向き"として軸固定で操作します。  
@@ -166,6 +234,15 @@ Limited Aim Constraint で同じ事をしようとすると複雑過ぎるため
 **制限設定**
 
 - Angle Range : 回転角度の下限値と上限値。
+
+このコンポーネントと同じオブジェクトに以下のパブリックメソッドを持つ U# または publc なカスタムイベントを持つ Udon Graph をアタッチすると、その制限端に達した時・制限端から離れた時に呼び出されます。
+
+| スコープ | 返り値 | 名前                 | 説明                                       |
+|----------|--------|----------------------|--------------------------------------------|
+| public   | void   | OnReachedMinAngle()  | 制限角度の下限端に達した時に呼ばれます。   |
+| public   | void   | OnDepartedMinAngle() | 制限角度の下限端から離れた時に呼ばれます。 |
+| public   | void   | OnReachedMaxAngle()  | 制限角度の上限端に達した時に呼ばれます。   |
+| public   | void   | OnDepartedMaxAngle() | 制限角度の上限端から離れた時に呼ばれます。 |
 
 ### ActiveRelay by Limited Constraint
 
