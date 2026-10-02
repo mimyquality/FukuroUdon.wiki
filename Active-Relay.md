@@ -636,3 +636,37 @@ Renderer系(`Mesh Renderer`, `SkinnedMesh Renderer`, `Sprite Renderer`, etc...)�
 
 > [!WARNING]
 > 現在、既知の不具合として Play と Pause イベントが呼ばれません。  
+
+### ActiveRelay by Limited Constraint
+
+[Limited Constraint|Grabbable-Door] と共にアタッチすると、Limited Constraint によって制限端に達した時に *Action Type* の内容を実行します。  
+
+- Allowed Player Name List : この配列にセットした displayName のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
+- Game Objects : この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
+- Action Type : オブジェクトのアクティブ操作の実行内容
+  - Toggle Active : それぞれのオブジェクトのアクティブ状態を反転します
+  - Activate : オブジェクトをアクティブにします
+  - Deactivate : オブジェクトを非アクティブにします
+- Limit Type : 実行対象にする制限端の種類
+  - Min And Max X : X軸の下限側と上限側 
+  - Min X : X軸の下限側
+  - Max X : X軸の上限側
+  - Min And Max Y : Y軸の下限側と上限側
+  - Min X : Y軸の下限側
+  - Max X : Y軸の上限側
+  - Min And Max Z : Z軸の下限側と上限側
+  - Min X : Z軸の下限側
+  - Max X : Z軸の上限側
+  - Min And Max Angle : 回転角度の下限側と上限側
+  - Min Angle : 回転角度の下限側
+  - Max Angle : 回転角度の上限側
+  - Min And Max Pitch : 上下の回転角度の下限側と上限側
+  - Min Pitch : 上下の回転角度の下限側
+  - Max Pitch : 上下の回転角度の上限側
+  - Min And Max Yaw : 左右の回転角度の下限側と上限側
+  - Min Yaw : 左右の回転角度の下限側
+  - Max Yaw : 左右の回転角度の上限側
+- Event Type : 実行対象にするイベントの種類
+  - Reach And Depart : 反応対象の制限端に到達したか制限端から離れた時
+  - Reach : 反応対象の制限端に到達した時
+  - Depart : 反応対象の制限端から離れた時

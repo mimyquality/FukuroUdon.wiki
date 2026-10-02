@@ -17,7 +17,7 @@ VRChatのワールドに置いて、多量のオブジェクトのアクティ�
 
 ## 使い方
 
-*Packages > Fukuro Udon > Samples > GameObjectCeller* フォルダー内にサンプル Prefab が入っています。プレハブを Hierarchy に置いてください。  
+*Packages > Fukuro Udon > Samples > GameObjectCellar* フォルダー内にサンプル Prefab が入っています。プレハブを Hierarchy に置いてください。  
 **ObjectPool** オブジェクトの `VRC Object Pool` コンポーネントにある *Pool* 配列に、管理したいオブジェクトを登録することでギミックの対象になります。  
 サンプル Prefab には動作確認用 Pickup オブジェクトが *Pool* にセット済みです。不要であれば削除してください。  
 

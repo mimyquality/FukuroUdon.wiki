@@ -1,5 +1,9 @@
 # 概要
 
+>[!WARNING]
+> このギミックは旧式です。後継の Grabbable Door をよろしくお願いします。  
+> [[Grabbable Door|Grabbable-Door]]
+
 VRChatのワールドに設置できるドアギミックです。スライドドアとスイングドアの2種用意しております。  
 取手を掴んで開閉操作させる事ができます。  
 開閉状態は同期する他、開ききった/閉じきった際に追加で、登録したオブジェクトのアクティブかOcclusionPortalコンポーネントの `Open` を切り替える機能もあります。
@@ -29,7 +33,7 @@ VRChatのワールドに設置できるドアギミックです。スライド�
 
 スライドドアは **MoveDoor** オブジェクトに付いている `Limited Position Constraint` コンポーネントの、スイングドアは `Limited LookAt Constraint` コンポーネントの各パラメーターを調整する事で可動範囲を制限できます。
 
-### Limited Position Constraint
+### Grab SlideDoor
 
 - Enable X / Y / Z ： チェックを入れた軸の方向にのみ移動します。(グローバル空間)
 - X Min / Max ： X軸方向の可動範囲を制限します(ローカル空間)
@@ -38,13 +42,23 @@ VRChatのワールドに設置できるドアギミックです。スライド�
 - Activate When Reach \*\*\* ： このオブジェクトが \*\*\* の制限位置まで到達した時に、この配列に登録されたオブジェクトをアクティブにします。`Occlusion Portal` コンポーネントがある場合はアクティブにする代わりに *Open* プロパティを有効にします。
 - Inactivate When Reach \*\*\* ： このオブジェクトが \*\*\* の制限位置まで到達した時に、この配列に登録されたオブジェクトを非アクティブにします。`Occlusion Portal` コンポーネントがある場合はアクティブにする代わりに *Open* プロパティを無効にします。
 
-### Limited LookAt Constraint
+### Grab SwingDoor
 
 - Enable Pitch ： デフォルトではYaw軸のみ回転するようになっており、このチェックを入れるとPitch軸にも回転するようになります。
 - Yaw Right / Left ： 初期の向きを基準に、Yaw軸の回転角を制限します。単位は度(°)です。
 - Pitch Down / Up ： 初期の向きを基準に、Pitch軸の回転角を制限します。単位は度(°)です。
 - Activate When Reach \*\*\* ： このオブジェクトが\*\*\*の制限角度まで到達した時に、この配列に登録されたオブジェクトをアクティブにします。`Occlusion Portal` コンポーネントがある場合はアクティブにする代わりに *Open* プロパティを有効にします。
 - Inactivate When Reach \*\*\* ： このオブジェクトが\*\*\*の制限角度まで到達した時に、この配列に登録されたオブジェクトを非アクティブにします。`Occlusion Portal` コンポーネントがある場合はアクティブにする代わりに *Open* プロパティを無効にします。
+
+### Limited Position Constraint
+
+[[Grab SlideDoor|#Grab SlideDoor]] の旧名です。  
+Grabbable Door の Limited Constraint ファミリーと紛らわしいため改名されました。
+
+### Limited LookAt Constraint
+
+[[Grab SlideDoor|#Grab SwingDoor]] の旧名です。  
+Grabbable Door の Limited Constraint ファミリーと紛らわしいため改名されました。
 
 ## 高度な使い方
 

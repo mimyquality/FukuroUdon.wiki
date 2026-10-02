@@ -126,6 +126,8 @@ VRCSDKのサンプルフォルダーに入っているVRCWorldプレハブでは
 ### (グラフィックス)品質設定関連
 
 - Initialize Quality Settings : 有効にすると、品質設定関連を以下の設定値で初期化します
+- Realtime Reflection Probes : 有効にすると、リフレクションプローブをリアルタイムモードで動かすことを許可します。
+- Shadowmask Mode : [シャドウマスクモード](https://docs.unity3d.com/ja/2022.3/Manual/LightMode-Mixed-Shadowmask.html)を選択します。
 - Shadow Distance : シャドウディスタンスをこの値にします。
 - Shadow Cascade 2Split : シャドウカスケード2分割モードにおけるカスケードシャドウの分割距離を設定します
 - Shadow Cascade 4Split 0 : シャドウカスケード4分割モードにおけるカスケードシャドウの分割距離を設定します

@@ -145,9 +145,11 @@ Unity には [Canvas Group](https://docs.unity3d.com/ja/2022.3/Manual/class-Canv
 
 - Canvas Groups ： ここにセットした `Canvas Group` の Aplha値と Interactable が操作されます。  
 - Fade Start ： この距離よりプレイヤーのビューポイントが近い時 Aplha = 1 になります。  
-- Fade End ： この距離よりプレイヤーのビューポイントが遠い時 Aplha = 0 になり、Interactable が無効になります。  
-  - Fade Start ～ Fade End 間にプレイヤーのビューポイントがある間は、距離の割合に応じて Aplha 値が線形比例します。  
-  - 値が Fade Start > Fade End で設定されていると遠近の処理が反転します。  
+- Fade End ： この距離よりプレイヤーのビューポイントが遠い時 Aplha = 0 になり、Interactable が無効になります。
+- Inactive When Fadeout : 有効にすると、Fade End よりプレイヤーのビューポイントが遠い時に非アクティブにもなります。この機能を使う場合、このコンポーネントが非アクティブにならないように別オブジェクトに分けてください。
+
+Fade Start ～ Fade End 間にプレイヤーのビューポイントがある間は、距離の割合に応じて Aplha 値が線形比例します。  
+値が Fade Start > Fade End で設定されていると遠近の処理が反転します。  
 
 ### Impact Effect by Player
 

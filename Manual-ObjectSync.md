@@ -97,7 +97,7 @@ float 型のパラメーターはリモート視点で値の変化をなだら�
 | bool   | Pickupable     | `VRC Pickup` が一緒に付いている場合、その *Pickupable* プロパティを変更します。     |
 | bool   | IsHeld         | オブジェクトをピックアップ中か。他人がピックアップ中も true になります。(読み取り線用)  |
 | PickupHand | PickupHand | どちらの手でピックアップしているか。他人がピックアップ中も変化します。(読み取り線用)    |
-| bool   | IsEquiped      | オブジェクトがボーン装着モードか。(読み取り線用)                                     |
+| bool   | IsEquipped     | オブジェクトがボーン装着モードか。(読み取り線用)                                     |
 | bool   | IsAttached     | オブジェクトがアタッチモードか。(読み取り線用)                                       |
 | void   | Respawn()      | オブジェクトを初期位置に強制移動させます。                                           |
 | void   | ResetScale()   | オブジェクトのスケールを初期サイズに変更します。                                     |

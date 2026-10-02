@@ -98,7 +98,7 @@ Prefab 内の **DialogBox** オブジェクトがメニュー本体なので、�
 パラメーターの詳細は公式ドキュメントも参考にしてください。  
 <https://creators.vrchat.com/avatars/avatar-components/raycast#raycast-parameters>  
 
-### Contact Receiver Infomation
+### Contact Receiver Information
 
 仕様上ワールドの Contact Receiver はパラメーターを直接持たないため、パラメーター化するための補助コンポーネントです。  
 [`Dynamics Parameter Transfer`](#dynamics-parameter-transfer) に Contact Receiver のパラメーターを拾わせるために必須です。  
@@ -124,6 +124,7 @@ Prefab 内の **DialogBox** オブジェクトがメニュー本体なので、�
 アバター用に VRCRaycast が実装されたので、それを Udon で再現したものです。  
 以下のパラメーターがあります。  
 
+- Root Transform : レイの基準にするオブジェクト。未設定の場合このコンポーネント自身が基準オブジェクトになります。
 - Raycast Direction : レイを飛ばす方向。このオブジェクトのローカル空間で設定されます。
 - Distance : レイを飛ばす最大距離。
 - Apply Transform Scale : レイを飛ばす距離にこのオブジェクトのスケールを適用するか。(Z軸のスケールを適用します)
