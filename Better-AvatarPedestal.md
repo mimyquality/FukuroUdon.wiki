@@ -61,7 +61,7 @@ Prefab 内の **DialogBox** オブジェクトがメニュー本体なので、�
 
 `Animator` の付いたオブジェクトに付けると、子孫オブジェクトにある全ての Physbone, Contact Receiver, Udon Raycast を走査し、それぞれの状態をパラメーターとして `Animator` に渡します。Animator Controller とパラメーター名、型が一致するように名付けに注意してください。  
 アバターのものと違いパラメーター名を決める項目が無いため、オブジェクト名で代替しています。原則**1オブジェクト1コンポーネント**として名付けるようにしてください。  
-また、Contact Receiver には仕様上 [`Contact Receiver Infomation`](#contact-receiver-infomation) を追加で付ける必要があります。このコンポーネントの [Setup Contacts in Children] ボタンを実行することで、子孫オブジェクトにある全ての Contact Receiver に `Contact Receiver Infomation` コンポーネントを追加してくれます。  
+また、Contact Receiver には仕様上 [`Contact Receiver Information`](#contact-receiver-information) を追加で付ける必要があります。このコンポーネントの [Setup Contacts in Children] ボタンを実行することで、子孫オブジェクトにある全ての Contact Receiver に `Contact Receiver Infomation` コンポーネントを追加してくれます。  
 
 - Physbone
   - `{オブジェクト名}_IsGrabbed` [Bool] : この Physbone が掴まれている間 true
@@ -105,16 +105,16 @@ Prefab 内の **DialogBox** オブジェクトがメニュー本体なので、�
 
 このコンポーネント単体でも他の Udon スクリプトから以下のメソッド・プロパティを呼び出して、Contact Receiver のパラメーターをシンプルに取り出す使い方ができます。  
 
-| 返り値 | 名前 | 説明 |
-| ----- | ---- | ---- |
-| ContactSenderProxy[] | Senders | この Contact Receiver が接触中の Contact Sender の配列を取得します |
-| bool | Constant | この Contact Receiver に一つ以上の Contact Sender が接触中の場合 true |
-| bool | OnEnter | `HasStayedSender()` のプロパティ版です |
-| float | Proximity | `CalculateProximity()` のプロパティ版です |
-| bool | HasStayedSender() | この Contact Receiver に一つ以上の Contact Sender が接触中の場合 true |
-| float | CalculateProximity() | この Contact Receiver に最接近している Contact Sender との近接度合い。Receiver の 半径表面 0.0～1.0 中心 として換算されます |
-| float | CalculateProximity(VRCContactSender) | 引数の Contact Sender との近接度合いを返します |
-| float | CalculateProximity(ContactSenderProxy) | 引数の Contact Sender との近接度合いを返します |
+| 返り値               | 名前                                   | 説明                                                                                                                        |
+|----------------------|----------------------------------------|-----------------------------------------------------------------------------------------------------------------------------|
+| ContactSenderProxy[] | Senders                                | この Contact Receiver が接触中の Contact Sender の配列を取得します                                                          |
+| bool                 | Constant                               | この Contact Receiver に一つ以上の Contact Sender が接触中の場合 true                                                       |
+| bool                 | OnEnter                                | `HasStayedSender()` のプロパティ版です                                                                                      |
+| float                | Proximity                              | `CalculateProximity()` のプロパティ版です                                                                                   |
+| bool                 | HasStayedSender()                      | この Contact Receiver に一つ以上の Contact Sender が接触中の場合 true                                                       |
+| float                | CalculateProximity()                   | この Contact Receiver に最接近している Contact Sender との近接度合い。Receiver の 半径表面 0.0～1.0 中心 として換算されます |
+| float                | CalculateProximity(VRCContactSender)   | 引数の Contact Sender との近接度合いを返します                                                                              |
+| float                | CalculateProximity(ContactSenderProxy) | 引数の Contact Sender との近接度合いを返します                                                                              |
 
 型の詳細は公式ドキュメントを参照ください。  
 <https://creators.vrchat.com/common-components/contacts/#udon-access-in-worlds>  
@@ -140,8 +140,8 @@ Prefab 内の **DialogBox** オブジェクトがメニュー本体なので、�
 
 このコンポーネント単体でも他の Udon スクリプトから以下のメソッド・プロパティを呼び出して、Udon Raycast のパラメーターをシンプルに取り出す使い方ができます。  
 
-| 返り値 | 名前 | 説明 |
-| ----- | ---- | ---- |
-| bool | Hit | レイが何かに当たっていれば true |
-| float | Ratio | レイの衝突した位置までの距離を最大距離で割った割合。 0.0～1.0 の範囲 |
-| float | Distance | レイの衝突した位置までの距離。単位 [m] |
+| 返り値 | 名前     | 説明                                                                 |
+|--------|----------|----------------------------------------------------------------------|
+| bool   | Hit      | レイが何かに当たっていれば true                                      |
+| float  | Ratio    | レイの衝突した位置までの距離を最大距離で割った割合。 0.0～1.0 の範囲 |
+| float  | Distance | レイの衝突した位置までの距離。単位 [m]                               |

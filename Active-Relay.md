@@ -639,7 +639,7 @@ Renderer系(`Mesh Renderer`, `SkinnedMesh Renderer`, `Sprite Renderer`, etc...)�
 
 ### ActiveRelay by Limited Constraint
 
-[Limited Constraint|Grabbable-Door] と共にアタッチすると、Limited Constraint によって制限端に達した時に *Action Type* の内容を実行します。  
+[[Limited Constraint|Grabbable-Door]] と共にアタッチすると、Limited Constraint によって制限端に達した時に *Action Type* の内容を実行します。  
 
 - Allowed Player Name List : この配列にセットした displayName のプレイヤーのみが実行できるようになります。配列 Size が0の時は制限されません
 - Game Objects : この配列にセットしたゲームオブジェクトに対して *Action Type* の内容を実行します
