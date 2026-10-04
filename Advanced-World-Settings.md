@@ -72,18 +72,16 @@ VRCSDKのサンプルフォルダーに入っているVRCWorldプレハブでは
 
 - Initialize Avatar Scaling : 有効にすると、プレイヤーのアバタースケーリング関連を以下の設定値で初期化します
 - Allow Manual Avatar Scaling : プレイヤーにアバターのスケール操作を許可する
-- Avatar Eye Height Minimum : スケール操作の下限値 (単位meter)
-- Avatar Eye Height Maximum : スケール操作の上限値 (単位meter)
+- Manual Avatar Scaling Range : スケール操作の上限と下限値 (単位meter)
 
 参考： <https://creators.vrchat.com/worlds/udon/players/player-avatar-scaling#functions-for-player-controlled-scaling>  
 
 ### アバタースケーリング関連(初期化)
 
-- Initialize Avatar Eye Hight : アバターの身長(Eye Height)を初期化するか。有効にすると、そのタイミングで初期化されるようになります
+- Initialize Avatar Eye Height : アバターの身長(Eye Height)を初期化するか。有効にすると、そのタイミングで初期化されるようになります
   - Join : インスタンスに参加した時
   - Avatar Change : アバターを変更する度に
-- Avatar Eye Height Lower Limit : アバターのスケールがこの値以下だった場合、この値に初期化されます (単位meter)
-- Avatar Eye Height Upper Limit : アバターのスケールがこの値以上だった場合、この値に初期化されます (単位meter)
+- Avatar Eye Height Range : アバターの身長(Eye Height)がこの値の範囲外だった場合、この値にクランプされます (単位meter)
 
 参考： <https://creators.vrchat.com/worlds/udon/avatar-events>  
 
