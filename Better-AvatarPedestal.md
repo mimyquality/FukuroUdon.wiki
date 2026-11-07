@@ -81,6 +81,27 @@ Prefab 内の **DialogBox** オブジェクトがメニュー本体なので、�
 > [!IMPORTANT]
 > アバターのものと違い、Animator Controller にパラメーターを用意しておけば Constant, OnEnter, Proximity を一つの Contact Receiver で同時に取得できますが、Physbone のようにこれらの接尾辞を付ける必要があります。  
 
+- Contact Receiver (Advanced Parameters)
+  - `{オブジェクト名}_SenderType` [Int] : この Contact Receiver に最接近している Contact Sender の持ち主タイプを取得します。アバターのものと採番が異なるので注意
+    - 0 : Contact Sender が接触していないか、不明なタイプ
+    - 1 : アバター
+    - 2 : ワールド
+  - `{オブジェクト名}_SenderLocalPositionX` [Float] : この Contact Receiver に最接近している Contact Sender の位置を取得します。この Contact Receiver から見たX軸上の相対位置です
+  - `{オブジェクト名}_SenderLocalPositionY` [Float] : この Contact Receiver に最接近している Contact Sender の位置を取得します。この Contact Receiver から見たY軸上の相対位置です
+  - `{オブジェクト名}_SenderLocalPositionZ` [Float] : この Contact Receiver に最接近している Contact Sender の位置を取得します。この Contact Receiver から見たZ軸上の相対位置です
+  - `{オブジェクト名}_SenderLossyScaleX` [Float] : この Contact Receiver に最接近している Contact Sender のX軸のローカルスケール値を取得します
+  - `{オブジェクト名}_SenderLossyScaleY` [Float] : この Contact Receiver に最接近している Contact Sender のY軸のローカルスケール値を取得します
+  - `{オブジェクト名}_SenderLossyScaleZ` [Float] : この Contact Receiver に最接近している Contact Sender のZ軸のローカルスケール値を取得します
+  - `{オブジェクト名}_SenderVelocityX` [Float] : この Contact Receiver に最接近している Contact Sender の速度を取得します。この Contact Receiver から見たX軸上の相対速度です
+  - `{オブジェクト名}_SenderVelocityY` [Float] : この Contact Receiver に最接近している Contact Sender の速度を取得します。この Contact Receiver から見たY軸上の相対速度です
+  - `{オブジェクト名}_SenderVelocityZ` [Float] : この Contact Receiver に最接近している Contact Sender の速度を取得します。この Contact Receiver から見たZ軸上の相対速度です
+  - `{オブジェクト名}_SenderVelocityMagnitude` [Float] : この Contact Receiver に最接近している Contact Sender の速さを取得します。この Contact Receiver から見た相対速さです
+  - `{オブジェクト名}_ProximitySpeed` [Float] : この Contact Receiver に最接近している Contact Sender との近接値の単位時間当たりの変化量を取得します
+
+> [!IMPORTANT]
+> [Advanced Parameters](https://creators.vrchat.com/common-components/contacts/#advanced-parameters)を取得したい場合は追加で [`Contact Receiver Advanced Information`](#contact-receiver-advanced-information) を付ける必要があります。  
+> また、Udon から取れる情報の関係上、全てを再現できていません。悪しからず。  
+
 パラメーターの詳細は公式ドキュメントを参照ください。  
 <https://creators.vrchat.com/common-components/contacts/#receiver>  
 
@@ -118,6 +139,24 @@ Prefab 内の **DialogBox** オブジェクトがメニュー本体なので、�
 
 型の詳細は公式ドキュメントを参照ください。  
 <https://creators.vrchat.com/common-components/contacts/#udon-access-in-worlds>  
+
+### Contact Receiver Advanced Information
+
+Contact Receiver に[追加されたアバター向けパラメーター](https://creators.vrchat.com/common-components/contacts/#advanced-parameters)を再現するためのコンポーネントです。  
+[`Dynamics Parameter Transfer`](#dynamics-parameter-transfer) にこれらのパラメーターを拾わせるために必要です。恒常負荷があるため、必要な Contact Receiver にだけ付けてください。  
+Udon から取れる情報の関係上、全てを再現できていません。  
+
+このコンポーネント単体でも他の Udon スクリプトから以下のプロパティを呼び出して、Contact Receiver の追加パラメーターをシンプルに取り出す使い方ができます。
+
+| 返り値        | 名前                    | 説明                                                                                                                         |
+|---------------|-------------------------|------------------------------------------------------------------------------------------------------------------------------|
+| DynamicsUsage | SenderType              | この Contact Receiver に最接近している Contact Sender の持ち主タイプを取得します。アバターのものと番号の割当が異なるため注意 |
+| Vector3       | SenderLocalPosition     | この Contact Receiver に最接近している Contact Sender の位置を取得します。この Contact Receiver からの相対位置です           |
+| Vector3       | SenderLossyScale        | この Contact Receiver に最接近している Contact Sender のローカルスケールを取得します                                         |
+| Vector3       | SenderVelovity          | この Contact Receiver に最接近している Contact Sender の移動速度を取得します。この Contact Receiver からの相対速度です       |
+| float         | SenderVelocityMagnitude | この Contact Receiver に最接近している Contact Sender の速さを取得します。この Contact Receiver からの相対速さです           |
+| float         | ProximitySpeed          | この Contact Receiver に最接近している Contact Sender の近接値の変動速度を取得します                                         |
+| string[]      | MatchingTags            | この Contact Receiver が接触中の Contact Sender との接触判定となったコリジョンタグの配列を取得します                         |
 
 ### Udon Raycast
 

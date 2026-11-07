@@ -38,7 +38,7 @@ Limited Constraint ファミリーはこのギミックで使用しているも�
 
 ### Pickup Handle
 
-このコンポーネントは [[Fix Pickup Up|Fix-Pickup-Up#pickup-hundle]] に移りました。
+このコンポーネントは [[Fix Pickup Up|Fix-Pickup-Up#pickup-hundle]] に移りました。  
 
 ### Limited Position Constraint
 

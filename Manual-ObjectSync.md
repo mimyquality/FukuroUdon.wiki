@@ -3,10 +3,11 @@
 Manual ObjectSync は、より軽量な [`VRC Object Sync`](https://creators.vrchat.com/worlds/components/vrc_objectsync) として置き換える事を目指した U# コンポーネントです。  
 `VRC Object Sync` コンポーネントはアタッチするだけでいい感じに同期してくれますが、内部的に *ContinuousSync(連続同期)* で通信しているうえ、不動(Sleep)状態だと同期も同じオブジェクトにある Udon ごと停止します。  
 `Manual ObjectSync` は名前の由来にもなっている *ManualSync* モードで同期するため、*ManualSync* 同期の他の Udon コンポーネントと共存可能です。  
-オブジェクトにアタッチするだけで Transform の位置、回転、スケールの変更が自動的に同期されるようになります。Transform の変更はオブジェクトのオーナーの元でチェックされ、Transform に変更があった時だけ非オーナーに同期が走るようになっています。もちろん Later-joiner にも同期します。  
-ピックアップオブジェクトに付ける場合、ピックアップ中はピックアップしているプレイヤーの手ボーンに追従する仕組みのため、`VRC Object Sync` のような位置ズレも起きません。  
+オブジェクトにアタッチするだけで Transform の位置と回転とスケールの変更が自動的に同期されるようになります。Transform の変更はオブジェクトのオーナーの元でチェックされ、Transform に変更があった時だけ非オーナーに同期が走るようになっています。もちろん Later-joiner にも同期します。  
+ピックアップオブジェクトに付ける場合、ピックアップ中はプレイヤーの手ボーンに追従する仕組みのため、高負荷環境でも `VRC Object Sync` のような位置ズレが起きません。  
 
 Manual ObjectSync を補助するコンポーネントもいくつか用意しています。  
+
 アタッチするだけで AudioSource の再生位置や Animator パラメーターをいい感じに同期してくれるコンポーネントもあります。  
 
 ## 導入手順
@@ -21,30 +22,30 @@ Manual ObjectSync を補助するコンポーネントもいくつか用意し�
 
 ## 使い方
 
-`Manual ObjectSync` を付けたいオブジェクトを Hierarchy から選択し、「Add Comppnent」から `Manual Object Sync` を検索してアタッチしてください。  
-このコンポーネントを付けると、オブジェクトのオーナーが一定間隔で Transform に変動があるかをチェックし、変動があれば同期します。  
+`Manual ObjectSync` を付けたいオブジェクトを Hierarchy から選択し、「Add Comppnent」から `Manual ObjectSync` を検索してアタッチしてください。  
+このコンポーネントを付けると、オブジェクトのオーナーが一定間隔で Transform に変動があるかをチェックし、変動があれば同期します。*ManualSync* 同期のため、一緒に他の *ManualSync* な `Udon Behaviour` 、U# コンポーネントをアタッチする事が可能です。  
 
 ![manualobjectsyncaddcomponent](https://user-images.githubusercontent.com/86596687/196473833-1508a851-256b-4e2a-9c7a-59ed174f622c.png)
 
 一緒に `Rigidbody` が付いている場合は *Is Kinematic*、*Gravity* の同期的制御もできるようになっています(ただし、非オーナーは同期の都合上 *Is Kinematic* が強制オンにされます)。  
 
-> [!WARNING]
-> `Rigidbody` の *Is Kinematic* がオフでも同期しようとはしますが、スムージング機能はありません。常時動き続けるようなオブジェクトには `VRC Object Sync` の使用を検討してください。  
+> [!IMPORTANT]
+> `Rigidbody` の *Is Kinematic* がオフでも位置同期しようとはしますが、軽量にする観点から補間機能を省いています。常時動き続けるようなオブジェクトには `VRC Object Sync` の使用を検討してください。  
 
 一緒に `VRC Pickup` が付いている場合は、ピックアップしたプレイヤーがオブジェクトのオーナーになり、ピックアップしている間は手ボーンからの相対位置を同期し、手への追従処理をローカルで計算するようになっています。そのため `VRC Object Sync` と比べて最低限の通信量で、かつ滑らかに位置同期します。  
 デスクトップモードでピックアップのオフセット位置・向きを調整した時も自動的に検知して同期します。  
-*ManualSync* 同期のため、一緒に他の *ManualSync* な `Udon Behaviour` 、U# コンポーネントをアタッチする事が可能です。  
 
 > [!WARNING]
-> アバターを Hide や Fallback していたり、PC⇔Quest 間などで異なるアバターが見えている場合、ピックアップ中の位置や向きがズレて見える事があります。その場合でも、ドロップすると正確な位置に同期します。  
+> アバターを Hide や Fallback していたり、PC ⇔ Quest 間などで異なるアバターが見えている場合、ピックアップ中の位置や向きがズレて見える事があります。その場合でも、ドロップすると正確な位置に同期します。  
 
 ### 更新管理オブジェクト
 
-シーン上に `Manual Object Sync` があると、**MOS Update Manager** と言う名前のオブジェクトがシーン上に一つ追加されます。 `Manual Object Sync` をシーン中に一つ以上使っている場合は、これを消さないでください。  
-誤って消してしまった場合は、どれでも良いので `Manual Object Sync` のプロパティ値を変更してください。オブジェクトがシーン上に追加されます。(オブジェクト復旧後はプロパティ値を戻して大丈夫です)。  
-`Manual Object Sync` の同期が動かないものが出た場合は、 `MOS Update Manager` コンポーネントのリセットを試してください。シーン中の全 `Manual Object Sync` を再設定します。  
+Fukuro Udon 4.0 より、このオブジェクトは不要になりました。シーン中から削除してください。  
+代わりに `MOS Fixer` がそれぞれの Manual ObjectSync オブジェクトに必要になりました。  
 
-![image](https://github.com/mimyquality/FukuroUdon/assets/86596687/82c06d74-3658-42d8-9f6f-8145e7964832)
+~~シーン上に `Manual ObjectSync` があると、**MOS Update Manager** と言う名前のオブジェクトがシーン上に一つ追加されます。 `Manual ObjectSync` をシーン中に一つ以上使っている場合は、これを消さないでください。  
+誤って消してしまった場合は、どれでも良いので `Manual ObjectSync` のプロパティ値を変更してください。オブジェクトがシーン上に追加されます。(オブジェクト復旧後はプロパティ値を戻して大丈夫です)。  
+`Manual ObjectSync` の同期が動かないものが出た場合は、 `MOS Update Manager` コンポーネントのリセットを試してください。シーン中の全 `Manual ObjectSync` を再設定します。~~  
 
 ### 位置一括リセットスイッチ
 
@@ -55,14 +56,8 @@ Manual ObjectSync を補助するコンポーネントもいくつか用意し�
 ### オブジェクト追従化コライダー
 
 サンプルに MOS Attacher という名前でオブジェクト追従化コライダーのプレハブが入っています。  
-このコライダーに接触(コリジョン or トリガー)した `Manual Object Sync` をアタッチモードにします。  
+このコライダーに接触(コリジョン or トリガー)した `Manual ObjectSync` をアタッチモードにします。  
 主にピックアップオブジェクトを引き出しの中に閉まっておいたり、トレーの上に乗せて運んだり、といった利用を想定しています。  
-
-### ピックアップイベント転送コンポーネント
-
-`Pickup Event Transfer` は、ピックアップ系イベント(OnPickup, OnPickupUseDown, OnPickupUseUp, OnDrop)と Interact イベントを別のオブジェクトに付いた Udon コンポーネントに横流しできるコンポーネントです。これにより、ピックアップオブジェクトと、Udon コンポーネントを別オブジェクトに分離できます。  
-`VRC Pickup` が付いているオブジェクトに「Add Comppnent」から`Pickup Event Transfer` を検索してアタッチします。*Target* に `Udon Behaviour` (または U# コンポーネント)を設定してください。  
-`VRC Object Sync` を使ったピックアップオブジェクトから *ManualSync* な Udon コンポーネントを使いたい場合に便利です。  
 
 ### 音声の再生状態同期コンポーネント
 
@@ -81,36 +76,45 @@ float 型のパラメーターはリモート視点で値の変化をなだら�
 
 ### Manual ObjectSync
 
-以下の調節用プロパティがあります。
+以下のパラメーターがあります。
 
-- Move Check Tick Rate ： オーナーが Transform の変動を確認する周期です。フレーム単位のため、オーナーのfpsに依存します。  
-- Move Check Space ：Transform の変動チェックを自身のローカル空間で評価するか、ワールド空間で評価するか選択します。  
-- Attach Point : アタッチモード中の追従先です。U#コンポーネントから動的に差し替える事は出来ますが、同期しないので、差し替えるコンポーネント側で同期を組んでください。  
+- Auto Sync : Transform の変動確認をするか。オフにすると他の Udon スクリプトから何らかのメソッドを実行するまで同期しなくなります。なお仕様上、同じオブジェクトの他の Udon スクリプトが同期通信すると一緒に同期が実行されていしまいます。
+- Move Check Tick Rate ： オーナーが Transform の変動を確認する周期です。フレーム単位のため、オーナーのfpsに依存します。
+- Relative To ：同期をローカル空間で行うかワールド空間で行うか。 `Rigidbody` があると強制的にワールド空間で処理されます。  
+- Respawn Height Y : このY軸座標以下になったら強制リスポーンします。(ワールド空間)
+- Enable Interpolation : 有効にすると、リモートで連続的に同期された際に移動を補間します。
+- Synchronize Scale : 有効にすると、ローカルスケールも同期します。
+- Attach Point : アタッチモード中の追従先です。U#コンポーネントから動的に差し替える事は出来ますが同期しないので、差し替える U# 側で同期する仕組みを組んでください。
 
-以下の public なメソッド・プロパティを持ちます。  オブジェクトのオーナーが実行してください。  
-一緒に付いている `Rigidbody` と `VRC Pickup` の一部プロパティは `Manual Object Sync` から変更するようにしてください。変更は同期されます。  
+以下の public なメソッド・プロパティを持ちます。オブジェクトのオーナーが実行してください。  
+一緒に付いている `Rigidbody` と `VRC Pickup` の一部プロパティは `Manual ObjectSync` から変更するようにしてください。変更は同期されます。  
 
-| 返り値     | 名前                  | 説明                                                                                                                                         |
-|------------|-----------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
-| bool       | UseGravity            | `Ridigbody` が一緒に付いている場合、その *Use Gravity* プロパティを変更します。                                                              |
-| bool       | IsKinematic           | `RigidBody` が一緒に付いている場合、その *Is Kinematic* プロパティを変更します。                                                             |
-| bool       | Pickupable            | `VRC Pickup` が一緒に付いている場合、その *Pickupable* プロパティを変更します。                                                              |
-| bool       | IsHeld                | オブジェクトをピックアップ中か。他人がピックアップ中も true になります。(読み取り線用)                                                       |
-| PickupHand | PickupHand            | どちらの手でピックアップしているか。他人がピックアップ中も変化します。(読み取り線用)                                                         |
-| bool       | IsEquipped            | オブジェクトがボーン装着モードか。(読み取り線用)                                                                                             |
-| bool       | IsAttached            | オブジェクトがアタッチモードか。(読み取り線用)                                                                                               |
-| void       | Respawn()             | オブジェクトを初期位置に強制移動させます。                                                                                                   |
-| void       | ResetScale()          | オブジェクトのスケールを初期サイズに変更します。                                                                                             |
-| void       | Equip(HumanBodyBones) | オブジェクトをボーン装着モードにします。対象はオブジェクトのオーナーです。実行時に指定したボーンとのオフセット位置・向きを維持、同期します。 |
-| void       | Unequip()             | オブジェクトのボーン装着モードを解除します。                                                                                                 |
-| void       | Attach()              | オブジェクトをアタッチモードにします。オブジェクトが *Attach Point* で指定した位置・向きに揃います。                                         |
-| void       | Detach()              | オブジェクトのアタッチモードを解除します。                                                                                                   |
-| void       | CallEquip(int)        | `SendCustomNetworkEvent` から呼び出す用の `Equip()` です。仕様上、引数をintにキャストする必要があります。                                    |
-| void       | CallUnequip()         | `SendCustomNetworkEvent` から呼び出す用の `Unequip()` です。                                                                                 |
-| void       | CallAttach()          | `SendCustomNetworkEvent` から呼び出す用の `Attach()` です。                                                                                  |
-| void       | CallDetach()          | `SendCustomNetworkEvent` から呼び出す用の `Detach()` です。                                                                                  |
+| 返り値     | 名前                                       | 説明                                                                                                                                         |
+|------------|--------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
+| bool       | UseGravity                                 | `Ridigbody` が一緒に付いている場合、その *Use Gravity* プロパティを変更します。                                                              |
+| bool       | IsKinematic                                | `RigidBody` が一緒に付いている場合、その *Is Kinematic* プロパティを変更します。                                                             |
+| bool       | Pickupable                                 | `VRC Pickup` が一緒に付いている場合、その *Pickupable* プロパティを変更します。                                                              |
+| bool       | IsHeld                                     | オブジェクトをピックアップ中か。他人がピックアップ中も true になります。(読み取り線用)                                                       |
+| PickupHand | PickupHand                                 | どちらの手でピックアップしているか。他人がピックアップ中も変化します。(読み取り線用)                                                         |
+| bool       | IsEquipped                                 | オブジェクトがボーン装着モードか。(読み取り線用)                                                                                             |
+| bool       | IsAttached                                 | オブジェクトがアタッチモードか。(読み取り線用)                                                                                               |
+| void       | ManualSync()                               | Transform の変動確認をして、オブジェクトの位置同期を実行します。*Auto Sync* のチェックを外している時に使います。                             |
+| void       | Respawn()                                  | オブジェクトを初期位置に強制移動させます。                                                                                                   |
+| void       | ResetScale()                               | オブジェクトのスケールを初期サイズに変更します。                                                                                             |
+| void       | Equip(HumanBodyBones)                      | オブジェクトをボーン装着モードにし、指定したオブジェクトオーナーのボーンにオブジェクトをくっつけます。                                       |
+| void       | Equip(HumanBodyBones, Vector3, Quaternion) | オブジェクトをボーン装着モードにし、指定したオブジェクトオーナーのボーンからのオフセット位置・向きにオブジェクトをくっつけます。             |
+| void       | Unequip()                                  | オブジェクトのボーン装着モードを解除します。                                                                                                 |
+| void       | Attach()                                   | オブジェクトをアタッチモードにします。オブジェクトが *Attach Point* で指定したオブジェクトにくっつきます。                                   |
+| void       | Attach(Vector3, Quaternion)                | オブジェクトをアタッチモードにします。オブジェクトが *Attach Point* で指定したオブジェクトからのオフセット位置・向きにくっつきます。         |
+| void       | Detach()                                   | オブジェクトのアタッチモードを解除します。                                                                                                   |
+| void       | CallEquip(int)                             | `SendCustomNetworkEvent` から呼び出す用の `Equip(HumanBodyBones)` です。仕様上、引数をintにキャストする必要があります。                      |
+| void       | CallEquipOffset(int, Vector3, Quaternion)  | `SendCustomNetworkEvent` から呼び出す用の `Equip(HumanBodyBones, Vector3, Quaternion)` です。仕様上、引数をintにキャストする必要があります。 |
+| void       | CallUnequip()                              | `SendCustomNetworkEvent` から呼び出す用の `Unequip()` です。                                                                                 |
+| void       | CallAttach()                               | `SendCustomNetworkEvent` から呼び出す用の `Attach()` です。                                                                                  |
+| void       | CallAttachOffset(Vector3, Quaternion)      | `SendCustomNetworkEvent` から呼び出す用の `Attach(Vector3, Quaternion)` です。                                                               |
+| void       | CallDetach()                               | `SendCustomNetworkEvent` から呼び出す用の `Detach()` です。                                                                                  |
 
-`Manual ObjectSync` と同じオブジェクトに任意の Udon コンポーネントを付けて以下のメソッドを定義すると、そのイベントを受け取ることができます。  
+`Manual ObjectSync` と同じオブジェクトに任意の Udon コンポーネントを付けて以下のメソッドを定義すると、そのイベントを受け取れます。  
 実装としては `UdonBehaviour.SendCustomEvent()` です。  
 
 | スコープ | 返り値 | 名前        | 説明                                                             |
@@ -120,12 +124,13 @@ float 型のパラメーターはリモート視点で値の変化をなだら�
 | public   | void   | OnAttach()  | `Manual ObjectSync` がアタッチモードになった時に呼ばれます。     |
 | public   | void   | OnDetach()  | `Manual ObjectSync` のアタッチモードが解除された時に呼ばれます。 |
 
+### MOS Fixer
+
+`Manual ObjectSync` の必須コンポーネントです。 `Manual ObjectSync` を付けると一緒に付きます。  
+
 ### PickupEvent Transfer
 
-`VRC Pickup` と一緒に付けることで、ピックアップ系イベント(OnPickup, OnPickupUseDown, OnPickupUseUp, OnDrop)が呼ばれた時に *Target* にセットされた `Udon Behaviour` (または U# コンポーネント)に向けて同じイベントを実行します。  
-以下のプロパティがあります。  
-
-- Target : ピックアップ系イベントを渡す先です。  
+このコンポーネントは [[Fix Pickup Up|Fix-Pickup-Up#pickupevent-transfer]] に移りました。  
 
 ### ResetSwitch For ObjectSync
 
@@ -144,17 +149,17 @@ float 型のパラメーターはリモート視点で値の変化をなだら�
 
 以下のプロパティがあります。
 
-- Target : このオブジェクトと衝突(コリジョンまたはトリガー)した時に、対象オブジェクトに `Manual Object Sync` が付いていたらアタッチモードにします。  
+- Target : このオブジェクトと衝突(コリジョンまたはトリガー)した時に、対象オブジェクトに `Manual ObjectSync` が付いていたらアタッチモードにします。  
 
 ### Equip With MOS
 
 このコンポーネントは `VRC Pickup` と一緒に使う必要があります。  
-Useすると `Target` に指定した `Manual Object Sync` に対してボーン装着を実行します。対象は実行者です。  
-ピックアップすると `Target` に指定した `Manual Object Sync` に対してボーン装着を解除します。  
+Useすると `Target` に指定した `Manual ObjectSync` に対してボーン装着を実行します。対象は実行者です。  
+ピックアップすると `Target` に指定した `Manual ObjectSync` に対してボーン装着を解除します。  
 以下のプロパティがあります。  
 
 - Snap Point : ここにセットしたオブジェクトを基準に、もよりボーンをサーチします。  
-- Target : 操作対象の `Manual Object Sync` です。  
+- Target : 操作対象の `Manual ObjectSync` です。  
 
 ### Audio Play Sync
 
