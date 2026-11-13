@@ -145,13 +145,13 @@ float 型のパラメーターはリモート視点で値の変化をなだら�
 |--------|------------------------|------------------------------------------------|
 | void   | ResetObjectsPosition() | 実行するとインタラクトと同じ処理を実行します。 |
 
-### MOS Attacher
+### MOS Attach Trigger
 
 以下のプロパティがあります。
 
-- Target : このオブジェクトと衝突(コリジョンまたはトリガー)した時に、対象オブジェクトに `Manual ObjectSync` が付いていたらアタッチモードにします。  
+- Target : このリストにある `Manual ObjectSync` が付いたオブジェクトと衝突(コリジョンまたはトリガー)した時に、その `Manual ObjectSync` をアタッチモードにします。  
 
-### Equip With MOS
+### MOS Equip Helper
 
 このコンポーネントは `VRC Pickup` と一緒に使う必要があります。  
 Useすると `Target` に指定した `Manual ObjectSync` に対してボーン装着を実行します。対象は実行者です。  
