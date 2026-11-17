@@ -52,8 +52,3 @@ VR において、視界にピッタリ張り付く HUD(Head Up Display、いわ
 - Lock Roll ： 有効にすると、Z軸回転のみ遅延せずに同期します
 - Lock Pitch ： 有効にすると、X軸回転のみ遅延せずに同期します
 - Lock Yaw ： 有効にすると、Y軸回転のみ遅延せずに同期します
-
-## サンプル
-
-以下のワールドにサンプルを設置しています。  
-<https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b>
