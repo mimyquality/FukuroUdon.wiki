@@ -263,8 +263,3 @@ Limited Aim Constraint で同じ事をしようとすると複雑過ぎるため
 
 Limited Constraint によってオブジェクトが制限端に達した時に、指定したオブジェクトのアクティブ状態を連動させるコンポーネントです。  
 詳しくは [[ActiveRelay のページ|Active-Relay#activerelay-by-limited-constraint]] をご確認ください。  
-
-## サンプル
-
-以下のワールドにサンプルを設置しています。  
-<https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b>
