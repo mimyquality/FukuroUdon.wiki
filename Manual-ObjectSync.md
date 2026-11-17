@@ -180,8 +180,3 @@ Useすると `Target` に指定した `Manual ObjectSync` に対してボーン�
   - None : 補間処理をせず、同期された値を即時反映します
   - Linear : 時間比例で補間処理をします
   - Smooth : いわゆるイージングで補間処理をします
-
-## サンプル
-
-以下のワールドにサンプルを設置しています。  
-<https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b>
