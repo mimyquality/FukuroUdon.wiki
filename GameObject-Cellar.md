@@ -104,8 +104,3 @@ ObjectPool の *Pool* 配列に登録されたオブジェクトが Dust Box と
 | 返り値 | 名前 | 説明 |
 | ----- | ---- | ---- |
 | void | Execute() | 実行するとインタラクトと同じ処理を実行します。 |
-
-## サンプル
-
-以下のワールドにサンプルを設置しています。  
-<https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b>  
