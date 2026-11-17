@@ -90,8 +90,3 @@ Custom Shader は代わりとして、ミラーメッシュのマテリアルを
 インタラクトする度に、 *Target List* にセットした全オブジェクトのアクティブ状態を反転するスクリプトです。  
 ミラー専用のような名前になっていますが，汎用的に使えます。  
 サンプルプレハブのこのコンポーネントは [[ActiveRelay by Interact|Active-Relay#activerelay-by-interact]] に置き換えられました。  
-
-## サンプル
-
-以下のワールドにサンプルを設置しています。  
-<https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b>
