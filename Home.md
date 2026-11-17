@@ -37,7 +37,7 @@ Fukuro Udon はみみー作の U# ギミック群おまとめ VPM パッケー�
 
 [CHANGELOG](../blob/main/Packages/com.mimylab.fukuroudon/CHANGELOG.md)
 
-## サンプル
+## サンプルワールド
 
 以下のワールドにサンプルを設置しています。  
 <https://vrchat.com/home/world/wrld_c5fc6a99-c090-4573-bc63-3cac0cd9cd21>
