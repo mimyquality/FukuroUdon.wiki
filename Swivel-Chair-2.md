@@ -129,8 +129,3 @@ VRChat の Persistence 機能に対応した、 **AdjustmentSync** プレハブ�
 `SC2 Caster` と共に *Is Kinematic* がオフの `Rigidbody` が付いている場合、キャスター移動が物理演算制御になります。  
 物理演算制御には、Unity の物理演算関連のコンポーネントに対する各種知識が必要になってきます。例えば、壁や床と接触するにはコライダーが必須です。  
 **SwivelChair2withPhysicsCaster_sample** プレハブでは、接地面との摩擦係数を減らすため、 `Caster` コライダーには PhysicMaterial を付けています。 また、Unity 2019のうちは重心(Center of Mass)が手動設定できないため、UI レイヤー(どのレイヤーともコリジョンしない)に属した**Balancer** コライダーを追加する事で、低重心になるよう調節してあります。
-
-## サンプル
-
-以下のワールドにサンプルを設置しています。  
-<https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b>
