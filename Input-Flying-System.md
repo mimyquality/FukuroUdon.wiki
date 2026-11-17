@@ -37,8 +37,3 @@ VRChatのワールドに置くことで、コントローラー(キーボード)
 - Dead Zone ： 飛行中にスティック入力を受け付ける閾値
 - Rise Key Code ： 非VRモードで飛行移動の上昇操作に使うキー。デフォルトは Eキー
 - Fall Key Code ： 非VRモードで飛行移動の下降操作に使うキー。デフォルトは Qキー
-
-## サンプル
-
-以下のワールドにサンプルを設置しています。  
-<https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b>
