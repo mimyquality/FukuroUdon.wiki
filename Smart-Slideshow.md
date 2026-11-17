@@ -105,8 +105,3 @@ VRChatのワールドに設置できる、uGUI を使ったスライドショー
 以下は PageNext ボタンを登録する場合の例です。
 
 ![SSs_controller](https://user-images.githubusercontent.com/86596687/194871484-5b54d353-5ea2-431c-bd71-5e481f995be8.png)
-
-## サンプル
-
-以下のワールドにサンプルを設置しています。  
-<https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b>
