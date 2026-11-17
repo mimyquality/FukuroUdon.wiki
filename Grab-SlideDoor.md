@@ -66,8 +66,3 @@ Grabbable Door の Limited Constraint ファミリーと紛らわしいため改
 `Limited Look Constraint` は `LookAt Constraint` に追従角度の制限機能が増えたようなスクリプトになっています。  
 この追従対象に、手を離す(Drop する)と所定の位置に戻ってくるピックアップオブジェクト(**PickupHandle**)を指定する事で、掴めるドアギミックを実現しています。  
 つまり、 `Limited Position Constraint` / `Limited Look Constraint` それぞれを、単体の範囲制限付きコンストレイントのように使う事ができます。
-
-## サンプル
-
-以下のワールドにサンプルを設置しています。  
-<https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b>
