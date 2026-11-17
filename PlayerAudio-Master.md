@@ -292,8 +292,3 @@ PA Regulator Register の必須コンポーネントですが、オブジェク�
 
 - Selector : 連携する VoiceChannel Selector
 - Players Name Text : プレイヤー名を表示する TextMeshPro コンポーネント
-
-## サンプル
-
-以下のワールドにサンプルを設置しています。  
-<https://vrchat.com/home/world/wrld_4b7ed36e-c436-409f-9f87-8a6f4c80e79b>
