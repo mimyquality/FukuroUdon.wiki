@@ -26,7 +26,7 @@
 このコンポーネントが付いたオブジェクトに対して呼ばれたインタラクト/ピックアップイベントを、指定した別の Udon スクリプトに転送します。  
 `VRC ObjectS Sync` と Manual 同期パラメーターを持つピックアップ用 Udon スクリプトを共存させるために用意されました。  
 
-転送するイベントは Interact, OnPickup, OnPickupUseDown, OnPickupUseUp, OnDrop の5つです。  
+転送するイベントは `Interact`, `OnPickup`, `OnPickupUseDown`, `OnPickupUseUp`, `OnDrop` の5つです。  
 
 - Target : 転送先の UdonBehaviour コンポーネント。
 
